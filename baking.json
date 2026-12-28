@@ -170,6 +170,26 @@
           "height": 130
         }
       }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "feed",
+        "title": {
+          "en": "Actions",
+          "fr": "Actions"
+        },
+        "description": {
+          "en": "Goals, saves and demolitions as they happen.",
+          "fr": "Les buts, arrêts et démolitions au fur et à mesure."
+        },
+        "module": "feed.js",
+        "icon": "icons/feed.svg",
+        "size": {
+          "width": 420,
+          "height": 260
+        }
+      }
     }
   ]
 }

@@ -110,6 +110,46 @@
           "height": 200
         }
       }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "boost",
+        "title": {
+          "en": "Boost gauge",
+          "fr": "Jauge de boost"
+        },
+        "description": {
+          "en": "The boost of the player on camera.",
+          "fr": "Le boost du joueur à la caméra."
+        },
+        "module": "boost.js",
+        "icon": "icons/boost.svg",
+        "size": {
+          "width": 220,
+          "height": 220
+        }
+      }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "player",
+        "title": {
+          "en": "Player on camera",
+          "fr": "Joueur à la caméra"
+        },
+        "description": {
+          "en": "The name, numbers and boost of the player on camera.",
+          "fr": "Le nom, les statistiques et le boost du joueur à la caméra."
+        },
+        "module": "player.js",
+        "icon": "icons/player.svg",
+        "size": {
+          "width": 520,
+          "height": 140
+        }
+      }
     }
   ]
 }

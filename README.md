@@ -1,0 +1,49 @@
+# Match elements
+
+Elements that show the match in the overlays of
+[BakingCore](https://github.com/Quillianne/BakingCore). They need the overlay
+plugin, or any other that accepts elements of the `baking.overlay` contract.
+
+| Element | Shows |
+| --- | --- |
+| Scoreboard | Both teams, their goals and the time, with logos if you want |
+| Score of a team | The goals of one team: blue, orange, yours or your opponents |
+| Time | Time left, or `+0:12` in overtime |
+| Players | One or both teams, with the numbers you choose and the boost |
+| Boost of a team | A bar for each player |
+| Boost gauge | The boost of the player on camera, as a ring or a bar |
+| Player on camera | Their name, numbers and boost |
+| Goal | Appears at each goal: scorer, assist, speed of the shot |
+| Actions | Goals, assists, saves and demolitions as they happen |
+
+Everything follows the size of its box, and can have its own font and colours.
+Texts are in English and French.
+
+## What the game hides
+
+While you play, the game only gives your own boost. The bars of the others then
+disappear instead of showing zero. A spectator sees everything. The boost gauge
+and the player on camera are hidden when the camera follows nobody.
+
+## Try it
+
+You need Node.js 22 or later, the `baking` tool of BakingCore, and the overlay
+plugin, already built. The game is not needed.
+
+```sh
+npm ci
+npm run build
+baking dev path/to/baking-plugin-overlay . --scenario spectator
+```
+
+`npm test` runs the tests and `npm run check` checks the types.
+
+## What is in here
+
+Each file of `src/elements` is an element, listed in `baking.json` under the same
+name. Never rename one: saved overlays refer to it. What they share is in
+`src/lib`. `vendor` holds the BakingCore packages that are not on npm yet.
+
+## Licence
+
+GPL-3.0-or-later, see [LICENSE](LICENSE).

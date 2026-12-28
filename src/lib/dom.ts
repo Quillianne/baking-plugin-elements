@@ -41,13 +41,15 @@ export const bump = (node: Element): void =>
   animate(node, [{ transform: "scale(1.45)" }, { transform: "scale(1)" }], 450);
 
 const fitted = new WeakMap<HTMLElement, string>();
+const keyOf = (node: HTMLElement) =>
+  `${node.clientWidth} ${node.textContent} ${getComputedStyle(node).fontFamily}`;
 
 /**
  * Makes a text smaller, through `--fit`, when it is too long for its place.
  * Measuring is slow, so it is only done when the text or the place changed.
  */
 export function fit(node: HTMLElement, smallest: number): void {
-  const key = `${node.clientWidth} ${node.textContent} ${getComputedStyle(node).fontFamily}`;
+  const key = keyOf(node);
   if (fitted.get(node) === key) return;
   fitted.set(node, key);
   node.style.setProperty("--fit", "1");
@@ -55,4 +57,25 @@ export function fit(node: HTMLElement, smallest: number): void {
   const padding = Number.parseFloat(paddingLeft) + Number.parseFloat(paddingRight) || 0;
   const ratio = (node.clientWidth - padding) / (node.scrollWidth - padding);
   if (ratio < 1) node.style.setProperty("--fit", String(Math.max(smallest, ratio * 0.98)));
+}
+
+/** Like `fit`, but goes to a second line rather than become too small. */
+export function fitTwoLines(node: HTMLElement, smallest: number): void {
+  const key = keyOf(node);
+  if (fitted.get(node) === key) return;
+  node.classList.remove("two");
+  fit(node, 0.1);
+  if (Number(node.style.getPropertyValue("--fit")) < 0.7) {
+    node.classList.add("two");
+    let scale = 0.7;
+    const set = () => node.style.setProperty("--fit", String(scale));
+    set();
+    // Words that are too long, or a third line.
+    const overflows = () =>
+      node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight + 1;
+    while (overflows() && scale > smallest) {
+      scale -= 0.04;
+      set();
+    }
+  }
 }

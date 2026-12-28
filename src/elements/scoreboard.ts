@@ -1,5 +1,5 @@
 import { defineElement, image, text, toggle } from "@bakingcore/overlay";
-import { bump, fit, h, write } from "../lib/dom.ts";
+import { bump, fitTwoLines, h, write } from "../lib/dom.ts";
 import { teamName } from "../lib/labels.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "../lib/look.ts";
@@ -20,8 +20,12 @@ const CSS = `
   .side.orange { flex-direction: row-reverse; }
   .side.orange .name { text-align: right; }
   .name {
-    flex: 1; align-self: center; padding: 0 calc(24 * var(--u));
+    flex: 1; align-self: center; padding: 0 calc(20 * var(--u));
     font-size: calc(36 * var(--u) * var(--fit, 1)); text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .name.two {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    white-space: normal; line-height: 1.1;
   }
   .logo { height: 100%; aspect-ratio: 1; object-fit: contain; padding: calc(12 * var(--u)); }
   .edge { width: calc(8 * var(--u)); background: var(--team); }
@@ -83,7 +87,7 @@ export default defineElement({
           if (source && logo.src !== source) logo.src = source;
           name.style.visibility = props.showNames ? "visible" : "hidden";
           write(name, props[`${side}Name`] || teamName(match, side, ctx.language));
-          fit(name, 0.55);
+          fitTwoLines(name, 0.4);
           const goals = String(teamOf(match, side)?.score ?? 0);
           if (score.textContent !== goals) {
             // Not for the first score shown, nor for a new match.

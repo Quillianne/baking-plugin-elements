@@ -1,0 +1,75 @@
+{
+  "id": "baking.elements",
+  "name": "Match elements",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "The score, the time, the players, the boost and the goals, to place in overlays.",
+  "author": "Quillianne",
+  "license": "GPL-3.0-or-later",
+  "web": "dist/web",
+  "uses": {
+    "baking.overlay": "1.0"
+  },
+  "extends": [
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "scoreboard",
+        "title": {
+          "en": "Scoreboard",
+          "fr": "Tableau de score"
+        },
+        "description": {
+          "en": "Both teams, their goals and the time.",
+          "fr": "Les deux équipes, leurs buts et le temps."
+        },
+        "module": "scoreboard.js",
+        "icon": "icons/scoreboard.svg",
+        "size": {
+          "width": 960,
+          "height": 90
+        }
+      }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "team-score",
+        "title": {
+          "en": "Score of a team",
+          "fr": "Score d’une équipe"
+        },
+        "description": {
+          "en": "The goals of one team.",
+          "fr": "Les buts d’une seule équipe."
+        },
+        "module": "team-score.js",
+        "icon": "icons/team-score.svg",
+        "size": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "clock",
+        "title": {
+          "en": "Time",
+          "fr": "Temps"
+        },
+        "description": {
+          "en": "Time left, or time spent in overtime.",
+          "fr": "Le temps restant, ou écoulé en prolongation."
+        },
+        "module": "clock.js",
+        "icon": "icons/clock.svg",
+        "size": {
+          "width": 260,
+          "height": 90
+        }
+      }
+    }
+  ]
+}

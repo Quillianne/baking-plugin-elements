@@ -150,6 +150,26 @@
           "height": 140
         }
       }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "goal",
+        "title": {
+          "en": "Goal",
+          "fr": "But"
+        },
+        "description": {
+          "en": "Appears at each goal, with the scorer.",
+          "fr": "Apparaît à chaque but, avec le buteur."
+        },
+        "module": "goal.js",
+        "icon": "icons/goal.svg",
+        "size": {
+          "width": 760,
+          "height": 130
+        }
+      }
     }
   ]
 }

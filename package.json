@@ -1,0 +1,26 @@
+{
+  "name": "baking-plugin-elements",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Overlay elements for BakingCore that show the match",
+  "license": "GPL-3.0-or-later",
+  "author": "Quillianne",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "test": "vitest run",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@bakingcore/overlay": "file:vendor/bakingcore-overlay-1.0.0.tgz",
+    "@bakingcore/sdk": "file:vendor/bakingcore-sdk-0.1.0.tgz",
+    "@types/node": "^22.20.8",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

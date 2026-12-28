@@ -70,6 +70,46 @@
           "height": 90
         }
       }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "players",
+        "title": {
+          "en": "Players",
+          "fr": "Joueurs"
+        },
+        "description": {
+          "en": "The players with their numbers and their boost.",
+          "fr": "Les joueurs, leurs statistiques et leur boost."
+        },
+        "module": "players.js",
+        "icon": "icons/players.svg",
+        "size": {
+          "width": 560,
+          "height": 420
+        }
+      }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
+        "id": "team-boost",
+        "title": {
+          "en": "Boost of a team",
+          "fr": "Boost d’une équipe"
+        },
+        "description": {
+          "en": "The boost of each player, when spectating.",
+          "fr": "Le boost de chaque joueur, en spectateur."
+        },
+        "module": "team-boost.js",
+        "icon": "icons/team-boost.svg",
+        "size": {
+          "width": 360,
+          "height": 200
+        }
+      }
     }
   ]
 }

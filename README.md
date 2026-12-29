@@ -24,6 +24,24 @@ one, then choose it under **Appearance** in the editor.
 Everything follows the size of its box, and can have its own font and colours.
 Texts are in English and French.
 
+## Themes
+
+Every element has the same themes, under **Style** in the editor. Colours and fonts can
+still be changed. Besides Classic, they are adapted from open source overlays:
+
+| Theme | Adapted from | Licence |
+| --- | --- | --- |
+| Studio | [Rocket League Broadcast Studio](https://github.com/jarrettabello/rocket-league-broadcast-studio) | MIT |
+| Slant | [RL Broadcast Kit](https://github.com/AliBars19/rl-broadcast-kit), by AliBars19 | MIT |
+| Arena | [RL_Overlay](https://github.com/tynidev/RL_Overlay), by tynidev | LGPL 3.0 |
+| Cut | [CCRS](https://github.com/AlbertPangilinan/CCRS), by Albert Pangilinan | GPL 3.0 |
+| Glass | [Habiff Cast](https://github.com/vyva360-byte/habiff-cast), by Habiff | MIT |
+| Capsule | [RL Stats](https://github.com/benguedj/RL_Stats), by benguedj | MIT |
+| Impact | [RLO4OBS](https://github.com/Random-Luck/RLO4OBS) | GPL 3.0 or later |
+
+No logo or picture was taken from them. When the font of the original could not be
+shared, a free one replaces it.
+
 ## What the game hides
 
 While you play, the game gives your own boost and may give that of your teammates.
@@ -47,8 +65,10 @@ baking dev path/to/baking-plugin-overlay-editor . --scenario spectator
 
 Each file of `src/elements` is an element, listed in `baking.json` under the same
 name. Never rename one: saved overlays refer to it. What they share is in
-`src/lib`.
+`src/lib`. Each file of `src/themes` is a theme: styles added after those of each
+element, listed in `src/lib/themes.ts`.
 
 ## Licence
 
-GPL-3.0-or-later, see [LICENSE](LICENSE).
+GPL-3.0-or-later, see [LICENSE](LICENSE). The licences of the themes and of the fonts are
+in [`src/public/licenses`](src/public/licenses), and go with the package.

@@ -1,8 +1,9 @@
 # Match elements
 
 Elements that show the match in the overlays of
-[BakingCore](https://github.com/Quillianne/BakingCore). They need the overlay
-plugin, or any other that accepts elements of the `baking.overlay` contract.
+[BakingCore](https://github.com/Quillianne/BakingCore). They need the
+[Overlay Editor](https://github.com/Quillianne/baking-plugin-overlay-editor) plugin, or
+any other that accepts elements of the `baking.overlay-editor` contract.
 
 | Element | Shows |
 | --- | --- |
@@ -31,13 +32,13 @@ and the player on camera are hidden when the camera follows nobody.
 
 ## Try it
 
-You need Node.js 22 or later, the `baking` tool of BakingCore, and the overlay
-plugin, already built. The game is not needed.
+You need Node.js 22 or later, the `baking` tool of BakingCore, and the Overlay
+Editor plugin, already built. The game is not needed.
 
 ```sh
 npm ci
 npm run build
-baking dev path/to/baking-plugin-overlay . --scenario spectator
+baking dev path/to/baking-plugin-overlay-editor . --scenario spectator
 ```
 
 `npm test` runs the tests and `npm run check` checks the types.

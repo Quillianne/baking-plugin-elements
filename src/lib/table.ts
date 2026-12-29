@@ -7,7 +7,7 @@ import {
   number,
   toggle,
   type ElementDefinition,
-} from "@bakingcore/overlay";
+} from "@bakingcore/overlay-elements";
 import type { Match, Player } from "@bakingcore/sdk";
 import { h, setVar, write } from "./dom.ts";
 import { statNames, teamChoices, teamName } from "./labels.ts";

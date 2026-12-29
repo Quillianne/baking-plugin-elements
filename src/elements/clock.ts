@@ -1,4 +1,4 @@
-import { color, defineElement } from "@bakingcore/overlay";
+import { color, defineElement } from "@bakingcore/overlay-elements";
 import { h, setVar, write } from "../lib/dom.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, createRoot, look } from "../lib/look.ts";

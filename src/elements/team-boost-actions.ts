@@ -1,4 +1,4 @@
-import { choices, defineElement, number, toggle } from "@bakingcore/overlay";
+import { choices, defineElement, number, toggle } from "@bakingcore/overlay-elements";
 import type { Match, Player, PlayerRef } from "@bakingcore/sdk";
 import { BADGES, Badges, badgeNames, type Badge } from "../lib/badges.ts";
 import { h, setVar, write } from "../lib/dom.ts";

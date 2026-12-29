@@ -1,6 +1,6 @@
 /** The settings that elements share, so that they look alike and change alike. */
 
-import { color, font, number, toggle, type Values } from "@bakingcore/overlay";
+import { color, font, number, toggle, type Values } from "@bakingcore/overlay-elements";
 import type { Match, Team } from "@bakingcore/sdk";
 import { readableOn } from "./color.ts";
 import { h, setVar } from "./dom.ts";

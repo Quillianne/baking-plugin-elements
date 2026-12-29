@@ -1,4 +1,4 @@
-import { choices, defineElement, toggle } from "@bakingcore/overlay";
+import { choices, defineElement, toggle } from "@bakingcore/overlay-elements";
 import { h, setVar, write } from "../lib/dom.ts";
 import { statNames } from "../lib/labels.ts";
 import { live } from "../lib/live.ts";

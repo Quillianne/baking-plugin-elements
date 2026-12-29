@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { readdirSync, readFileSync } from "node:fs";
-import type { ElementContext, ElementDefinition, ElementEntry } from "@bakingcore/overlay";
+import type { ElementContext, ElementDefinition, ElementEntry } from "@bakingcore/overlay-elements";
 import type { GameEvent, GameState, Match } from "@bakingcore/sdk";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { match } from "./example.ts";
@@ -10,7 +10,7 @@ const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
 };
 const entries = manifest.extends.map(({ entry }) => entry);
 
-/** Stands in for the overlay. */
+/** Stands in for the overlay editor. */
 async function place(id: string, changes: Record<string, unknown> = {}, preview = false) {
   const { default: element } = (await import(`../src/elements/${id}.ts`)) as {
     default: ElementDefinition;

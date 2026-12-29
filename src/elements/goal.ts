@@ -1,4 +1,4 @@
-import { choice, defineElement, number, text, toggle } from "@bakingcore/overlay";
+import { choice, defineElement, number, text, toggle } from "@bakingcore/overlay-elements";
 import type { Goal, Match } from "@bakingcore/sdk";
 import { animate, fit, h, leave, write } from "../lib/dom.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "../lib/look.ts";

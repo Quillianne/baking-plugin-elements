@@ -1,4 +1,4 @@
-import type { ElementContext, ElementHandle, Settings, Values } from "@bakingcore/overlay";
+import type { ElementContext, ElementHandle, Settings, Values } from "@bakingcore/overlay-elements";
 import type { Match } from "@bakingcore/sdk";
 
 /**

@@ -1,5 +1,6 @@
 /** Complete styles for every element, on top of the CSS of each one. */
 
+import studio from "../themes/studio.ts";
 import { t } from "./text.ts";
 
 /** What a theme can change. `table` and `actions` are lists of players. */
@@ -28,6 +29,7 @@ export interface Theme {
 
 export const themes = {
   classic: { name: t("Classic", "Classique"), rounded: true, css: {} },
+  studio,
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

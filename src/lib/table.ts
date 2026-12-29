@@ -55,7 +55,7 @@ const CSS = `
   .mirror .fill { transform-origin: right; }
 `;
 
-const props = (defaults: Defaults) => ({
+export const tableSettings = (defaults: Defaults) => ({
   team: choice(
     defaults.team,
     { both: t("Both", "Les deux"), ...teamChoices },
@@ -96,9 +96,9 @@ const props = (defaults: Defaults) => ({
   ...teamColors,
 });
 
-export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<typeof props>> {
+export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<typeof tableSettings>> {
   return defineElement({
-    props: props(defaults),
+    props: tableSettings(defaults),
 
     mount(root, ctx) {
       const box = createRoot(root, CSS);

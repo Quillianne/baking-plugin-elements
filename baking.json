@@ -114,6 +114,27 @@
     {
       "point": "baking.overlay@1/elements",
       "entry": {
+        "id": "team-boost-actions",
+        "variantOf": "baking.elements/team-boost",
+        "title": {
+          "en": "Team boost with actions",
+          "fr": "Boost d’équipe et actions"
+        },
+        "description": {
+          "en": "The boost of each player, and what they just did: goal, assist, save, demolition.",
+          "fr": "Le boost de chaque joueur, et ce qu’il vient de faire : but, passe, arrêt, démolition."
+        },
+        "module": "team-boost-actions.js",
+        "icon": "icons/team-boost-actions.svg",
+        "size": {
+          "width": 360,
+          "height": 200
+        }
+      }
+    },
+    {
+      "point": "baking.overlay@1/elements",
+      "entry": {
         "id": "boost",
         "title": {
           "en": "Boost gauge",

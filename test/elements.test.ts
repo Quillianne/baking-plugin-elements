@@ -80,6 +80,16 @@ describe("baking.json", () => {
   });
 });
 
+test("both versions of the team boost share their settings", async () => {
+  const [original, variant] = await Promise.all(
+    ["team-boost", "team-boost-actions"].map(
+      async (id) => ((await import(`../src/elements/${id}.ts`)) as { default: ElementDefinition }).default.props ?? {},
+    ),
+  );
+  const own = Object.keys(variant ?? {}).filter((name) => !Object.hasOwn(original ?? {}, name));
+  expect(own).toEqual(["actions", "seconds", "words"]);
+});
+
 describe.each(entries.map(({ id }) => id))("%s", (id) => {
   test("shows nothing in the menus", async () => {
     const element = await place(id);
@@ -217,5 +227,53 @@ describe("over time", () => {
     expect(feed.text()).toBe("Croissant Goal");
     feed.happen({ type: "matchLeft", data: { reason: "left" } } as Partial<GameEvent>);
     expect(feed.text()).toBe("");
+  });
+
+  test("the team boost shows what each player just did", async () => {
+    const boosts = await place("team-boost-actions");
+    boosts.show(match());
+    expect(boosts.text()).toBe("10 Croissant 20 Brioche");
+    boosts.happen(stat("Shot"));
+    boosts.happen(stat("Save"));
+    await vi.advanceTimersByTimeAsync(3000);
+    boosts.happen(stat("Goal"));
+    // The same goal, said in another way.
+    boosts.happen(stat("LongGoal"));
+    expect(boosts.text()).toBe("10 Croissant Goal Save 20 Brioche");
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche");
+    boosts.show(match({ players: match().players.reverse() }));
+    expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche");
+    boosts.happen({ ...stat("Save"), inReplay: true });
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(boosts.text()).toBe("10 Croissant 20 Brioche");
+  });
+
+  test("a demolition shows on both players", async () => {
+    const boosts = await place("team-boost-actions", { team: "both" });
+    boosts.show(match());
+    boosts.happen(stat("Demolish", { shortcut: 5, name: "Pretzel", team: 1 }));
+    expect(boosts.text()).toBe("10 Croissant Pretzel 20 Brioche 50 Pretzel Croissant 60 Strudel");
+    boosts.happen({ type: "matchLeft", data: { reason: "left" } } as Partial<GameEvent>);
+    expect(boosts.text()).toBe("10 Croissant 20 Brioche 50 Pretzel 60 Strudel");
+  });
+
+  test("actions show even when the boost is hidden", async () => {
+    const boosts = await place("team-boost-actions", { team: "orange" });
+    boosts.show(asPlayer());
+    expect(boosts.text()).toBe("Pretzel Strudel");
+    boosts.happen(stat("Demolish", { shortcut: 5, name: "Pretzel", team: 1 }));
+    expect(boosts.text()).toBe("Pretzel Croissant Strudel");
+  });
+
+  test("the editor has actions to show until there are real ones", async () => {
+    const boosts = await place("team-boost-actions", {}, true);
+    boosts.show(match());
+    expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
+    boosts.happen(stat("Assist"));
+    expect(boosts.text()).toBe("10 Croissant Assist 20 Brioche");
+    await vi.advanceTimersByTimeAsync(6000);
+    boosts.show(match());
+    expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
   });
 });

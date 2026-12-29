@@ -11,10 +11,14 @@ plugin, or any other that accepts elements of the `baking.overlay` contract.
 | Time | Time left, or `+0:12` in overtime |
 | Players | One or both teams, with the numbers you choose and the boost |
 | Boost of a team | A bar for each player |
+| Team boost with actions | The boost of each player in a ring, and what they just did: goal, assist, save, demolition, and who demolished whom |
 | Boost gauge | The boost of the player on camera, as a ring or a bar |
 | Player on camera | Their name, numbers and boost |
 | Goal | Appears at each goal: scorer, assist, speed of the shot |
 | Actions | Goals, assists, saves and demolitions as they happen |
+
+“Team boost with actions” is another appearance of “Boost of a team”: place that
+one, then choose it under **Appearance** in the editor.
 
 Everything follows the size of its box, and can have its own font and colours.
 Texts are in English and French.
@@ -22,7 +26,7 @@ Texts are in English and French.
 ## What the game hides
 
 While you play, the game only gives your own boost. The bars of the others then
-disappear instead of showing zero. A spectator sees everything. The boost gauge
+disappear instead of showing zero. Actions are known for everyone. A spectator sees everything. The boost gauge
 and the player on camera are hidden when the camera follows nobody.
 
 ## Try it

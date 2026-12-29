@@ -7,7 +7,7 @@ import { h, setVar } from "./dom.ts";
 import { sides, teamOf, type Side } from "./match.ts";
 import { t } from "./text.ts";
 
-const group = t("Look", "Apparence");
+const group = t("Look", "Style");
 
 export const look = {
   font: font("system-ui", { label: t("Font", "Police"), group }),

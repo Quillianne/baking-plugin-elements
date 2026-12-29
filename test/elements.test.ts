@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { ElementContext, ElementDefinition, ElementEntry } from "@bakingcore/overlay-elements";
 import type { GameEvent, GameState, Match } from "@bakingcore/sdk";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { themeNames, themeOf } from "../src/lib/themes.ts";
 import { match } from "./example.ts";
 
 const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
@@ -47,6 +48,7 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
       ),
     update: (next: Record<string, unknown>) =>
       handle?.update?.({ ...defaults, ...changes, ...next } as never),
+    theme: () => root.querySelectorAll("style")[1]?.textContent,
     /** What can be read, without the parts that are hidden. */
     text: () => {
       const copy = box.cloneNode(true) as HTMLElement;
@@ -107,6 +109,25 @@ describe.each(entries.map(({ id }) => id))("%s", (id) => {
     element.show(asPlayer());
     element.stop();
   });
+
+  test("has every theme, and goes back to the first one", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const element = await place(id, {}, true);
+    element.show(match());
+    const text = element.text();
+    for (const theme of themeNames.slice(1)) {
+      element.update({ theme });
+      expect(element.theme()).toContain(themeOf(theme).css.all);
+      expect(element.text()).toBe(text);
+    }
+    element.update({ theme: "classic" });
+    expect(element.theme()).toBe("");
+  });
+});
+
+test("every theme is credited", () => {
+  const credits = readFileSync("src/public/licenses/themes.txt", "utf8");
+  for (const name of themeNames.slice(1)) expect(credits).toContain(`- ${themeOf(name).name.en}: `);
 });
 
 test("the scoreboard shows both teams and the time", async () => {

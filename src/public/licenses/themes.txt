@@ -1,0 +1,39 @@
+The themes of this plugin are adapted from the overlays below. Their code was
+rewritten for these elements, and no logo or picture was taken.
+
+Under the GPL 3.0, like this plugin
+- Cut: CCRS, by Albert Pangilinan, https://github.com/AlbertPangilinan/CCRS
+- Impact: RLO4OBS, Copyright (C) 2026 RLO4OBS contributors, GPL 3.0 or later,
+  https://github.com/Random-Luck/RLO4OBS
+
+Under the LGPL 3.0, which allows its use under the GPL 3.0
+- Arena: RL_Overlay, by tynidev, https://github.com/tynidev/RL_Overlay
+
+Under the MIT licence, whose text follows
+- Studio: Rocket League Broadcast Studio,
+  https://github.com/jarrettabello/rocket-league-broadcast-studio
+  Copyright (c) 2026 Rocket League Broadcast Studio contributors
+- Slant: RL Broadcast Kit, https://github.com/AliBars19/rl-broadcast-kit
+  Copyright (c) 2026 AliBars19
+- Glass: Habiff Cast, https://github.com/vyva360-byte/habiff-cast
+  Copyright (c) 2026 Habiff
+- Capsule: RL Stats, https://github.com/benguedj/RL_Stats
+  Copyright (c) 2026 benguedj
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

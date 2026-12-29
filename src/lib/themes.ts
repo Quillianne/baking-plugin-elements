@@ -1,6 +1,7 @@
 /** Complete styles for every element, on top of the CSS of each one. */
 
 import arena from "../themes/arena.ts";
+import capsule from "../themes/capsule.ts";
 import cut from "../themes/cut.ts";
 import glass from "../themes/glass.ts";
 import slant from "../themes/slant.ts";
@@ -38,6 +39,7 @@ export const themes = {
   arena,
   cut,
   glass,
+  capsule,
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

@@ -100,8 +100,8 @@
           "fr": "Boost d’une équipe"
         },
         "description": {
-          "en": "The boost of each player, when spectating.",
-          "fr": "Le boost de chaque joueur, en spectateur."
+          "en": "The boost of each player of a team, as far as the game gives it.",
+          "fr": "Le boost de chaque joueur d’une équipe, quand le jeu le donne."
         },
         "module": "team-boost.js",
         "icon": "icons/team-boost.svg",

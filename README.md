@@ -25,8 +25,8 @@ Texts are in English and French.
 
 ## What the game hides
 
-While you play, the game only gives your own boost. The bars of the others then
-disappear instead of showing zero. Actions are known for everyone. A spectator sees everything. The boost gauge
+While you play, the game gives your own boost and may give that of your teammates.
+The bars of the others then disappear instead of showing zero. Actions are known for everyone. A spectator sees everything. The boost gauge
 and the player on camera are hidden when the camera follows nobody.
 
 ## Try it

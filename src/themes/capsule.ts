@@ -74,5 +74,9 @@ export default {
       .speed { font-size: calc(36 * var(--u)); padding-right: calc(54 * var(--u)); }
     `,
     feed: `.line { border: 0; padding: 0 calc(38 * var(--u)); font-size: calc(46 * var(--u)); } .line > .cut:first-child { ${bright} }`,
+    title: `
+      .team .panel { background: color-mix(in srgb, var(--team) 22%, var(--background)); ${bright} }
+      .cut { font-size: calc(68 * var(--u) * var(--fit, 1)); }
+    `,
   },
 } satisfies Theme;

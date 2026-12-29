@@ -93,7 +93,7 @@ test("both versions of the team boost share their settings", async () => {
 });
 
 describe.each(entries.map(({ id }) => id))("%s", (id) => {
-  test("shows nothing in the menus", async () => {
+  test.skipIf(id === "title")("shows nothing in the menus", async () => {
     const element = await place(id);
     element.show(null);
     expect(element.text()).toBe("");
@@ -158,6 +158,18 @@ test("the boost of others disappears when the game hides it", async () => {
   const players = await place("players", { stats: ["goals"], header: false });
   players.show(asPlayer());
   expect(players.text()).toBe("Croissant 1 10 Brioche 1 Pretzel 1 Strudel 1");
+});
+
+test("a banner says what the user wrote, in the colour of the team that leads", async () => {
+  const banner = await place("title", { text: "Finals", team: "leading" });
+  expect(banner.text()).toBe("Finals");
+  expect(banner.box.classList).not.toContain("team");
+  banner.show(match());
+  expect(banner.box.style.getPropertyValue("--team")).toBe("var(--blue)");
+  banner.show(match({ winner: 1 }));
+  expect(banner.box.style.getPropertyValue("--team")).toBe("var(--orange)");
+  banner.update({ text: " " });
+  expect(banner.text()).toBe("");
 });
 
 test("the gauge follows the camera", async () => {

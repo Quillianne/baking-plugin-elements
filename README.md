@@ -17,6 +17,7 @@ any other that accepts elements of the `baking.overlay-editor` contract.
 | Player on camera | Their name, numbers and boost |
 | Goal | Appears at each goal: scorer, assist, speed of the shot |
 | Actions | Goals, assists, saves and demolitions as they happen |
+| Banner | Your own words, in the theme of the rest, with the colour of a team if you want |
 
 “Team boost with actions” is another appearance of “Boost of a team”: place that
 one, then choose it under **Appearance** in the editor.

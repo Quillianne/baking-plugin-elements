@@ -72,5 +72,10 @@ export default {
       .scorer { text-transform: uppercase; }
     `,
     feed: `.line { text-transform: uppercase; } .line > .cut { font-size: 0.85em; }`,
+    title: `
+      .team .panel { background: ${TILE}; color: #fff; text-shadow: 0.05em 0.05em 0 #000000d1; }
+      .panel { clip-path: polygon(calc(14 * var(--u)) 0, calc(100% - 14 * var(--u)) 0, 100% 100%, 0 100%); }
+      .cut { text-transform: uppercase; }
+    `,
   },
 } satisfies Theme;

@@ -83,5 +83,10 @@ export default {
       .line { border-left-width: calc(16 * var(--u)); font-size: calc(54 * var(--u)); padding-right: calc(60 * var(--u)); clip-path: polygon(0 0, calc(100% - 40 * var(--u)) 0, 100% 100%, 0 100%); }
       .right .line { border-left: 0; border-right: calc(16 * var(--u)) solid var(--team); padding: 0 calc(24 * var(--u)) 0 calc(60 * var(--u)); clip-path: polygon(calc(40 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }
     `,
+    title: `
+      .panel { clip-path: polygon(0 0, 100% 0, calc(100% - 40 * var(--u)) 100%, calc(40 * var(--u)) 100%); padding: 0 calc(44 * var(--u)); }
+      .team .panel { background: var(--team); }
+      .cut { font-size: calc(80 * var(--u) * var(--fit, 1)); }
+    `,
   },
 } satisfies Theme;

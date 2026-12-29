@@ -63,5 +63,6 @@ export default {
     `,
     feed: `.line { border: 0; border-radius: 99px; padding-left: calc(56 * var(--u)); position: relative; font-size: calc(36 * var(--u)); }
       .line::before { content: ""; position: absolute; left: calc(26 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); border-radius: 50%; background: var(--team); box-shadow: 0 0 calc(14 * var(--u)) var(--team); }`,
+    title: `.team .panel { background: linear-gradient(100deg, var(--team), color-mix(in srgb, var(--team) 72%, #000)); }`,
   },
 } satisfies Theme;

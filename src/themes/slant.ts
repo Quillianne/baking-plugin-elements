@@ -91,5 +91,10 @@ export default {
       .line { padding-right: calc(46 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 26 * var(--u)) 100%, 0 100%); text-transform: uppercase; }
       .right .line { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(26 * var(--u)) 100%); border-left: 0; border-right: calc(10 * var(--u)) solid var(--team); padding: 0 calc(24 * var(--u)) 0 calc(46 * var(--u)); }
     `,
+    title: `
+      .panel { clip-path: polygon(0 0, 100% 0, calc(100% - 25 * var(--u)) 100%, calc(25 * var(--u)) 100%); padding: 0 calc(36 * var(--u)); }
+      .team .panel { background: ${RIMS}, ${PLATE}; color: #fff; }
+      .cut { text-transform: uppercase; }
+    `,
   },
 } satisfies Theme;

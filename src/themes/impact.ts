@@ -70,5 +70,10 @@ export default {
       .speed { font-size: calc(22 * var(--u)); padding-right: calc(80 * var(--u)); }
     `,
     feed: `.line { font-size: calc(30 * var(--u)); border-left-width: calc(12 * var(--u)); }`,
+    title: `
+      .panel { box-shadow: inset 0 calc(6 * var(--u)) #ffffff1a; }
+      .team .panel { border-radius: 0; box-shadow: none; background: ${FLASH}; text-shadow: 0 3px 6px #00000080; }
+      .cut { font-size: calc(46 * var(--u) * var(--fit, 1)); }
+    `,
   },
 } satisfies Theme;

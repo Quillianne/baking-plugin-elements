@@ -77,5 +77,9 @@ export default {
       .line { border: 0; background: linear-gradient(90deg, ${FADE} 60%); font-size: calc(46 * var(--u)); }
       .right .line { background: linear-gradient(270deg, ${FADE} 60%); }
     `,
+    title: `
+      .team .panel { background: linear-gradient(90deg, ${SOLID}, var(--team) 25% 75%, ${SOLID}); }
+      .cut { font-size: calc(68 * var(--u) * var(--fit, 1)); }
+    `,
   },
 } satisfies Theme;

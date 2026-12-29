@@ -19,7 +19,8 @@ export type Part =
   | "boost"
   | "player"
   | "goal"
-  | "feed";
+  | "feed"
+  | "title";
 
 /** The name given to a font, which other plugins must not use, and its file. */
 type FontFile = [name: string, url: string];

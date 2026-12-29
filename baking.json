@@ -6,10 +6,6 @@
   "description": "The score, the time, the players, the boost and the goals, to place in overlays.",
   "author": "Quillianne",
   "license": "GPL-3.0-or-later",
-  "compiled": {
-    "vendor/bakingcore-overlay-elements-1.1.0.tgz": "The part of the Overlay Editor that elements are made with, until it is on npm. It is only used to build.",
-    "vendor/bakingcore-sdk-0.1.0.tgz": "The SDK of BakingCore, until it is on npm. It is only used to build."
-  },
   "web": "dist/web",
   "uses": {
     "baking.overlay-editor": "1.0"

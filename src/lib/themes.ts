@@ -1,5 +1,6 @@
 /** Complete styles for every element, on top of the CSS of each one. */
 
+import slant from "../themes/slant.ts";
 import studio from "../themes/studio.ts";
 import { t } from "./text.ts";
 
@@ -30,6 +31,7 @@ export interface Theme {
 export const themes = {
   classic: { name: t("Classic", "Classique"), rounded: true, css: {} },
   studio,
+  slant,
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

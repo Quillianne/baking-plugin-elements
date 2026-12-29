@@ -1,0 +1,194 @@
+{
+  "format": "baking.scene",
+  "version": 1,
+  "scene": {
+    "id": "bottom",
+    "name": "bottom",
+    "width": 1920,
+    "height": 1080,
+    "layers": [
+      {
+        "id": "score",
+        "name": {
+          "en": "Score",
+          "fr": "Score"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay"
+        ]
+      },
+      {
+        "id": "match",
+        "name": {
+          "en": "In play",
+          "fr": "En jeu"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal"
+        ]
+      },
+      {
+        "id": "replay",
+        "name": {
+          "en": "Goal replay",
+          "fr": "Replay du but"
+        },
+        "during": [
+          "replay"
+        ]
+      },
+      {
+        "id": "end",
+        "name": {
+          "en": "End of match",
+          "fr": "Fin du match"
+        },
+        "during": [
+          "ended"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "score1",
+        "plugin": "baking.elements",
+        "element": "scoreboard",
+        "version": 1,
+        "x": 480,
+        "y": 966,
+        "width": 960,
+        "height": 90,
+        "layer": "score",
+        "props": {
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "match1",
+        "plugin": "baking.elements",
+        "element": "team-boost",
+        "version": 1,
+        "x": 24,
+        "y": 856,
+        "width": 420,
+        "height": 200,
+        "layer": "match",
+        "props": {
+          "team": "blue",
+          "mirror": false,
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "match2",
+        "plugin": "baking.elements",
+        "element": "team-boost",
+        "version": 1,
+        "x": 1476,
+        "y": 856,
+        "width": 420,
+        "height": 200,
+        "layer": "match",
+        "props": {
+          "team": "orange",
+          "mirror": true,
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "match3",
+        "plugin": "baking.elements",
+        "element": "goal",
+        "version": 1,
+        "x": 580,
+        "y": 800,
+        "width": 760,
+        "height": 130,
+        "layer": "match",
+        "props": {
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "match4",
+        "plugin": "baking.elements",
+        "element": "player",
+        "version": 1,
+        "x": 700,
+        "y": 24,
+        "width": 520,
+        "height": 130,
+        "layer": "match",
+        "props": {
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "replay1",
+        "plugin": "baking.elements",
+        "element": "title",
+        "version": 1,
+        "x": 780,
+        "y": 870,
+        "width": 360,
+        "height": 70,
+        "layer": "replay",
+        "props": {
+          "text": "Replay",
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "end1",
+        "plugin": "baking.elements",
+        "element": "title",
+        "version": 1,
+        "x": 660,
+        "y": 120,
+        "width": 600,
+        "height": 90,
+        "layer": "end",
+        "props": {
+          "text": {
+            "en": "Victory",
+            "fr": "Victoire"
+          },
+          "team": "leading",
+          "theme": "impact"
+        }
+      },
+      {
+        "id": "end2",
+        "plugin": "baking.elements",
+        "element": "players",
+        "version": 1,
+        "x": 410,
+        "y": 240,
+        "width": 1100,
+        "height": 560,
+        "layer": "end",
+        "props": {
+          "team": "both",
+          "stats": [
+            "score",
+            "goals",
+            "assists",
+            "saves",
+            "shots"
+          ],
+          "boost": false,
+          "header": true,
+          "order": "score",
+          "followed": false,
+          "theme": "impact"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

@@ -7,9 +7,11 @@ import { themeNames, themeOf } from "../src/lib/themes.ts";
 import { match } from "./example.ts";
 
 const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
-  extends: { entry: ElementEntry }[];
+  extends: { point: string; entry: ElementEntry }[];
 };
-const entries = manifest.extends.map(({ entry }) => entry);
+const entries = manifest.extends
+  .filter(({ point }) => point === "baking.overlay-editor@1/elements")
+  .map(({ entry }) => entry);
 
 /** Stands in for the overlay editor. */
 async function place(id: string, changes: Record<string, unknown> = {}, preview = false) {

@@ -43,6 +43,25 @@ still be changed. Besides Classic, they are adapted from open source overlays:
 No logo or picture was taken from them. When the font of the original could not be
 shared, a free one replaces it.
 
+## Ready-made overlays
+
+**New scene**, in the editor, offers complete overlays made of these elements. Each
+becomes a scene of yours, where everything can be moved, changed or removed.
+
+| Overlay | For |
+| --- | --- |
+| Caster | A match seen as a spectator: boost and actions of each player, player on camera |
+| Tournament | The same, with the name of the event and the numbers of both teams |
+| Arena | Both teams next to the score |
+| Statistics | Large tables with all the numbers |
+| Player | Your own matches |
+| Minimal | A small score, and the goals |
+| At the bottom | Everything along the bottom of the screen |
+
+Each has a layer for the match, the goal replays and the end of the match. To change
+the theme of a whole overlay, select everything with Ctrl+A, then choose it under
+**Style**.
+
 ## What the game hides
 
 While you play, the game gives your own boost and may give that of your teammates.

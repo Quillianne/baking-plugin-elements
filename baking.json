@@ -8,7 +8,7 @@
   "license": "GPL-3.0-or-later",
   "web": "dist/web",
   "uses": {
-    "baking.overlay-editor": "1.0"
+    "baking.overlay-editor": "1.2"
   },
   "extends": [
     {
@@ -230,6 +230,118 @@
           "width": 360,
           "height": 70
         }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "caster",
+        "title": {
+          "en": "Caster",
+          "fr": "Commentateur"
+        },
+        "description": {
+          "en": "The boost and the actions of each player, the player on camera and the gauge. Studio theme.",
+          "fr": "Le boost et les actions de chaque joueur, le joueur à la caméra et la jauge. Thème Studio."
+        },
+        "scene": "templates/caster.json",
+        "picture": "templates/caster.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "tournament",
+        "title": {
+          "en": "Tournament",
+          "fr": "Tournoi"
+        },
+        "description": {
+          "en": "The name of the event, both teams at the bottom and the last actions. Slant theme.",
+          "fr": "Le nom de l’événement, les deux équipes en bas et les dernières actions. Thème Biseau."
+        },
+        "scene": "templates/tournament.json",
+        "picture": "templates/tournament.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "arena",
+        "title": {
+          "en": "Arena",
+          "fr": "Arène"
+        },
+        "description": {
+          "en": "Both teams next to the score, the player on camera and the gauge. Arena theme.",
+          "fr": "Les deux équipes à côté du score, le joueur à la caméra et la jauge. Thème Arène."
+        },
+        "scene": "templates/arena.json",
+        "picture": "templates/arena.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "stats",
+        "title": {
+          "en": "Statistics",
+          "fr": "Statistiques"
+        },
+        "description": {
+          "en": "Large tables with all the numbers of the players. Cut theme.",
+          "fr": "De grands tableaux avec toutes les statistiques des joueurs. Thème Tranchant."
+        },
+        "scene": "templates/stats.json",
+        "picture": "templates/stats.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "player",
+        "title": {
+          "en": "Player",
+          "fr": "Joueur"
+        },
+        "description": {
+          "en": "For your own matches: the score, your team and the last actions. Glass theme.",
+          "fr": "Pour tes propres matchs : le score, ton équipe et les dernières actions. Thème Verre."
+        },
+        "scene": "templates/player.json",
+        "picture": "templates/player.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "minimal",
+        "title": {
+          "en": "Minimal",
+          "fr": "Minimal"
+        },
+        "description": {
+          "en": "Only a small score, and the goals. Capsule theme.",
+          "fr": "Juste un petit score, et les buts. Thème Capsule."
+        },
+        "scene": "templates/minimal.json",
+        "picture": "templates/minimal.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "bottom",
+        "title": {
+          "en": "At the bottom",
+          "fr": "Tout en bas"
+        },
+        "description": {
+          "en": "Everything along the bottom of the screen. Impact theme.",
+          "fr": "Tout le long du bas de l’écran. Thème Impact."
+        },
+        "scene": "templates/bottom.json",
+        "picture": "templates/bottom.webp"
       }
     }
   ]

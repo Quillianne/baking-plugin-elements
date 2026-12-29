@@ -52,7 +52,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "boost", CSS);
     const value = h("div", "value");
     const fill = h("div", "fill");
     const rail = h("div", "rail", fill);

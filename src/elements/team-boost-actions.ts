@@ -76,7 +76,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "actions", CSS);
     const rows = new Map<number, Row>();
     let { props } = ctx;
     /** Only in the editor, as long as nothing happens. */

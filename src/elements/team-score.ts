@@ -28,7 +28,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "team-score", CSS);
     const score = h("span");
     box.append(h("div", "panel", score));
     let shown: string | undefined;

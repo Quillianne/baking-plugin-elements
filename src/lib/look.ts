@@ -1,16 +1,27 @@
 /** The settings that elements share, so that they look alike and change alike. */
 
-import { color, font, number, toggle, type Values } from "@bakingcore/overlay-elements";
+import { choice, color, font, number, toggle, type Values } from "@bakingcore/overlay-elements";
 import type { Match, Team } from "@bakingcore/sdk";
 import { readableOn } from "./color.ts";
 import { h, setVar } from "./dom.ts";
 import { sides, teamOf, type Side } from "./match.ts";
 import { t } from "./text.ts";
+import { loadFont, themeNames, themeOf, themes, type Part, type ThemeName } from "./themes.ts";
 
 const group = t("Look", "Style");
 
+const DEFAULT_FONT = "system-ui";
+
 export const look = {
-  font: font("system-ui", { label: t("Font", "Police"), group }),
+  theme: choice(
+    "classic",
+    Object.fromEntries(themeNames.map((name) => [name, themes[name].name])) as Record<
+      ThemeName,
+      { en: string; fr: string }
+    >,
+    { label: t("Theme", "Thème"), group },
+  ),
+  font: font(DEFAULT_FONT, { label: t("Font", "Police"), group }),
   textColor: color("#ffffff", { label: t("Text colour", "Couleur du texte"), group }),
   background: color("#0b0f17e6", { label: t("Background", "Fond"), group }),
   radius: number(12, {
@@ -19,6 +30,7 @@ export const look = {
     min: 0,
     max: 200,
     unit: "px",
+    when: { theme: themeNames.filter((name) => themeOf(name).rounded) },
   }),
 };
 
@@ -45,18 +57,43 @@ const BASE = `
   .cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
 `;
 
+/** The style of the theme of each element, and which theme it holds. */
+const worn = new WeakMap<HTMLElement, { part: Part; style: HTMLStyleElement; key: string }>();
+
 /** Prepares the box of an element, hidden until there is something to show. */
-export function createRoot(root: ShadowRoot, css: string): HTMLElement {
+export function createRoot(root: ShadowRoot, part: Part, css: string): HTMLElement {
   const style = document.createElement("style");
   style.textContent = BASE + css;
+  const themed = document.createElement("style");
   const box = h("div", "root");
   box.hidden = true;
-  root.append(style, box);
+  root.append(style, themed, box);
+  worn.set(box, { part, style: themed, key: "" });
   return box;
 }
 
+function applyTheme(box: HTMLElement, name: ThemeName, font: string): void {
+  const now = worn.get(box);
+  const key = `${name} ${font}`;
+  if (!now || now.key === key) return;
+  now.key = key;
+  const { css, fonts } = themeOf(name);
+  now.style.textContent = (css.all ?? "") + (css[now.part] ?? "");
+  setVar(box, "--font", font);
+  setVar(box, "--numbers", font);
+  if (!fonts || font !== DEFAULT_FONT) return;
+  const { main, numbers = main } = fonts;
+  for (const [variable, file] of [["--font", main], ["--numbers", numbers]] as const) {
+    // Only once it is there: texts are measured again when their font changes.
+    loadFont(file).then(
+      () => now.key === key && setVar(box, variable, `"${file[0]}", ${DEFAULT_FONT}`),
+      () => {},
+    );
+  }
+}
+
 export function applyLook(box: HTMLElement, props: Values<typeof look>): void {
-  setVar(box, "--font", props.font);
+  applyTheme(box, props.theme, props.font);
   setVar(box, "--text", props.textColor);
   setVar(box, "--background", props.background);
   setVar(box, "--radius", `${props.radius}px`);

@@ -34,7 +34,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "player", CSS);
     const name = h("div", "name cut");
     const boostValue = h("div", "boost");
     const fill = h("div", "fill");

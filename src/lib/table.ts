@@ -101,7 +101,7 @@ export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<ty
     props: tableSettings(defaults),
 
     mount(root, ctx) {
-      const box = createRoot(root, CSS);
+      const box = createRoot(root, "table", CSS);
       const blocks = { blue: new Block("blue"), orange: new Block("orange") };
       box.append(blocks.blue.node, blocks.orange.node);
 

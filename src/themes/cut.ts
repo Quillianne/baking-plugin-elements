@@ -44,9 +44,14 @@ export default {
     `,
     actions: `
       .dial .disc { fill: ${FLAT}; }
-      .plate { border-radius: 0; background: ${FLAT}; font-size: calc(48 * var(--u)); clip-path: polygon(0 0, calc(100% - 26 * var(--u)) 0, 100% 100%, 0 100%); padding-right: calc(34 * var(--u)); }
-      .mirror .plate { border-radius: 0; background: ${FLAT}; clip-path: polygon(calc(26 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); padding-left: calc(34 * var(--u)); }
-      .badge { border-radius: 0; }
+      /* Plates and badges lean the same way, by 0.3 of their height. */
+      .plate { border-radius: 0; background: ${FLAT}; font-size: calc(48 * var(--u)); margin-right: calc(-9 * var(--u)); padding-right: calc(34 * var(--u)); clip-path: polygon(0 0, calc(100% - 20 * var(--u)) 0, 100% 100%, 0 100%); }
+      .mirror .plate { border-radius: 0; background: ${FLAT}; margin-left: calc(-9 * var(--u)); padding-left: calc(34 * var(--u)); clip-path: polygon(calc(20 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }
+      .badges { gap: 0; }
+      .badge:not(:first-child) { margin-left: calc(-9 * var(--u)); }
+      .mirror .badge:not(:first-child) { margin: 0 calc(-9 * var(--u)) 0 0; }
+      .badge { border-radius: 0; padding: 0 calc(8 * var(--u)); clip-path: polygon(0 0, calc(100% - 18.6 * var(--u)) 0, 100% 100%, calc(18.6 * var(--u)) 100%); }
+      .mirror .badge { clip-path: polygon(calc(18.6 * var(--u)) 0, 100% 0, calc(100% - 18.6 * var(--u)) 100%, 0 100%); }
       .badge .word { font-size: calc(42 * var(--u)); }
     `,
     boost: `

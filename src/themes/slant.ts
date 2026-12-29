@@ -59,14 +59,18 @@ export default {
       .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }
     `,
     actions: `
-      .plate { border-radius: 0; background: ${GLASS}; clip-path: polygon(0 0, 100% 0, calc(100% - 22 * var(--u)) 100%, 0 100%); text-transform: uppercase; }
-      .mirror .plate { border-radius: 0; background: ${GLASS}; clip-path: polygon(0 0, 100% 0, 100% 100%, calc(22 * var(--u)) 100%); }
-      .badge { border-radius: 0; clip-path: polygon(calc(12 * var(--u)) 0, 100% 0, calc(100% - 12 * var(--u)) 100%, 0 100%); }
+      /* Plates and badges lean the same way, by a quarter of their height. */
+      .plate { border-radius: 0; background: ${GLASS}; text-transform: uppercase; margin-right: calc(-6 * var(--u)); padding-right: calc(28 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 16.5 * var(--u)) 100%, 0 100%); }
+      .mirror .plate { border-radius: 0; background: ${GLASS}; margin-left: calc(-6 * var(--u)); padding-left: calc(28 * var(--u)); clip-path: polygon(calc(16.5 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }
+      .badges { gap: 0; }
+      .badge:not(:first-child) { margin-left: calc(-6 * var(--u)); }
+      .mirror .badge:not(:first-child) { margin: 0 calc(-6 * var(--u)) 0 0; }
+      .badge { border-radius: 0; padding: 0 calc(5 * var(--u)); clip-path: polygon(calc(15.5 * var(--u)) 0, 100% 0, calc(100% - 15.5 * var(--u)) 100%, 0 100%); }
     `,
     boost: `
       circle { stroke-linecap: butt; }
       .bar .dial { clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
-      .rail { border-radius: 0; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+      .rail { border-radius: 0; clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%); }
       .fill { border-radius: 0; }
     `,
     player: `

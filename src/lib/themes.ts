@@ -2,6 +2,7 @@
 
 import arena from "../themes/arena.ts";
 import cut from "../themes/cut.ts";
+import glass from "../themes/glass.ts";
 import slant from "../themes/slant.ts";
 import studio from "../themes/studio.ts";
 import { t } from "./text.ts";
@@ -36,6 +37,7 @@ export const themes = {
   slant,
   arena,
   cut,
+  glass,
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

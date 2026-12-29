@@ -7,16 +7,16 @@
   "author": "Quillianne",
   "license": "GPL-3.0-or-later",
   "compiled": {
-    "vendor/bakingcore-overlay-1.1.0.tgz": "The part of the overlay plugin that elements are made with, until it is on npm. It is only used to build.",
+    "vendor/bakingcore-overlay-elements-1.1.0.tgz": "The part of the Overlay Editor that elements are made with, until it is on npm. It is only used to build.",
     "vendor/bakingcore-sdk-0.1.0.tgz": "The SDK of BakingCore, until it is on npm. It is only used to build."
   },
   "web": "dist/web",
   "uses": {
-    "baking.overlay": "1.0"
+    "baking.overlay-editor": "1.0"
   },
   "extends": [
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "scoreboard",
         "title": {
@@ -36,7 +36,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "team-score",
         "title": {
@@ -56,7 +56,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "clock",
         "title": {
@@ -76,7 +76,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "players",
         "title": {
@@ -96,7 +96,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "team-boost",
         "title": {
@@ -116,7 +116,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "team-boost-actions",
         "variantOf": "baking.elements/team-boost",
@@ -137,7 +137,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "boost",
         "title": {
@@ -157,7 +157,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "player",
         "title": {
@@ -177,7 +177,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "goal",
         "title": {
@@ -197,7 +197,7 @@
       }
     },
     {
-      "point": "baking.overlay@1/elements",
+      "point": "baking.overlay-editor@1/elements",
       "entry": {
         "id": "feed",
         "title": {

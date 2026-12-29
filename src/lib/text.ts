@@ -1,4 +1,4 @@
-import type { Text } from "@bakingcore/overlay";
+import type { Text } from "@bakingcore/overlay-elements";
 
 /** A text in the languages the plugin speaks. */
 export const t = (en: string, fr: string) => ({ en, fr });

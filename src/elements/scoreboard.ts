@@ -1,4 +1,4 @@
-import { defineElement, image, text, toggle } from "@bakingcore/overlay";
+import { defineElement, image, text, toggle } from "@bakingcore/overlay-elements";
 import { bump, fitTwoLines, h, write } from "../lib/dom.ts";
 import { teamName } from "../lib/labels.ts";
 import { live } from "../lib/live.ts";

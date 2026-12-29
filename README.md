@@ -47,7 +47,7 @@ baking dev path/to/baking-plugin-overlay-editor . --scenario spectator
 
 Each file of `src/elements` is an element, listed in `baking.json` under the same
 name. Never rename one: saved overlays refer to it. What they share is in
-`src/lib`. `vendor` holds the BakingCore packages that are not on npm yet.
+`src/lib`.
 
 ## Licence
 

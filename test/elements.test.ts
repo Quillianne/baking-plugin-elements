@@ -4,7 +4,7 @@ import type { ElementContext, ElementDefinition, ElementEntry } from "@bakingcor
 import type { GameEvent, GameState, Match } from "@bakingcore/sdk";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { themeNames, themeOf } from "../src/lib/themes.ts";
-import { match } from "./example.ts";
+import { car, match } from "./example.ts";
 
 const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
   extends: { point: string; entry: ElementEntry }[];
@@ -24,6 +24,7 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
   const root = document.createElement("div").attachShadow({ mode: "open" });
   const states: ((state: GameState) => void)[] = [];
   const events: ((event: GameEvent) => void)[] = [];
+  const watched = new Map<string, (value: unknown) => void>();
   const stop = new AbortController();
   const context = {
     props: { ...defaults, ...changes },
@@ -32,6 +33,10 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
     preview,
     baseUrl: "/",
     signal: stop.signal,
+    watch: (item: string, listener: (value: unknown) => void) => {
+      watched.set(item, listener);
+      return () => {};
+    },
     game: {
       onState: (listener: (state: GameState) => void) => states.push(listener),
       onEvent: (listener: (event: GameEvent) => void) => events.push(listener),
@@ -42,6 +47,7 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
   return {
     box,
     stop: () => stop.abort(),
+    tell: (item: string, value: unknown) => watched.get(item)?.(value),
     show: (seen: Match | null) =>
       states.forEach((listener) => listener({ connection: "connected", match: seen })),
     happen: (event: Partial<GameEvent>) =>
@@ -95,7 +101,7 @@ test("both versions of the team boost share their settings", async () => {
 });
 
 describe.each(entries.map(({ id }) => id))("%s", (id) => {
-  test.skipIf(id === "title")("shows nothing in the menus", async () => {
+  test.skipIf(id === "title" || id === "waiting")("shows nothing in the menus", async () => {
     const element = await place(id);
     element.show(null);
     expect(element.text()).toBe("");
@@ -395,5 +401,173 @@ describe("the end of the match", () => {
     expect(screen.text()).toBe("Defeat Blue 2 Orange 1 200 Score 3 Saves");
     screen.show({ ...ended, localPlayer: 1 });
     expect(screen.text()).toContain("Victory");
+  });
+});
+
+describe("with other plugins", () => {
+  const FIGURES = "baking.replays@1/figures";
+  const SERIES = "baking.tournament@1/series";
+  const SCREEN = "baking.scenes@1/screen";
+
+  const figures = (changes: object = {}) => ({
+    key: "test",
+    players: [
+      { shortcut: 1, boost: 480, speed: 60 },
+      { shortcut: 5, boost: null, speed: null },
+    ],
+    teams: [
+      { boost: 900, speed: 61, possession: 0.6 },
+      { boost: 600, speed: 57, possession: 0.4 },
+    ],
+    ...changes,
+  });
+  const series = (changes: object = {}) => ({
+    event: "Oven Cup",
+    stage: "Final",
+    firstTo: 2,
+    status: "playing",
+    winner: null,
+    // The first team plays in orange.
+    teams: [
+      { name: "Bakers", logo: null, wins: 1, side: 1 },
+      { name: "Millers", logo: null, wins: 0, side: 0 },
+    ],
+    matches: [],
+    next: "",
+    betweenMatches: "countdown",
+    ...changes,
+  });
+
+  test("a comparison comes in its turn, once both teams are known", async () => {
+    vi.useFakeTimers();
+    const versus = await place("versus", { measures: ["possession"], every: 20, seconds: 5 });
+    // From the start of a round to the middle of its last seconds.
+    const round = async (known: object) => {
+      versus.tell(FIGURES, known);
+      versus.show(match());
+      await vi.advanceTimersByTimeAsync(10);
+      expect(versus.text()).toBe("");
+      await vi.advanceTimersByTimeAsync(17_000);
+      versus.show(match());
+      const text = versus.text();
+      await vi.advanceTimersByTimeAsync(2990);
+      versus.show(match());
+      await vi.advanceTimersByTimeAsync(1000);
+      return text;
+    };
+    expect(await round(figures())).toContain("60%");
+    expect(await round(figures({ key: "another match" }))).toBe("");
+    expect(await round(figures({ teams: [{ possession: 0.6 }, { possession: null }] }))).toBe("");
+    vi.useRealTimers();
+  });
+
+  test("the end of the match gains the boost of each player", async () => {
+    const screen = await place("summary", { stats: ["score", "boost"], compared: ["boost"] });
+    const ended = match({ phase: "ended", winner: 0 });
+    screen.show(ended);
+    expect(screen.text()).not.toContain("Boost");
+    screen.tell(FIGURES, figures());
+    screen.show(ended);
+    expect(screen.text()).toContain("480");
+    expect(screen.text()).toContain("900");
+  });
+
+  test("the series shows only for its own matches", async () => {
+    const marks = await place("series");
+    const shown = () => !marks.box.hidden;
+    marks.show(match());
+    expect(shown()).toBe(false);
+    marks.tell(SERIES, series());
+    marks.show(match());
+    expect(shown()).toBe(true);
+    marks.tell(SERIES, series({ status: "waiting" }));
+    marks.show(match());
+    expect(shown()).toBe(false);
+    marks.tell(SERIES, series({ status: "over", winner: 0 }));
+    marks.show(match({ phase: "ended", winner: 1 }));
+    expect(shown()).toBe(true);
+    marks.show(match());
+    expect(shown()).toBe(false);
+  });
+
+  test("teams keep their names when they change sides", async () => {
+    const board = await place("scoreboard");
+    board.tell(SERIES, series());
+    board.show(match());
+    expect(board.text()).toBe("Millers 2 3:24 Bakers 1");
+    board.tell(SERIES, null);
+    board.show(match());
+    expect(board.text()).toBe("Blue 2 3:24 Orange 1");
+  });
+
+  describe("the waiting screen", () => {
+    beforeEach(() => void vi.useFakeTimers());
+    afterEach(() => void vi.useRealTimers());
+
+    test("works by itself", async () => {
+      const screen = await place("waiting", { title: "Croissant TV" });
+      expect(screen.text()).toBe("Croissant TV Back soon");
+      screen.tell(SCREEN, { mode: "waiting", asked: null, until: Date.now() + 65_000 });
+      expect(screen.text()).toBe("Croissant TV Back in 1:05");
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(screen.text()).toBe("Croissant TV Back in 1:00");
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(screen.text()).toBe("Croissant TV Back soon");
+    });
+
+    test("tells the series, each team on its side", async () => {
+      const screen = await place("waiting");
+      screen.tell(SERIES, series({ status: "waiting", next: "Next ones" }));
+      expect(screen.text()).toBe("Oven Cup Final, first to 2 Millers 0 - 1 Bakers Back soon Next Next ones");
+      const numbers = { goals: 1, shots: 4, saves: 2, assists: 0, demos: 0, boostUsed: null, possession: null };
+      screen.tell(
+        SERIES,
+        series({
+          betweenMatches: "numbers",
+          matches: [{ number: 1, score: [3, 1], numbers: { teams: [{ ...numbers, shots: 7 }, numbers] } }],
+        }),
+      );
+      expect(screen.text()).toContain("Match 1: 1 - 3 4 Shots 7");
+      // Unknown for this match.
+      expect(screen.text()).not.toContain("Boost");
+      screen.update({ series: false });
+      expect(screen.text()).toBe("Back soon");
+    });
+  });
+
+  test("the pill opens for a goal and its replay, then closes", async () => {
+    const pill = await place("pill");
+    const state = () => pill.box.querySelector<HTMLElement>(".pill")?.dataset.state;
+    pill.show(match({ phase: "goal" }));
+    // Nobody saw the goal.
+    expect(state()).toBe("play");
+    const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
+    pill.happen({
+      type: "goalScored",
+      data: { scorer, assister: null, lastTouch: null, speed: 90, roundSeconds: 3, location: { x: 0, y: 0, z: 0 } },
+    });
+    pill.show(match({ phase: "goal" }));
+    expect(state()).toBe("goal");
+    expect(pill.text()).toContain("Pretzel 90 km/h, 2-1");
+    pill.show(match({ phase: "goalReplay" }));
+    expect(state()).toBe("replay");
+    pill.show(match({ phase: "countdown" }));
+    expect(state()).toBe("play");
+    pill.show(match({ phase: "ended", winner: 0 }));
+    expect(pill.text()).toBe("");
+  });
+
+  test("a demolished player is said to come back", async () => {
+    vi.useFakeTimers();
+    const players = match().players.map((player) =>
+      player.shortcut === 1 ? { ...player, car: { value: car({ demolished: true }) } } : player,
+    );
+    const columns = await place("boost-columns");
+    columns.show(match({ players }));
+    expect(columns.text()).toContain("3");
+    await vi.advanceTimersByTimeAsync(2000);
+    columns.show(match({ players }));
+    expect(columns.text()).toContain("1");
+    vi.useRealTimers();
   });
 });

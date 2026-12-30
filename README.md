@@ -12,7 +12,7 @@ any other that accepts elements of the `baking.overlay-editor` contract.
 | Time | Time left, or `+0:12` in overtime |
 | Players | One or both teams, with the numbers you choose and the boost |
 | Boost of a team | A bar for each player |
-| Team boost with actions | The boost of each player in a ring, and what they just did: goal, assist, save, demolition, and who demolished whom |
+| Team boost with actions | The same lines, or a ring for each player, and what they just did: goal, assist, save, demolition, and who demolished whom |
 | Team boost in columns | A column that fills up for each player |
 | Boost gauge | The boost of the player on camera, as a ring or a bar, with their speed if you want |
 | Player on camera | Their name, numbers and boost |
@@ -28,6 +28,13 @@ any other that accepts elements of the `baking.overlay-editor` contract.
 
 “Team boost with actions” and “Team boost in columns” are other appearances of “Boost of a
 team”: place that one, then choose them under **Appearance** in the editor.
+
+- **Appearance** decides what is shown and how it is arranged: lines, lines with the
+  actions, columns.
+- **Theme** decides the style: shapes, colours and font. The boost has the shape of the
+  theme, whatever the appearance. “Shape of the boost” brings back a ring next to the actions.
+
+Wherever a boost is shown, its number can be hidden to keep only the bar, ring or column.
 
 Everything follows the size of its box, and can have its own font and colours.
 Texts are in English and French.

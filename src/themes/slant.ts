@@ -59,6 +59,8 @@ export default {
       .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }
     `,
     actions: `
+      .beside { --drop: 4; }
+      .team .name { font-size: calc(33 * var(--u)); }
       /* Plates and badges lean the same way, by a quarter of their height. */
       .plate { border-radius: 0; background: ${GLASS}; text-transform: uppercase; margin-right: calc(-6 * var(--u)); padding-right: calc(28 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 16.5 * var(--u)) 100%, 0 100%); }
       .mirror .plate { border-radius: 0; background: ${GLASS}; margin-left: calc(-6 * var(--u)); padding-left: calc(28 * var(--u)); clip-path: polygon(calc(16.5 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }
@@ -121,7 +123,14 @@ export default {
       .label { text-transform: uppercase; }
       .share { transform: skewX(-18deg); }
     `,
-    columns: `.who { text-transform: uppercase; } .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }`,
+    columns: `
+      /* Columns lean like the badges. */
+      .root { gap: calc(4 * var(--u)); }
+      .column { border-radius: 0; clip-path: polygon(calc(10 * var(--u)) 0, 100% 0, calc(100% - 10 * var(--u)) 100%, 0 100%); background: ${GLASS}; }
+      .value { font-size: calc(36 * var(--u)); translate: calc(4 * var(--u)) 0; }
+      .who { text-transform: uppercase; }
+      .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }
+    `,
     waiting: `
       .teams .team { background: ${PLATE}; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 5 * var(--u)) 100%, calc(5 * var(--u)) 100%); padding: 0 calc(8 * var(--u)); }
       .score { align-self: stretch; display: grid; place-items: center; }

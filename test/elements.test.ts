@@ -99,7 +99,7 @@ test("both versions of the team boost share their settings", async () => {
     ),
   );
   const own = Object.keys(variant ?? {}).filter((name) => !Object.hasOwn(original ?? {}, name));
-  expect(own).toEqual(["actions", "seconds", "words"]);
+  expect(own).toEqual(["actions", "seconds", "words", "gauge"]);
 });
 
 describe.each(entries.map(({ id }) => id))("%s", (id) => {
@@ -168,6 +168,25 @@ test("the boost of others disappears when the game hides it", async () => {
   const players = await place("players", { stats: ["goals"], header: false });
   players.show(asPlayer());
   expect(players.text()).toBe("Croissant 1 10 Brioche 1 Pretzel 1 Strudel 1");
+});
+
+test.each([
+  ["team-boost", {}],
+  ["team-boost-actions", {}],
+  ["team-boost-actions", { gauge: "ring" }],
+  ["boost-columns", {}],
+  ["players", { stats: [], header: false }],
+  ["player", { stats: [] }],
+  ["pill", {}],
+  ["boost", {}],
+])("the boost of %s can do without its number", async (id, changes) => {
+  const element = await place(id, changes);
+  element.show(match());
+  expect(element.text()).toMatch(/\b10\b/);
+  element.update({ showValue: false });
+  element.show(match());
+  expect(element.text()).not.toMatch(/\b10\b/);
+  expect(element.box.hidden).toBe(false);
 });
 
 test("a banner says what the user wrote, in the colour of the team that leads", async () => {
@@ -273,7 +292,7 @@ describe("over time", () => {
   });
 
   test("the team boost shows what each player just did", async () => {
-    const boosts = await place("team-boost-actions");
+    const boosts = await place("team-boost-actions", { gauge: "ring" });
     boosts.show(match());
     expect(boosts.text()).toBe("10 Croissant 20 Brioche");
     boosts.happen(stat("Shot"));
@@ -292,8 +311,26 @@ describe("over time", () => {
     expect(boosts.text()).toBe("10 Croissant 20 Brioche");
   });
 
+  test("actions come beside the same lines as without them", async () => {
+    const [plain, boosts] = [await place("team-boost"), await place("team-boost-actions")];
+    for (const element of [plain, boosts]) element.show(match());
+    const lines = (box: HTMLElement) => box.querySelector(".panel")?.outerHTML;
+    expect(lines(boosts.box)).toBe(lines(plain.box));
+    boosts.happen(stat("Save"));
+    const badges = () => [...boosts.box.querySelectorAll(".beside .badges")].map((node) => node.textContent);
+    expect(badges()).toEqual(["Save", ""]);
+    boosts.show(match({ players: match().players.reverse() }));
+    expect(badges()).toEqual(["Save", ""]);
+
+    // From one shape to the other, without losing what happened.
+    boosts.update({ gauge: "ring" });
+    expect(boosts.text()).toBe("10 Croissant Save 20 Brioche");
+    boosts.update({});
+    expect(badges()).toEqual(["Save", ""]);
+  });
+
   test("a demolition shows on both players", async () => {
-    const boosts = await place("team-boost-actions", { team: "both" });
+    const boosts = await place("team-boost-actions", { team: "both", gauge: "ring" });
     boosts.show(match());
     boosts.happen(stat("Demolish", { shortcut: 5, name: "Pretzel", team: 1 }));
     expect(boosts.text()).toBe("10 Croissant Pretzel 20 Brioche 50 Pretzel Croissant 60 Strudel");
@@ -302,7 +339,7 @@ describe("over time", () => {
   });
 
   test("actions show even when the boost is hidden", async () => {
-    const boosts = await place("team-boost-actions", { team: "orange" });
+    const boosts = await place("team-boost-actions", { team: "orange", gauge: "ring" });
     boosts.show(asPlayer());
     expect(boosts.text()).toBe("Pretzel Strudel");
     boosts.happen(stat("Demolish", { shortcut: 5, name: "Pretzel", team: 1 }));
@@ -310,7 +347,7 @@ describe("over time", () => {
   });
 
   test("the editor has actions to show until there are real ones", async () => {
-    const boosts = await place("team-boost-actions", {}, true);
+    const boosts = await place("team-boost-actions", { gauge: "ring" }, true);
     boosts.show(match());
     expect(boosts.text()).toBe("10 Croissant 20 Brioche");
     boosts.show(match({ phase: "goal" }));

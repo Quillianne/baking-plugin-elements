@@ -29,6 +29,7 @@ export default defineElement({
       label: t("Numbers", "Statistiques"),
     }),
     boost: toggle(true, { label: t("Show the boost", "Afficher le boost") }),
+    showValue: toggle(true, { label: t("Show the boost as a number", "Afficher le boost en chiffres"), when: { boost: true } }),
     ...look,
     ...teamColors,
   },
@@ -56,6 +57,7 @@ export default defineElement({
 
         const boost = props.boost ? boostOf(player.car) : undefined;
         write(boostValue, boost ?? "");
+        boostValue.hidden = boost === undefined || !props.showValue;
         rail.hidden = boost === undefined;
         setVar(fill, "transform", `scaleX(${(boost ?? 0) / 100})`);
 

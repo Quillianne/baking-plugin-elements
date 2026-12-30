@@ -1,0 +1,363 @@
+{
+  "format": "baking.scene",
+  "version": 1,
+  "scene": {
+    "id": "pill",
+    "name": "Pill",
+    "width": 1920,
+    "height": 1080,
+    "layers": [
+      {
+        "id": "match",
+        "name": {
+          "en": "Spectator: match",
+          "fr": "Spectateur : match"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay"
+        ],
+        "viewer": "spectator",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500
+        }
+      },
+      {
+        "id": "me",
+        "name": {
+          "en": "Player: match",
+          "fr": "Joueur : match"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        }
+      },
+      {
+        "id": "myreplay",
+        "name": {
+          "en": "Player: replay of the goal",
+          "fr": "Joueur : replay du but"
+        },
+        "during": [
+          "replay"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500
+        }
+      },
+      {
+        "id": "end",
+        "name": {
+          "en": "Spectator: end of the match",
+          "fr": "Spectateur : fin du match"
+        },
+        "during": [
+          "ended"
+        ],
+        "viewer": "spectator",
+        "motion": {
+          "in": "bottom",
+          "out": "fade",
+          "duration": 600
+        }
+      },
+      {
+        "id": "myend",
+        "name": {
+          "en": "Player: end of the match",
+          "fr": "Joueur : fin du match"
+        },
+        "during": [
+          "ended"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "zoom",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
+        "id": "mygoal",
+        "name": {
+          "en": "Player: goal",
+          "fr": "Joueur : but"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "none",
+          "out": "none",
+          "duration": 500
+        }
+      },
+      {
+        "id": "waiting",
+        "name": {
+          "en": "Waiting screen",
+          "fr": "Écran d’attente"
+        },
+        "during": [
+          "waiting"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
+        "id": "paused",
+        "name": {
+          "en": "Break",
+          "fr": "Pause"
+        },
+        "during": [
+          "paused"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "match1",
+        "plugin": "baking.elements",
+        "element": "pill",
+        "version": 1,
+        "name": {
+          "en": "Everything in one",
+          "fr": "Tout en un"
+        },
+        "x": 180,
+        "y": 714,
+        "width": 1560,
+        "height": 330,
+        "layer": "match",
+        "props": {
+          "players": true,
+          "goal": true,
+          "replay": true,
+          "info": true,
+          "anchor": "bottom",
+          "measures": [
+            "possession",
+            "boost",
+            "shots"
+          ],
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "me1",
+        "plugin": "baking.elements",
+        "element": "pill",
+        "version": 1,
+        "name": {
+          "en": "Score",
+          "fr": "Score"
+        },
+        "x": 778,
+        "y": 16,
+        "width": 364,
+        "height": 232,
+        "layer": "me",
+        "props": {
+          "players": false,
+          "goal": false,
+          "replay": false,
+          "anchor": "top",
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "myreplay1",
+        "plugin": "baking.elements",
+        "element": "title",
+        "version": 1,
+        "x": 850,
+        "y": 16,
+        "width": 220,
+        "height": 60,
+        "layer": "myreplay",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        },
+        "props": {
+          "text": "Replay",
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "myreplay2",
+        "plugin": "baking.elements",
+        "element": "goal",
+        "version": 1,
+        "name": {
+          "en": "Scorer",
+          "fr": "Buteur"
+        },
+        "x": 610,
+        "y": 930,
+        "width": 700,
+        "height": 110,
+        "layer": "myreplay",
+        "props": {
+          "at": "replay",
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "end1",
+        "plugin": "baking.elements",
+        "element": "summary",
+        "version": 1,
+        "x": 130,
+        "y": 60,
+        "width": 1660,
+        "height": 960,
+        "layer": "end",
+        "props": {
+          "who": "all",
+          "stats": [
+            "score",
+            "boost"
+          ],
+          "compared": [
+            "shots",
+            "saves",
+            "boost",
+            "possession",
+            "speed"
+          ],
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "myend1",
+        "plugin": "baking.elements",
+        "element": "summary",
+        "version": 1,
+        "x": 400,
+        "y": 215,
+        "width": 1120,
+        "height": 630,
+        "layer": "myend",
+        "props": {
+          "who": "mine",
+          "stats": [
+            "score",
+            "goals",
+            "assists",
+            "shots",
+            "boost",
+            "speed"
+          ],
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "mygoal1",
+        "plugin": "baking.elements",
+        "element": "transition",
+        "version": 1,
+        "x": 0,
+        "y": 150,
+        "width": 1920,
+        "height": 200,
+        "layer": "mygoal",
+        "props": {
+          "on": [
+            "goal"
+          ],
+          "size": "band",
+          "seconds": 1.8,
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "waiting1",
+        "plugin": "baking.elements",
+        "element": "waiting",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "layer": "waiting",
+        "props": {
+          "kind": "waiting",
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      },
+      {
+        "id": "paused1",
+        "plugin": "baking.elements",
+        "element": "waiting",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "layer": "paused",
+        "props": {
+          "kind": "paused",
+          "theme": "pill",
+          "gameColors": false,
+          "blue": "#5f8dff",
+          "orange": "#ff8b4a"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

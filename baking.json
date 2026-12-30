@@ -1,14 +1,23 @@
 {
   "id": "baking.elements",
   "name": "Match elements",
-  "version": "1.0.0",
-  "api": 1,
+  "version": "1.1.0",
+  "api": 2,
   "description": "The score, the time, the players, the boost and the goals, to place in overlays.",
   "author": "Quillianne",
   "license": "GPL-3.0-or-later",
   "web": "dist/web",
   "uses": {
-    "baking.overlay-editor": "1.2"
+    "baking.overlay-editor": "1.2",
+    "baking.scenes": "1.4",
+    "baking.replays": {
+      "version": "1.1",
+      "optional": true
+    },
+    "baking.tournament": {
+      "version": "1.0",
+      "optional": true
+    }
   },
   "extends": [
     {
@@ -273,6 +282,107 @@
       }
     },
     {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "boost-columns",
+        "title": {
+          "en": "Team boost in columns",
+          "fr": "Boost d’une équipe en colonnes"
+        },
+        "description": {
+          "en": "A column for each player, and when a demolished one comes back.",
+          "fr": "Une colonne par joueur, et le retour de ceux qui sont démolis."
+        },
+        "module": "boost-columns.js",
+        "icon": "icons/boost-columns.svg",
+        "size": {
+          "width": 318,
+          "height": 250
+        },
+        "variantOf": "baking.elements/team-boost"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "pill",
+        "title": {
+          "en": "All in one",
+          "fr": "Tout en un"
+        },
+        "description": {
+          "en": "Score, time and boost in one shape, which opens for goals.",
+          "fr": "Score, temps et boost dans une seule forme, qui s’ouvre pour les buts."
+        },
+        "module": "pill.js",
+        "icon": "icons/pill.svg",
+        "size": {
+          "width": 1560,
+          "height": 330
+        }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "versus",
+        "title": {
+          "en": "Number in passing",
+          "fr": "Info qui passe"
+        },
+        "description": {
+          "en": "Possession, boost used or shots of both teams, a few seconds at a time.",
+          "fr": "Possession, boost utilisé ou tirs des deux équipes, quelques secondes à la fois."
+        },
+        "module": "versus.js",
+        "icon": "icons/versus.svg",
+        "size": {
+          "width": 640,
+          "height": 92
+        }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "series",
+        "title": {
+          "en": "Series",
+          "fr": "Série"
+        },
+        "description": {
+          "en": "Matches won by each team. Needs the Tournament plugin.",
+          "fr": "Matchs gagnés par chaque équipe. Demande le plugin Tournoi."
+        },
+        "module": "series.js",
+        "icon": "icons/series.svg",
+        "size": {
+          "width": 360,
+          "height": 34
+        }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "waiting",
+        "title": {
+          "en": "Waiting screen",
+          "fr": "Écran d’attente"
+        },
+        "description": {
+          "en": "A countdown, the teams and the next match, for the waiting screen or a break.",
+          "fr": "Un compte à rebours, les équipes et le match suivant, pour l’attente ou la pause."
+        },
+        "module": "waiting.js",
+        "icon": "icons/waiting.svg",
+        "size": {
+          "width": 1920,
+          "height": 1080
+        }
+      }
+    },
+    {
       "point": "baking.overlay-editor@1/templates",
       "entry": {
         "id": "match",
@@ -466,6 +576,38 @@
             }
           }
         ]
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "poster",
+        "title": {
+          "en": "Poster",
+          "fr": "Affiche"
+        },
+        "description": {
+          "en": "Ink on paper and very large letters, from the match to the waiting screen.",
+          "fr": "De l’encre sur du papier et de très grandes lettres, du match à l’écran d’attente."
+        },
+        "scene": "templates/poster.json",
+        "picture": "templates/poster.webp"
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "pill",
+        "title": {
+          "en": "Pill",
+          "fr": "Pastille"
+        },
+        "description": {
+          "en": "One shape at the bottom that opens for goals, their replay and the final numbers.",
+          "fr": "Une seule forme en bas, qui s’ouvre pour les buts, leur replay et les statistiques de fin."
+        },
+        "scene": "templates/pill.json",
+        "picture": "templates/pill.webp"
       }
     }
   ]

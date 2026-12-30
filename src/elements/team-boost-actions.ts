@@ -17,8 +17,9 @@ const CSS = `
   }
   .root.lines { --gap: min(2cqh, 8px); --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / var(--lines)); }
   .team { flex: none; display: flex; align-items: flex-start; }
-  /* The rest is for three badges, or one with its word. */
-  .team .panel { width: min(430 * var(--u), 100cqw - 217 * var(--u)); }
+  /* The rest is for two badges, or one with its word. */
+  .team .panel { width: min(430 * var(--u), 100cqw - 182 * var(--u)); }
+  .beside .badge:nth-child(n + 3) { display: none; }
   .beside { flex: 1; min-width: 0; margin-left: calc(12 * var(--u)); }
   /* Themes that leave a gap above each line set --drop. */
   .beside .badges { height: var(--row); padding-top: calc(var(--drop, 0) * var(--u)); }

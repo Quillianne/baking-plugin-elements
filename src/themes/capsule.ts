@@ -49,6 +49,13 @@ export default {
       .followed .boost { color: inherit; }
       .bar { height: calc(9 * var(--u)); background: none; }
     `,
+    columns: `
+      .column { border-radius: 9999px; box-shadow: ${EDGE}; }
+      .value { top: calc(22 * var(--u)); font-size: calc(42 * var(--u)); }
+      .who { font-size: calc(32 * var(--u)); }
+      .who, .followed .who { bottom: calc(26 * var(--u)); width: calc(150 * var(--u)); }
+      .followed::after { box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--text); }
+    `,
     actions: `
       .beside { --drop: 8; }
       .plate { border-radius: 0 9999px 9999px 0; background: var(--background); font-size: calc(42 * var(--u)); }

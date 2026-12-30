@@ -42,6 +42,15 @@ export default {
       .name, .stat { font-size: calc(52 * var(--u)); }
       .boost { font-size: calc(56 * var(--u)); }
     `,
+    columns: `
+      /* Columns lean like the badges. */
+      .root { gap: calc(4 * var(--u)); }
+      .column { border-radius: 0; background: ${FLAT}; clip-path: polygon(0 0, calc(100% - 10 * var(--u)) 0, 100% 100%, calc(10 * var(--u)) 100%); }
+      .mirror .column { clip-path: polygon(calc(10 * var(--u)) 0, 100% 0, calc(100% - 10 * var(--u)) 100%, 0 100%); }
+      .value { font-size: calc(50 * var(--u)); translate: calc(-4 * var(--u)) 0; }
+      .mirror .value { translate: calc(4 * var(--u)) 0; }
+      .who { font-size: calc(36 * var(--u)); }
+    `,
     actions: `
       .beside { --drop: 8; }
       .dial .disc { fill: ${FLAT}; }

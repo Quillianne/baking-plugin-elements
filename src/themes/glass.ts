@@ -45,6 +45,12 @@ export default {
       .player:has(.bar:not([hidden])) > :not(.bar) { translate: 0 calc(-7 * var(--u)); }
       .fill { border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--team) 80%, #000), var(--team)); }
     `,
+    columns: `
+      .column { border-radius: calc(var(--radius) * 0.8); background: ${PANE}; box-shadow: ${LINE}; }
+      .fill { background: linear-gradient(0deg, color-mix(in srgb, var(--team) 80%, #000), var(--team)); }
+      .value { font-size: calc(34 * var(--u)); }
+      .followed::after { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--text); }
+    `,
     actions: `
       .beside { --drop: 8; }
       .plate { border-radius: var(--radius); background: ${PANE}; box-shadow: ${LINE}; font-size: calc(32 * var(--u)); }

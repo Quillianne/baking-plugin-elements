@@ -40,6 +40,11 @@ export default {
       .bar { height: calc(9 * var(--u)); }
       .line { height: calc(var(--row) - 3 * var(--u)); }
     `,
+    columns: `
+      .column { border-top: calc(8 * var(--u)) solid var(--team); }
+      .value { font-size: calc(32 * var(--u)); }
+      .who { font-size: calc(24 * var(--u)); }
+    `,
     actions: `
       .plate { font-size: calc(28 * var(--u)); background: var(--background); border-radius: calc(var(--radius) * 0.5); }
       .mirror .plate { background: var(--background); border-radius: calc(var(--radius) * 0.5); }

@@ -122,7 +122,14 @@ export default {
       .label { text-transform: uppercase; }
       .share { transform: skewX(-18deg); }
     `,
-    columns: `.who { text-transform: uppercase; } .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }`,
+    columns: `
+      /* Columns lean like the badges. */
+      .root { gap: calc(4 * var(--u)); }
+      .column { border-radius: 0; clip-path: polygon(calc(10 * var(--u)) 0, 100% 0, calc(100% - 10 * var(--u)) 100%, 0 100%); background: ${GLASS}; }
+      .value { font-size: calc(36 * var(--u)); translate: calc(4 * var(--u)) 0; }
+      .who { text-transform: uppercase; }
+      .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }
+    `,
     waiting: `
       .teams .team { background: ${PLATE}; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 5 * var(--u)) 100%, calc(5 * var(--u)) 100%); padding: 0 calc(8 * var(--u)); }
       .score { align-self: stretch; display: grid; place-items: center; }

@@ -10,11 +10,11 @@ import { tableSettings } from "../lib/table.ts";
 const CSS = `
   .root { --u: min(0.4cqh, calc(100cqw / (var(--columns) * 106))); display: flex; align-items: flex-end; gap: calc(14 * var(--u)); }
   .root.mirror { justify-content: flex-end; }
-  .column { flex: 0 0 calc(92 * var(--u)); height: calc(250 * var(--u)); position: relative; overflow: hidden; background: var(--background); }
+  .column { flex: 0 0 calc(92 * var(--u)); height: calc(250 * var(--u)); position: relative; overflow: hidden; border-radius: var(--radius); background: var(--background); }
   .fill { position: absolute; inset: 0; background: var(--team); transform-origin: bottom; transition: transform 0.1s linear; }
   .value { position: absolute; left: 0; right: 0; top: calc(14 * var(--u)); text-align: center; font-size: calc(40 * var(--u)); font-weight: 800; }
   .who { position: absolute; left: 50%; bottom: calc(14 * var(--u)); width: calc(170 * var(--u)); transform-origin: 0 50%; transform: translateY(50%) rotate(-90deg); font-size: calc(28 * var(--u)); }
-  .followed { box-shadow: inset 0 calc(-6 * var(--u)) var(--text); }
+  .followed::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 calc(-6 * var(--u)) var(--text); }
   .followed .who { bottom: calc(20 * var(--u)); }
   .out { background: repeating-linear-gradient(135deg, var(--background) 0 calc(14 * var(--u)), color-mix(in srgb, var(--background) 80%, #fff) calc(14 * var(--u)) calc(28 * var(--u))); }
   .out .value { font-size: calc(76 * var(--u)); }

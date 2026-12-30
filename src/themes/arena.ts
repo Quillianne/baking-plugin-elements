@@ -45,6 +45,11 @@ export default {
       .stat { font-size: calc(42 * var(--u)); }
       .boost { font-size: calc(46 * var(--u)); }
     `,
+    columns: `
+      .column { border-radius: 3px; }
+      .value { font-size: calc(46 * var(--u)); }
+      .who { font-size: calc(34 * var(--u)); }
+    `,
     actions: `
       .beside { --drop: 8; }
       .plate { border-radius: 3px; background: linear-gradient(90deg, ${FADE} 70%); font-size: calc(42 * var(--u)); }

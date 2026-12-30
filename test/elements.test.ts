@@ -170,6 +170,25 @@ test("the boost of others disappears when the game hides it", async () => {
   expect(players.text()).toBe("Croissant 1 10 Brioche 1 Pretzel 1 Strudel 1");
 });
 
+test.each([
+  ["team-boost", {}],
+  ["team-boost-actions", {}],
+  ["team-boost-actions", { gauge: "ring" }],
+  ["boost-columns", {}],
+  ["players", { stats: [], header: false }],
+  ["player", { stats: [] }],
+  ["pill", {}],
+  ["boost", {}],
+])("the boost of %s can do without its number", async (id, changes) => {
+  const element = await place(id, changes);
+  element.show(match());
+  expect(element.text()).toMatch(/\b10\b/);
+  element.update({ showValue: false });
+  element.show(match());
+  expect(element.text()).not.toMatch(/\b10\b/);
+  expect(element.box.hidden).toBe(false);
+});
+
 test("a banner says what the user wrote, in the colour of the team that leads", async () => {
   const banner = await place("title", { text: "Finals", team: "leading" });
   expect(banner.text()).toBe("Finals");

@@ -20,7 +20,7 @@ const CSS = `
   .out .value { font-size: calc(76 * var(--u)); }
 `;
 
-const { stats, header, boost, ...props } = tableSettings({
+const { stats, header, boost, showValue, onlyKnown, ...shared } = tableSettings({
   team: "blue",
   stats: [],
   header: false,
@@ -29,7 +29,7 @@ const { stats, header, boost, ...props } = tableSettings({
 
 /** Another version of `team-boost`: they share the names of their settings. */
 export default defineElement({
-  props: { ...props, onlyKnown: { ...props.onlyKnown, when: {} } },
+  props: { showValue: { ...showValue, when: {} }, ...shared, onlyKnown: { ...onlyKnown, when: {} } },
 
   mount(root, ctx) {
     const box = createRoot(root, "columns", CSS);
@@ -61,7 +61,7 @@ export default defineElement({
           const column = columns[index] as Column;
           applySide(column.node, side);
           const followed = props.followed && player.shortcut === match.target?.shortcut;
-          column.paint(player, followed, match.phase === "podium" ? undefined : respawns.left(player));
+          column.paint(player, props.showValue, followed, match.phase === "podium" ? undefined : respawns.left(player));
         }
       },
       { maxRate: 20 },
@@ -75,10 +75,10 @@ class Column {
   readonly #name = h("div", "who cut");
   readonly node = h("div", "column", this.#fill, this.#value, this.#name);
 
-  paint(player: Player, followed: boolean, away: number | undefined): void {
+  paint(player: Player, showValue: boolean, followed: boolean, away: number | undefined): void {
     const boost = boostOf(player.car);
     write(this.#name, player.name);
-    write(this.#value, away ?? boost ?? "");
+    write(this.#value, away ?? (showValue ? boost : undefined) ?? "");
     setVar(this.#fill, "transform", `scaleY(${(boost ?? 0) / 100})`);
     this.node.classList.toggle("out", away !== undefined);
     this.node.classList.toggle("followed", followed);

@@ -37,7 +37,7 @@ export default defineElement({
       { ring: t("Ring", "Cercle"), bar: t("Bar", "Barre") },
       { label: t("Shape", "Forme") },
     ),
-    showValue: toggle(true, { label: t("Show the number", "Afficher le nombre") }),
+    showValue: toggle(true, { label: t("Show the boost as a number", "Afficher le boost en chiffres") }),
     speed: toggle(false, {
       label: t("Show the speed", "Afficher la vitesse"),
       when: { shape: "ring" },

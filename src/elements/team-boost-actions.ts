@@ -52,7 +52,7 @@ const CSS = `
   ${BADGES}
 `;
 
-const { stats, boost, header, onlyKnown, ...shared } = tableSettings({
+const { stats, boost, header, showValue, onlyKnown, ...shared } = tableSettings({
   team: "blue",
   stats: [],
   header: false,
@@ -88,6 +88,7 @@ export default defineElement({
       { theme: t("As in the theme", "Comme le thème"), ring: t("Ring", "Cercle") },
       { label: t("Shape of the boost", "Forme du boost") },
     ),
+    showValue: { ...showValue, when: {} },
     ...shared,
     onlyKnown: known,
   },
@@ -160,12 +161,14 @@ export default defineElement({
             rowOf(player.shortcut).paint(player, side, {
               followed: props.followed && player.shortcut === match?.target?.shortcut,
               playing: match?.phase !== "podium",
+              value: props.showValue,
             });
           }
         } else if (players.length > 0) {
           teams[side].block.paint(match as Match, players, {
             stats: [],
             boost: true,
+            value: props.showValue,
             titles: undefined,
             followed: props.followed ? match?.target?.shortcut : undefined,
           });
@@ -246,11 +249,11 @@ class Row {
     return this.#node;
   }
 
-  paint(player: Player, side: Side, { followed, playing }: { followed: boolean; playing: boolean }): void {
+  paint(player: Player, side: Side, { followed, playing, value }: { followed: boolean; playing: boolean; value: boolean }): void {
     applySide(this.#node, side);
     write(this.#name, player.name);
     const boost = boostOf(player.car);
-    write(this.#value, boost ?? "");
+    write(this.#value, (value ? boost : undefined) ?? "");
     // A round end shows even when the length is zero.
     setVar(this.#level, "visibility", boost ? "visible" : "hidden");
     setVar(this.#level, "stroke-dasharray", `${boost ?? 0} 100`);

@@ -75,7 +75,7 @@ shared, a free one replaces it.
 
 ## Ready-made overlays
 
-**New scene**, in the editor, offers overlays made of these elements. The
+**New overlay**, in the editor, offers overlays made of these elements. The
 first two come in every theme. The one you choose becomes a scene of yours, where everything can be
 moved, changed or removed.
 

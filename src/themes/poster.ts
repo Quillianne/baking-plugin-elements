@@ -43,10 +43,10 @@ export default {
     `,
     columns: `
       .root { --ink: #15120f; color: var(--paper); }
-      .column { background: color-mix(in srgb, var(--ink) 85%, transparent); }
+      .column { border-radius: 0; background: color-mix(in srgb, var(--ink) 85%, transparent); }
       .value, .who { ${BIG} }
       .out { background: repeating-linear-gradient(135deg, var(--ink) 0 calc(14 * var(--u)), #3a342e calc(14 * var(--u)) calc(28 * var(--u))); }
-      .followed { box-shadow: inset 0 calc(-8 * var(--u)) var(--paper); }
+      .followed::after { box-shadow: inset 0 calc(-8 * var(--u)) var(--paper); }
     `,
     actions: `
       .plate, .mirror .plate { background: var(--background); border-radius: 0; ${BIG} }

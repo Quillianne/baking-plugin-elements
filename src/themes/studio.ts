@@ -44,6 +44,12 @@ export default {
       .player .stat, .player .boost { align-self: stretch; display: grid; align-items: center; justify-content: center; border-left: 1px solid #ffffff24; }
       .mirror .player .stat, .mirror .player .boost { border-left: 0; border-right: 1px solid #ffffff24; }
     `,
+    columns: `
+      .column { border-radius: 0; background: ${GLOSS}, var(--background); box-shadow: inset 0 0 0 1px #ffffff2e; }
+      .fill { box-shadow: 0 0 calc(14 * var(--u)) var(--team); }
+      .followed::after { box-shadow: inset 0 0 0 calc(4 * var(--u)) var(--text); }
+      .who { text-transform: uppercase; }
+    `,
     actions: `
       .plate { border-radius: 0; background: ${GLOSS}, var(--background); box-shadow: inset 0 calc(-6 * var(--u)) 0 var(--team), inset 0 0 0 1px #ffffff2e; text-transform: uppercase; font-size: calc(30 * var(--u)); }
       .mirror .plate { border-radius: 0; background: ${GLOSS}, var(--background); }

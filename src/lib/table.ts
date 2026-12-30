@@ -24,14 +24,8 @@ interface Defaults {
   onlyKnown: boolean;
 }
 
-/** `--row` is the height of a line. It follows the box and the number of lines. */
-const CSS = `
-  .root {
-    --gap: min(2cqh, 8px);
-    --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / (var(--lines) + 0.6 * var(--heads)));
-    --u: min(var(--row) / 100, 0.19cqw);
-    display: flex; flex-direction: column; gap: var(--gap);
-  }
+/** The lines of players. Sizes are in `--u`, and `--row` is the height of a line. */
+export const LINES = `
   .panel { flex: none; }
   .line { display: flex; align-items: center; position: relative; height: var(--row); padding: 0 calc(22 * var(--u)); }
   .line.head { height: calc(0.6 * var(--row)); background: var(--team); color: var(--on-team); }
@@ -55,6 +49,17 @@ const CSS = `
   .mirror .fill { transform-origin: right; }
 `;
 
+/** `--row` follows the box and the number of lines. */
+const CSS = `
+  .root {
+    --gap: min(2cqh, 8px);
+    --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / (var(--lines) + 0.6 * var(--heads)));
+    --u: min(var(--row) / 100, 0.19cqw);
+    display: flex; flex-direction: column; gap: var(--gap);
+  }
+  ${LINES}
+`;
+
 export const tableSettings = (defaults: Defaults) => ({
   team: choice(
     defaults.team,
@@ -69,6 +74,7 @@ export const tableSettings = (defaults: Defaults) => ({
       "Quand vous jouez, le jeu ne donne que le vôtre.",
     ),
   }),
+  showValue: toggle(true, { label: t("Show the boost as a number", "Afficher le boost en chiffres"), when: { boost: true } }),
   onlyKnown: toggle(defaults.onlyKnown, {
     label: t("Hide players whose boost is unknown", "Masquer les joueurs au boost inconnu"),
     when: { boost: true },
@@ -133,6 +139,7 @@ export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<ty
             block.paint(match, players, {
               stats: props.stats,
               boost: props.boost,
+              value: props.showValue,
               titles: props.header
                 ? {
                     name: teamName(match, side, ctx.language),
@@ -153,15 +160,17 @@ export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<ty
   });
 }
 
-interface Options {
+export interface Options {
   stats: readonly Stat[];
   boost: boolean;
+  /** The number of the boost, besides its bar. */
+  value: boolean;
   titles: { name: string; stats: string[] } | undefined;
   followed: number | undefined;
 }
 
 /** The players of one team. */
-class Block {
+export class Block {
   readonly node = h("div", "panel");
   #lines: Line[] = [];
   #layout = "";
@@ -171,19 +180,19 @@ class Block {
   }
 
   paint(match: Match, players: Player[], options: Options): void {
-    const { stats, boost, titles, followed } = options;
+    const { stats, boost, value, titles, followed } = options;
     // Lines are only made again when there are others to show.
-    const layout = JSON.stringify([players.length, stats, boost, titles]);
+    const layout = JSON.stringify([players.length, stats, boost, value, titles]);
     if (layout !== this.#layout) {
       this.#layout = layout;
-      this.#lines = players.map(() => new Line(stats.length, boost));
+      this.#lines = players.map(() => new Line(stats.length, boost, value));
       const head = titles && [
         h(
           "div",
           "line head",
           h("div", "name cut", titles.name),
           ...titles.stats.map((title) => h("div", "stat cut", title)),
-          ...(boost ? [h("div", "boost")] : []),
+          ...(boost && value ? [h("div", "boost")] : []),
         ),
       ];
       this.node.replaceChildren(...(head ?? []), ...this.#lines.map(({ node }) => node));
@@ -202,10 +211,11 @@ class Line {
   readonly #fill = h("div", "fill");
   readonly #bar = h("div", "bar", this.#fill);
 
-  constructor(stats: number, boost: boolean) {
+  constructor(stats: number, boost: boolean, value: boolean) {
     this.#stats = Array.from({ length: stats }, () => h("div", "stat"));
     this.node = h("div", "line player", this.#name, ...this.#stats);
-    if (boost) this.node.append(this.#boost, this.#bar);
+    if (boost && value) this.node.append(this.#boost);
+    if (boost) this.node.append(this.#bar);
   }
 
   paint(player: Player, stats: readonly Stat[], followed: boolean, playing: boolean): void {

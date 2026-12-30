@@ -73,6 +73,10 @@ const EXAMPLE: Goal = {
 export default defineElement({
   props: {
     players: toggle(true, { label: t("Show the players", "Afficher les joueurs") }),
+    showValue: toggle(true, {
+      label: t("Show the boost as a number", "Afficher le boost en chiffres"),
+      when: { players: true },
+    }),
     goal: toggle(true, { label: t("Open for a goal", "S’ouvrir pour un but") }),
     replay: toggle(true, { label: t("Name the scorer in the replay", "Nommer le buteur pendant le replay") }),
     info: toggle(true, { label: t("Show a number from time to time", "Montrer une statistique de temps en temps"), when: { players: true } }),
@@ -166,7 +170,7 @@ export default defineElement({
             write(count, now);
           }
           lists[side].node.hidden = !props.players;
-          if (props.players) lists[side].paint(match, respawns);
+          if (props.players) lists[side].paint(match, respawns, props.showValue);
         }
         shownKey = match.key;
         if (state !== "play" && goal) paintGoal(match, goal, state === "goal" ? open : again, props.unit);
@@ -199,14 +203,14 @@ class List {
   }
   readonly #side: Side;
 
-  paint(match: Match, respawns: Respawns): void {
+  paint(match: Match, respawns: Respawns, showValue: boolean): void {
     const players = playersOf(match, this.#side, "game");
     if (players.length !== this.#ones.length) {
       this.#ones = players.map(() => new One());
       this.node.replaceChildren(...this.#ones.map(({ node }) => node));
     }
     for (const [index, player] of players.entries()) {
-      this.#ones[index]?.paint(player, player.shortcut === match.target?.shortcut, respawns.left(player));
+      this.#ones[index]?.paint(player, showValue, player.shortcut === match.target?.shortcut, respawns.left(player));
     }
   }
 }
@@ -218,10 +222,10 @@ class One {
   readonly #track = h("div", "track", this.#level);
   readonly node = h("div", "one", h("div", "who", this.#name, this.#value), this.#track);
 
-  paint(player: Player, followed: boolean, away: number | undefined): void {
+  paint(player: Player, showValue: boolean, followed: boolean, away: number | undefined): void {
     const boost = boostOf(player.car);
     write(this.#name, player.name);
-    write(this.#value, away === undefined ? (boost ?? "") : `↻ ${away} s`);
+    write(this.#value, away === undefined ? ((showValue ? boost : undefined) ?? "") : `↻ ${away} s`);
     // The game may hide it.
     this.#track.hidden = boost === undefined;
     setVar(this.#level, "transform", `scaleX(${(boost ?? 0) / 100})`);

@@ -42,7 +42,17 @@ export default {
       .name, .stat { font-size: calc(52 * var(--u)); }
       .boost { font-size: calc(56 * var(--u)); }
     `,
+    columns: `
+      /* Columns lean like the badges. */
+      .root { gap: calc(4 * var(--u)); }
+      .column { border-radius: 0; background: ${FLAT}; clip-path: polygon(0 0, calc(100% - 10 * var(--u)) 0, 100% 100%, calc(10 * var(--u)) 100%); }
+      .mirror .column { clip-path: polygon(calc(10 * var(--u)) 0, 100% 0, calc(100% - 10 * var(--u)) 100%, 0 100%); }
+      .value { font-size: calc(50 * var(--u)); translate: calc(-4 * var(--u)) 0; }
+      .mirror .value { translate: calc(4 * var(--u)) 0; }
+      .who { font-size: calc(36 * var(--u)); }
+    `,
     actions: `
+      .beside { --drop: 8; }
       .dial .disc { fill: ${FLAT}; }
       /* Plates and badges lean the same way, by 0.3 of their height. */
       .plate { border-radius: 0; background: ${FLAT}; font-size: calc(48 * var(--u)); margin-right: calc(-9 * var(--u)); padding-right: calc(34 * var(--u)); clip-path: polygon(0 0, calc(100% - 20 * var(--u)) 0, 100% 100%, 0 100%); }
@@ -52,7 +62,7 @@ export default {
       .mirror .badge:not(:first-child) { margin: 0 calc(-9 * var(--u)) 0 0; }
       .badge { border-radius: 0; padding: 0 calc(8 * var(--u)); clip-path: polygon(0 0, calc(100% - 18.6 * var(--u)) 0, 100% 100%, calc(18.6 * var(--u)) 100%); }
       .mirror .badge { clip-path: polygon(calc(18.6 * var(--u)) 0, 100% 0, calc(100% - 18.6 * var(--u)) 100%, 0 100%); }
-      .badge .word { font-size: calc(42 * var(--u)); }
+      .badge .word { font-size: calc(38 * var(--u)); }
     `,
     boost: `
       .disc { fill: ${FLAT}; }

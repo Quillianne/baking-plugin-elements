@@ -47,12 +47,14 @@ export default {
       .out .value { font-size: calc(60 * var(--u)); }
       .who { font-size: calc(21 * var(--u)); font-weight: 500; }
       .who, .followed .who { bottom: calc(26 * var(--u)); width: calc(150 * var(--u)); }
-      .followed { box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--text); }
+      .followed::after { box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--text); }
     `,
     actions: `
+      .beside { --drop: 8; }
       .plate, .mirror .plate { background: var(--background); border-radius: 99px; font-size: calc(26 * var(--u)); font-weight: 500; }
       .value { ${NUMBER} }
       .badge { border-radius: 99px; }
+      .badge .word { font-size: calc(24 * var(--u)); }
     `,
     boost: `
       .value { font-weight: 700; } .ring .value { font-size: min(28cqw, 28cqh); }

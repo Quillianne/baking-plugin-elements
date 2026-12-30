@@ -62,7 +62,7 @@ export default {
       .mirror .badge:not(:first-child) { margin: 0 calc(-9 * var(--u)) 0 0; }
       .badge { border-radius: 0; padding: 0 calc(8 * var(--u)); clip-path: polygon(0 0, calc(100% - 18.6 * var(--u)) 0, 100% 100%, calc(18.6 * var(--u)) 100%); }
       .mirror .badge { clip-path: polygon(calc(18.6 * var(--u)) 0, 100% 0, calc(100% - 18.6 * var(--u)) 100%, 0 100%); }
-      .badge .word { font-size: calc(42 * var(--u)); }
+      .badge .word { font-size: calc(38 * var(--u)); }
     `,
     boost: `
       .disc { fill: ${FLAT}; }

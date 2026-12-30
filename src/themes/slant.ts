@@ -60,6 +60,7 @@ export default {
     `,
     actions: `
       .beside { --drop: 4; }
+      .team .name { font-size: calc(33 * var(--u)); }
       /* Plates and badges lean the same way, by a quarter of their height. */
       .plate { border-radius: 0; background: ${GLASS}; text-transform: uppercase; margin-right: calc(-6 * var(--u)); padding-right: calc(28 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 16.5 * var(--u)) 100%, 0 100%); }
       .mirror .plate { border-radius: 0; background: ${GLASS}; margin-left: calc(-6 * var(--u)); padding-left: calc(28 * var(--u)); clip-path: polygon(calc(16.5 * var(--u)) 0, 100% 0, 100% 100%, 0 100%); }

@@ -54,6 +54,7 @@ export default {
       .plate, .mirror .plate { background: var(--background); border-radius: 99px; font-size: calc(26 * var(--u)); font-weight: 500; }
       .value { ${NUMBER} }
       .badge { border-radius: 99px; }
+      .badge .word { font-size: calc(24 * var(--u)); }
     `,
     boost: `
       .value { font-weight: 700; } .ring .value { font-size: min(28cqw, 28cqh); }

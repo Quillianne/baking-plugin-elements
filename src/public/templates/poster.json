@@ -593,9 +593,9 @@
           "en": "Scorer",
           "fr": "Buteur"
         },
-        "x": 560,
+        "x": 480,
         "y": 970,
-        "width": 800,
+        "width": 960,
         "height": 110,
         "layer": "myreplay",
         "motion": {

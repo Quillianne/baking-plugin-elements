@@ -75,8 +75,8 @@ export default {
     goal: `
       .title { ${TEAM} ${BIG} font-style: normal; }
       .who { display: flex; align-items: baseline; gap: calc(26 * var(--u)); }
-      .scorer { ${BIG} font-size: calc(58 * var(--u) * var(--fit, 1)); color: var(--team); }
-      .assist { font-size: calc(26 * var(--u) * var(--fit, 1)); opacity: 1; }
+      .scorer { ${BIG} font-size: calc(58 * var(--u) * var(--fit, 1)); color: var(--team); flex: none; max-width: 75%; }
+      .assist { font-size: calc(26 * var(--u) * var(--fit, 1)); opacity: 1; min-width: 0; }
       .speed { ${BIG} font-size: calc(44 * var(--u)); }
     `,
     feed: `.line { border: 0; padding-left: 0; ${BIG} } .line .cut:first-child { ${TEAM} height: 100%; display: flex; align-items: center; padding: 0 calc(24 * var(--u)); } .right .line { border: 0; } .action { font-family: var(--font); text-transform: none; opacity: 1; }`,
@@ -166,7 +166,7 @@ export default {
       .event .stage { margin: 0; flex: none; opacity: 1; font-size: calc(3.2 * var(--u)); }
       .count .word { position: absolute; left: calc(5.8 * var(--u)); top: calc(14 * var(--u)); opacity: 1; text-transform: none; }
       .count .time { position: absolute; left: calc(4.4 * var(--u)); top: calc(17 * var(--u)); ${BIG} font-size: calc(58 * var(--u)); letter-spacing: -0.02em; line-height: 1.1; }
-      .count .soon { position: absolute; left: calc(5.5 * var(--u)); top: calc(26 * var(--u)); max-width: calc(110 * var(--u)); ${BIG} font-size: calc(26 * var(--u)); }
+      .count .soon { position: absolute; left: calc(5.5 * var(--u)); top: calc(20 * var(--u)); max-width: calc(110 * var(--u)); ${BIG} font-size: calc(26 * var(--u)); line-height: 1.3; }
       .alone .count .soon { max-width: calc(166 * var(--u)); }
       .teams { position: absolute; right: 0; top: calc(17.6 * var(--u)); width: calc(52 * var(--u)); flex-direction: column; align-items: stretch; gap: 0; }
       .teams .team, .teams .team.orange { flex: none; height: calc(19.4 * var(--u)); padding: 0 calc(4 * var(--u)); gap: calc(2 * var(--u)); flex-direction: row; ${TEAM} }

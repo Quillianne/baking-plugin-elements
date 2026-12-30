@@ -373,6 +373,22 @@ describe("the end of the match", () => {
     expect(screen.text()).toBe(text);
   });
 
+  test("compares the teams on one bar", async () => {
+    const screen = await place("summary");
+    const saves = (blue: number, orange: number) => {
+      const players = ended.players.map((player, index) => ({
+        ...player,
+        stats: { ...player.stats, saves: index === 0 ? blue : index === 2 ? orange : 0 },
+      }));
+      screen.show({ ...ended, players });
+      const bar = screen.box.querySelectorAll(".bar")[1];
+      return [...(bar?.querySelectorAll<HTMLElement>(".fill") ?? [])].map(({ style }) => style.width);
+    };
+    expect(saves(3, 1)).toEqual(["75%", "25%"]);
+    expect(saves(0, 2)).toEqual(["0%", "100%"]);
+    expect(saves(0, 0)).toEqual(["50%", "50%"]);
+  });
+
   test("tells a player their own result", async () => {
     const screen = await place("summary", { who: "mine", stats: ["score", "saves"] });
     screen.show({ ...ended, localPlayer: 5 });

@@ -92,7 +92,7 @@ export default {
       .tile .number { ${bright} }
       .row .who, .row .stat { font-size: calc(3.8 * var(--u)); }
       .row.head .stat { font-size: calc(2.3 * var(--u)); }
-      .rail, .fill { border-radius: 99px; }
+      .rail { border-radius: 99px; }
     `,
   },
 } satisfies Theme;

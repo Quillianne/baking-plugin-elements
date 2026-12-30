@@ -77,8 +77,7 @@ export default {
       .result { text-transform: none; letter-spacing: -0.03em; }
       .goals { font-family: var(--numbers); color: var(--text); text-shadow: 0 0 0.3em var(--team); }
       .team .name { text-transform: none; }
-      .rail, .fill { border-radius: 99px; }
-      .fill { box-shadow: 0 0 calc(1.4 * var(--u)) var(--team); }
+      .rail { border-radius: 99px; }
     `,
   },
 } satisfies Theme;

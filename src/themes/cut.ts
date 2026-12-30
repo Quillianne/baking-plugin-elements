@@ -108,8 +108,8 @@ export default {
       .row.head { background: var(--team); }
       .row .who, .row .stat { font-size: calc(4.4 * var(--u)); }
       .row.head .stat { font-size: calc(2.6 * var(--u)); font-weight: 400; }
-      .bar { font-size: calc(4 * var(--u)); }
-      .bar .label { font-size: calc(3 * var(--u)); }
+      .bar { font-size: calc(3.4 * var(--u)); }
+      .bar .label { font-size: calc(2.4 * var(--u)); }
       .tile .number { font-size: calc(15 * var(--u)); font-weight: 400; }
       .tile .label { font-size: calc(3.8 * var(--u)); }
     `,

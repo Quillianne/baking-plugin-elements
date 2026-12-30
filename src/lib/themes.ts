@@ -4,6 +4,8 @@ import arena from "../themes/arena.ts";
 import capsule from "../themes/capsule.ts";
 import cut from "../themes/cut.ts";
 import glass from "../themes/glass.ts";
+import poster from "../themes/poster.ts";
+import pill from "../themes/pill.ts";
 import impact from "../themes/impact.ts";
 import slant from "../themes/slant.ts";
 import studio from "../themes/studio.ts";
@@ -22,7 +24,12 @@ export type Part =
   | "feed"
   | "title"
   | "transition"
-  | "summary";
+  | "summary"
+  | "series"
+  | "versus"
+  | "columns"
+  | "waiting"
+  | "pill";
 
 /** The name given to a font, which other plugins must not use, and its file. */
 type FontFile = [name: string, url: string];
@@ -33,6 +40,8 @@ export interface Theme {
   rounded?: boolean;
   /** Used until the user chooses a font. */
   fonts?: { main: FontFile; numbers?: FontFile };
+  /** Used until the user chooses others. */
+  colors?: { text: string; background: string };
   css: Partial<Record<Part | "all", string>>;
 }
 
@@ -45,6 +54,8 @@ export const themes = {
   glass,
   capsule,
   impact,
+  poster,
+  pill,
 } satisfies Record<string, Theme>;
 
 export type ThemeName = keyof typeof themes;

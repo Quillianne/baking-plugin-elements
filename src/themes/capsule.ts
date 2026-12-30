@@ -94,5 +94,8 @@ export default {
       .row.head .stat { font-size: calc(2.3 * var(--u)); }
       .rail { border-radius: 99px; }
     `,
+    series: `.panel, .marks i { border-radius: 99px; }`,
+    versus: `.panel, .rail { border-radius: 99px; }`,
+    waiting: `.panel, .rail, .marks i { border-radius: 99px; }`,
   },
 } satisfies Theme;

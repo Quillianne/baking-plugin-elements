@@ -79,5 +79,13 @@ export default {
       .team .name { text-transform: none; }
       .rail { border-radius: 99px; }
     `,
+    series: `.marks i { border-radius: 99px; }`,
+    versus: `.rail { border-radius: 99px; }`,
+    waiting: `
+      .panel { border-radius: calc(var(--radius) * 1.4); }
+      .event .name, .team .name, .count .word, .past .which, .bar .label, .next .word { text-transform: none; }
+      .time, .count.blue, .count.orange { font-family: var(--numbers); }
+      .rail, .marks i { border-radius: 99px; }
+    `,
   },
 } satisfies Theme;

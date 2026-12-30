@@ -9,7 +9,7 @@
   "web": "dist/web",
   "uses": {
     "baking.overlay-editor": "1.2",
-    "baking.scenes": "1.4",
+    "baking.scenes": "1.5",
     "baking.replays": {
       "version": "1.1",
       "optional": true

@@ -126,7 +126,7 @@ describe.each(templates)("$id", ({ scene: file, looks }) => {
   });
 
   test.each(["spectator", "player"])("has something for a %s at every moment", (viewer) => {
-    for (const moment of ["countdown", "playing", "goal", "replay", "ended", "waiting", "paused"]) {
+    for (const moment of ["countdown", "playing", "goal", "replay", "ended", "freeplay", "waiting", "paused"]) {
       const seen = scene.layers.filter(
         (layer) => layer.during.includes(moment) && (layer.viewer ?? viewer) === viewer,
       );

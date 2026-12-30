@@ -88,6 +88,7 @@ All follow the match by themselves, and know whether you play or watch. In the f
 | Goal replay | Score, “Replay”, scorer | “Replay”, scorer |
 | End | All the numbers, over the whole screen | The result and your numbers |
 | Around the matches | The waiting screen or the break | The same |
+| In freeplay | The boost and the speed | The same |
 
 Each case is a layer of the scene. In the preview, choose the moment and the viewer to
 see and change what belongs to them. To change the theme of a whole overlay, select

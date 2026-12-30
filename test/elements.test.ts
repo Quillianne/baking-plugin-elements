@@ -315,6 +315,8 @@ describe("over time", () => {
   });
 
   test("a goal crosses the screen, then its replay", async () => {
+    // Browsers refuse steps that are not in order.
+    const animate = vi.spyOn(Element.prototype, "animate");
     const screen = await place("transition", { seconds: 2 });
     const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
     screen.show(match());
@@ -329,6 +331,13 @@ describe("over time", () => {
     await vi.advanceTimersByTimeAsync(2000);
     screen.happen({ type: "goalScored", inReplay: true, data: goal });
     expect(screen.text()).toBe("");
+    screen.happen({ type: "goalReplayEnded" });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(animate.mock.calls.length).toBeGreaterThanOrEqual(12);
+    for (const [frames] of animate.mock.calls) {
+      const offsets = (frames as Keyframe[]).map(({ offset }) => offset as number);
+      expect(offsets).toEqual([...offsets].sort((a, b) => a - b));
+    }
     screen.update({ on: ["goal"] });
     screen.happen({ type: "goalReplayStarted" });
     expect(screen.text()).toBe("");

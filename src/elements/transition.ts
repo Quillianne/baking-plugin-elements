@@ -25,9 +25,8 @@ const CSS = `
   .speed { opacity: 0.8; white-space: nowrap; }
 `;
 
-/** How long the sheets take to come or to go, in milliseconds. */
+/** How long the sheets take to come or to go, in milliseconds. Less when it is short. */
 const SWEEP = 550;
-const STEP = 90;
 /** Around a replay, only to hide the cut. */
 const SHORT = 1100;
 
@@ -135,29 +134,31 @@ export default defineElement({
         animation.finished.catch(() => {});
         running.push(animation);
       };
+      const sweep = Math.min(SWEEP, duration * 0.4);
+      const step = sweep / 6;
       const at = (ms: number) => Math.min(1, Math.max(0, ms / duration));
       const enter = "cubic-bezier(0.6, 0, 0.2, 1)";
       const place = (x: string) => `translateX(${x}) skewX(var(--lean))`;
       for (const [index, sheet] of sheets.entries()) {
         // They come one after the other, and the last one leaves first.
-        const comes = index * STEP;
-        const goes = duration - SWEEP - index * STEP;
+        const comes = index * step;
+        const goes = duration - sweep - index * step;
         run(sheet, [
           { transform: place("-110%"), offset: 0 },
           { transform: place("-110%"), offset: at(comes), easing: enter },
-          { transform: place("0"), offset: at(comes + SWEEP - 2 * STEP) },
+          { transform: place("0"), offset: at(comes + sweep - 2 * step) },
           { transform: place("0"), offset: at(goes), easing: enter },
-          { transform: place("110%"), offset: at(goes + SWEEP) },
+          { transform: place("110%"), offset: at(goes + sweep) },
           { transform: place("110%"), offset: 1 },
         ]);
       }
-      const read = SWEEP - STEP;
+      const read = sweep - step;
       run(words, [
         { opacity: 0, transform: "scale(1.7)", offset: 0 },
         { opacity: 0, transform: "scale(1.7)", offset: at(read - 150), easing: "cubic-bezier(0.2, 0.9, 0.2, 1)" },
         { opacity: 1, transform: "scale(1)", offset: at(read + 150) },
-        { opacity: 1, transform: "scale(1.06)", offset: at(duration - SWEEP), easing: enter },
-        { opacity: 0, transform: "translateX(60%)", offset: at(duration - SWEEP / 2) },
+        { opacity: 1, transform: "scale(1.06)", offset: at(duration - sweep), easing: enter },
+        { opacity: 0, transform: "translateX(60%)", offset: at(duration - sweep / 2) },
         { opacity: 0, transform: "translateX(60%)", offset: 1 },
       ]);
       // OBS may pause animations of a source that is not shown, but not timers.

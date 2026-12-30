@@ -17,6 +17,8 @@ any other that accepts elements of the `baking.overlay-editor` contract.
 | Player on camera | Their name, numbers and boost |
 | Goal | Appears at each goal: scorer, assist, speed of the shot |
 | Actions | Goals, assists, saves and demolitions as they happen |
+| Transition | Crosses the screen at a goal, and around its replay |
+| End of match | The result, with the numbers of all players or only yours |
 | Banner | Your own words, in the theme of the rest, with the colour of a team if you want |
 
 “Team boost with actions” is another appearance of “Boost of a team”: place that
@@ -45,22 +47,27 @@ shared, a free one replaces it.
 
 ## Ready-made overlays
 
-**New scene**, in the editor, offers complete overlays made of these elements. Each
-becomes a scene of yours, where everything can be moved, changed or removed.
+**New scene**, in the editor, offers two overlays made of these elements, each in
+every theme. The one you choose becomes a scene of yours, where everything can be
+moved, changed or removed.
 
 | Overlay | For |
 | --- | --- |
-| Caster | A match seen as a spectator: boost and actions of each player, player on camera |
-| Tournament | The same, with the name of the event and the numbers of both teams |
-| Arena | Both teams next to the score |
-| Statistics | Large tables with all the numbers |
-| Player | Your own matches |
-| Minimal | A small score, and the goals |
-| At the bottom | Everything along the bottom of the screen |
+| Complete match | One look from the first countdown to the final numbers |
+| Tournament | The same, with the name of the event, its logo and those of the teams |
 
-Each has a layer for the match, the goal replays and the end of the match. To change
-the theme of a whole overlay, select everything with Ctrl+A, then choose it under
-**Style**.
+Both follow the match by themselves, and know whether you play or watch:
+
+| | Spectator | Player |
+| --- | --- | --- |
+| Match | Score, both teams, player on camera | Small score, your team |
+| Goal | A transition over the whole screen | A shorter one, on a band |
+| Goal replay | Score, “Replay”, scorer | “Replay”, scorer |
+| End | All the numbers, over the whole screen | The result and your numbers |
+
+Each case is a layer of the scene. In the preview, choose the moment and the viewer to
+see and change what belongs to them. To change the theme of a whole overlay, select
+everything with Ctrl+A, then choose it under **Style**.
 
 ## What the game hides
 

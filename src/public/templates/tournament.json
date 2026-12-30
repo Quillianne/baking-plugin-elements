@@ -3,54 +3,169 @@
   "version": 1,
   "scene": {
     "id": "tournament",
-    "name": "tournament",
+    "name": "Tournament",
     "width": 1920,
     "height": 1080,
     "layers": [
       {
         "id": "score",
         "name": {
-          "en": "Score",
-          "fr": "Score"
+          "en": "Spectator: score",
+          "fr": "Spectateur : score"
         },
         "during": [
           "countdown",
           "playing",
           "goal",
           "replay"
-        ]
+        ],
+        "viewer": "spectator",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        }
       },
       {
         "id": "match",
         "name": {
-          "en": "In play",
-          "fr": "En jeu"
+          "en": "Spectator: match",
+          "fr": "Spectateur : match"
+        },
+        "during": [
+          "countdown",
+          "playing"
+        ],
+        "viewer": "spectator"
+      },
+      {
+        "id": "replay",
+        "name": {
+          "en": "Spectator: replay of the goal",
+          "fr": "Spectateur : replay du but"
+        },
+        "during": [
+          "replay"
+        ],
+        "viewer": "spectator"
+      },
+      {
+        "id": "me",
+        "name": {
+          "en": "Player: match",
+          "fr": "Joueur : match"
         },
         "during": [
           "countdown",
           "playing",
           "goal"
-        ]
+        ],
+        "viewer": "player"
       },
       {
-        "id": "replay",
+        "id": "my-replay",
         "name": {
-          "en": "Goal replay",
-          "fr": "Replay du but"
+          "en": "Player: replay of the goal",
+          "fr": "Joueur : replay du but"
         },
         "during": [
           "replay"
-        ]
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        }
       },
       {
         "id": "end",
         "name": {
-          "en": "End of match",
-          "fr": "Fin du match"
+          "en": "Spectator: end of the match",
+          "fr": "Spectateur : fin du match"
         },
         "during": [
           "ended"
-        ]
+        ],
+        "viewer": "spectator",
+        "motion": {
+          "in": "wipe",
+          "out": "fade",
+          "duration": 700
+        }
+      },
+      {
+        "id": "my-end",
+        "name": {
+          "en": "Player: end of the match",
+          "fr": "Joueur : fin du match"
+        },
+        "during": [
+          "ended"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "zoom",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
+        "id": "event",
+        "name": {
+          "en": "Tournament",
+          "fr": "Tournoi"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay",
+          "ended"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
+        "id": "goal",
+        "name": {
+          "en": "Spectator: transitions",
+          "fr": "Spectateur : transitions"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay"
+        ],
+        "viewer": "spectator",
+        "motion": {
+          "in": "none",
+          "out": "none",
+          "duration": 500
+        }
+      },
+      {
+        "id": "my-goal",
+        "name": {
+          "en": "Player: goal",
+          "fr": "Joueur : but"
+        },
+        "during": [
+          "countdown",
+          "playing",
+          "goal",
+          "replay"
+        ],
+        "viewer": "player",
+        "motion": {
+          "in": "none",
+          "out": "none",
+          "duration": 500
+        }
       }
     ],
     "items": [
@@ -69,15 +184,25 @@
         }
       },
       {
-        "id": "match1",
+        "id": "score2",
         "plugin": "baking.elements",
         "element": "title",
         "version": 1,
+        "name": {
+          "en": "Tournament",
+          "fr": "Tournoi"
+        },
         "x": 660,
         "y": 126,
         "width": 600,
         "height": 46,
-        "layer": "match",
+        "layer": "score",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500,
+          "delay": 150
+        },
         "props": {
           "text": {
             "en": "Name of the tournament",
@@ -87,87 +212,161 @@
         }
       },
       {
-        "id": "match2",
-        "plugin": "baking.elements",
-        "element": "players",
+        "id": "score3",
+        "plugin": "baking.overlay-editor",
+        "element": "image",
         "version": 1,
+        "name": {
+          "en": "Logo of the blue team",
+          "fr": "Logo de l’équipe bleue"
+        },
+        "x": 376,
+        "y": 24,
+        "width": 90,
+        "height": 90,
+        "layer": "score",
+        "motion": {
+          "in": "left",
+          "out": "left",
+          "duration": 500
+        },
+        "props": {
+          "picture": "",
+          "fit": "contain"
+        }
+      },
+      {
+        "id": "score4",
+        "plugin": "baking.overlay-editor",
+        "element": "image",
+        "version": 1,
+        "name": {
+          "en": "Logo of the orange team",
+          "fr": "Logo de l’équipe orange"
+        },
+        "x": 1454,
+        "y": 24,
+        "width": 90,
+        "height": 90,
+        "layer": "score",
+        "motion": {
+          "in": "right",
+          "out": "right",
+          "duration": 500
+        },
+        "props": {
+          "picture": "",
+          "fit": "contain"
+        }
+      },
+      {
+        "id": "match1",
+        "plugin": "baking.elements",
+        "element": "team-boost",
+        "version": 1,
+        "name": {
+          "en": "Blue team",
+          "fr": "Équipe bleue"
+        },
         "x": 24,
-        "y": 846,
-        "width": 560,
-        "height": 210,
+        "y": 400,
+        "width": 440,
+        "height": 240,
         "layer": "match",
+        "motion": {
+          "in": "left",
+          "out": "left",
+          "duration": 500
+        },
         "props": {
           "team": "blue",
           "mirror": false,
-          "stats": [
-            "score",
-            "goals",
-            "saves"
-          ],
-          "header": false,
           "theme": "slant"
+        },
+        "variant": "baking.elements/team-boost-actions",
+        "variants": {
+          "baking.elements/team-boost-actions": {
+            "version": 1,
+            "props": {
+              "team": "blue",
+              "mirror": false,
+              "theme": "slant"
+            }
+          }
+        }
+      },
+      {
+        "id": "match2",
+        "plugin": "baking.elements",
+        "element": "team-boost",
+        "version": 1,
+        "name": {
+          "en": "Orange team",
+          "fr": "Équipe orange"
+        },
+        "x": 1456,
+        "y": 400,
+        "width": 440,
+        "height": 240,
+        "layer": "match",
+        "motion": {
+          "in": "right",
+          "out": "right",
+          "duration": 500
+        },
+        "props": {
+          "team": "orange",
+          "mirror": true,
+          "theme": "slant"
+        },
+        "variant": "baking.elements/team-boost-actions",
+        "variants": {
+          "baking.elements/team-boost-actions": {
+            "version": 1,
+            "props": {
+              "team": "orange",
+              "mirror": true,
+              "theme": "slant"
+            }
+          }
         }
       },
       {
         "id": "match3",
         "plugin": "baking.elements",
-        "element": "players",
+        "element": "player",
         "version": 1,
-        "x": 1336,
-        "y": 846,
-        "width": 560,
-        "height": 210,
+        "x": 24,
+        "y": 916,
+        "width": 520,
+        "height": 140,
         "layer": "match",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500,
+          "delay": 150
+        },
         "props": {
-          "team": "orange",
-          "mirror": true,
-          "stats": [
-            "score",
-            "goals",
-            "saves"
-          ],
-          "header": false,
           "theme": "slant"
         }
       },
       {
         "id": "match4",
         "plugin": "baking.elements",
-        "element": "player",
+        "element": "boost",
         "version": 1,
-        "x": 700,
-        "y": 926,
-        "width": 520,
-        "height": 130,
+        "x": 1676,
+        "y": 836,
+        "width": 220,
+        "height": 220,
         "layer": "match",
-        "props": {
-          "theme": "slant"
-        }
-      },
-      {
-        "id": "match5",
-        "plugin": "baking.elements",
-        "element": "goal",
-        "version": 1,
-        "x": 580,
-        "y": 690,
-        "width": 760,
-        "height": 130,
-        "layer": "match",
-        "props": {
-          "theme": "slant"
-        }
-      },
-      {
-        "id": "match6",
-        "plugin": "baking.elements",
-        "element": "feed",
-        "version": 1,
-        "x": 24,
-        "y": 150,
-        "width": 440,
-        "height": 240,
-        "layer": "match",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500,
+          "delay": 150
+        },
         "props": {
           "theme": "slant"
         }
@@ -178,46 +377,152 @@
         "element": "title",
         "version": 1,
         "x": 780,
-        "y": 134,
+        "y": 190,
         "width": 360,
         "height": 70,
         "layer": "replay",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500,
+          "delay": 500
+        },
         "props": {
           "text": "Replay",
           "theme": "slant"
         }
       },
       {
-        "id": "end1",
+        "id": "replay2",
         "plugin": "baking.elements",
-        "element": "title",
+        "element": "goal",
         "version": 1,
-        "x": 660,
-        "y": 200,
-        "width": 600,
-        "height": 90,
-        "layer": "end",
+        "name": {
+          "en": "Scorer",
+          "fr": "Buteur"
+        },
+        "x": 580,
+        "y": 900,
+        "width": 760,
+        "height": 130,
+        "layer": "replay",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500,
+          "delay": 650
+        },
         "props": {
-          "text": {
-            "en": "Victory",
-            "fr": "Victoire"
-          },
-          "team": "leading",
+          "at": "replay",
           "theme": "slant"
         }
       },
       {
-        "id": "end2",
+        "id": "me1",
         "plugin": "baking.elements",
-        "element": "players",
+        "element": "scoreboard",
         "version": 1,
-        "x": 410,
-        "y": 320,
-        "width": 1100,
-        "height": 560,
+        "x": 660,
+        "y": 16,
+        "width": 600,
+        "height": 56,
+        "layer": "me",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        },
+        "props": {
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "me2",
+        "plugin": "baking.elements",
+        "element": "team-boost",
+        "version": 1,
+        "name": {
+          "en": "My team",
+          "fr": "Mon équipe"
+        },
+        "x": 24,
+        "y": 430,
+        "width": 360,
+        "height": 200,
+        "layer": "me",
+        "motion": {
+          "in": "left",
+          "out": "left",
+          "duration": 500
+        },
+        "props": {
+          "team": "mine",
+          "mirror": false,
+          "theme": "slant"
+        },
+        "variant": "baking.elements/team-boost-actions",
+        "variants": {
+          "baking.elements/team-boost-actions": {
+            "version": 1,
+            "props": {
+              "team": "mine",
+              "mirror": false,
+              "theme": "slant"
+            }
+          }
+        }
+      },
+      {
+        "id": "my-replay1",
+        "plugin": "baking.elements",
+        "element": "title",
+        "version": 1,
+        "x": 840,
+        "y": 24,
+        "width": 240,
+        "height": 46,
+        "layer": "my-replay",
+        "props": {
+          "text": "Replay",
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "my-replay2",
+        "plugin": "baking.elements",
+        "element": "goal",
+        "version": 1,
+        "name": {
+          "en": "Scorer",
+          "fr": "Buteur"
+        },
+        "x": 660,
+        "y": 950,
+        "width": 600,
+        "height": 102,
+        "layer": "my-replay",
+        "motion": {
+          "in": "bottom",
+          "out": "bottom",
+          "duration": 500
+        },
+        "props": {
+          "at": "replay",
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "end1",
+        "plugin": "baking.elements",
+        "element": "summary",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
         "layer": "end",
         "props": {
-          "team": "both",
+          "who": "all",
           "stats": [
             "score",
             "goals",
@@ -225,10 +530,87 @@
             "saves",
             "shots"
           ],
-          "boost": false,
-          "header": true,
-          "order": "score",
-          "followed": false,
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "my-end1",
+        "plugin": "baking.elements",
+        "element": "summary",
+        "version": 1,
+        "x": 400,
+        "y": 215,
+        "width": 1120,
+        "height": 630,
+        "layer": "my-end",
+        "props": {
+          "who": "mine",
+          "stats": [
+            "score",
+            "goals",
+            "assists",
+            "saves",
+            "shots"
+          ],
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "event1",
+        "plugin": "baking.overlay-editor",
+        "element": "image",
+        "version": 1,
+        "name": {
+          "en": "Logo of the tournament",
+          "fr": "Logo du tournoi"
+        },
+        "x": 24,
+        "y": 24,
+        "width": 130,
+        "height": 130,
+        "layer": "event",
+        "props": {
+          "picture": "",
+          "fit": "contain"
+        }
+      },
+      {
+        "id": "goal1",
+        "plugin": "baking.elements",
+        "element": "transition",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "layer": "goal",
+        "props": {
+          "on": [
+            "goal",
+            "replay",
+            "back"
+          ],
+          "size": "full",
+          "seconds": 2.6,
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "my-goal1",
+        "plugin": "baking.elements",
+        "element": "transition",
+        "version": 1,
+        "x": 0,
+        "y": 150,
+        "width": 1920,
+        "height": 200,
+        "layer": "my-goal",
+        "props": {
+          "on": [
+            "goal"
+          ],
+          "size": "band",
+          "seconds": 1.8,
           "theme": "slant"
         }
       }

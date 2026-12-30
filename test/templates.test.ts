@@ -83,6 +83,8 @@ describe.each(templates)("$id", ({ scene: file, looks }) => {
   test("only uses what the elements know", async () => {
     const layers = scene.layers.map(({ id }) => id);
     expect(new Set(scene.items.map(({ id }) => id)).size).toBe(scene.items.length);
+    // What the editor accepts.
+    for (const { id } of [...scene.layers, ...scene.items]) expect(id).toMatch(/^[a-z0-9]{1,32}$/);
     for (const item of scene.items) {
       expect(layers).toContain(item.layer);
       if (item.plugin === EDITOR) continue;

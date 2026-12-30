@@ -304,11 +304,71 @@ describe("over time", () => {
   test("the editor has actions to show until there are real ones", async () => {
     const boosts = await place("team-boost-actions", {}, true);
     boosts.show(match());
+    expect(boosts.text()).toBe("10 Croissant 20 Brioche");
+    boosts.show(match({ phase: "goal" }));
     expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
     boosts.happen(stat("Assist"));
     expect(boosts.text()).toBe("10 Croissant Assist 20 Brioche");
     await vi.advanceTimersByTimeAsync(6000);
-    boosts.show(match());
+    boosts.show(match({ phase: "goal" }));
     expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
+  });
+
+  test("a goal crosses the screen, then its replay", async () => {
+    const screen = await place("transition", { seconds: 2 });
+    const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
+    screen.show(match());
+    expect(screen.text()).toBe("");
+    const goal = { scorer, assister: null, lastTouch: null, speed: 90, roundSeconds: 3, location: { x: 0, y: 0, z: 0 } };
+    screen.happen({ type: "goalScored", data: goal });
+    expect(screen.text()).toBe("Goal! Pretzel 90 km/h");
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(screen.text()).toBe("");
+    screen.happen({ type: "goalReplayStarted" });
+    expect(screen.text()).toBe("Replay");
+    await vi.advanceTimersByTimeAsync(2000);
+    screen.happen({ type: "goalScored", inReplay: true, data: goal });
+    expect(screen.text()).toBe("");
+    screen.update({ on: ["goal"] });
+    screen.happen({ type: "goalReplayStarted" });
+    expect(screen.text()).toBe("");
+  });
+
+  test("the scorer can come back during the replay", async () => {
+    const banner = await place("goal", { at: "replay" });
+    banner.show(match());
+    const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
+    banner.happen({
+      type: "goalScored",
+      data: { scorer, assister: null, lastTouch: null, speed: 90, roundSeconds: 3, location: { x: 0, y: 0, z: 0 } },
+    });
+    expect(banner.text()).toBe("");
+    banner.show(match({ phase: "goalReplay" }));
+    expect(banner.text()).toContain("Pretzel");
+    banner.show(match({ phase: "countdown" }));
+    expect(banner.text()).toBe("");
+  });
+});
+
+describe("the end of the match", () => {
+  const ended = match({ phase: "ended", winner: 0 });
+
+  test("shows all players, even once they have left", async () => {
+    const screen = await place("summary");
+    screen.show(ended);
+    const text = screen.text();
+    for (const { name } of ended.players) expect(text).toContain(name);
+    expect(text).toMatch(/^Blue win/);
+    expect(screen.box.querySelector(".best")?.textContent).toContain("Brioche");
+    screen.show({ ...ended, phase: "podium", players: [] });
+    expect(screen.text()).toBe(text);
+  });
+
+  test("tells a player their own result", async () => {
+    const screen = await place("summary", { who: "mine", stats: ["score", "saves"] });
+    screen.show({ ...ended, localPlayer: 5 });
+    expect(screen.text()).toBe("Defeat Blue 2 Orange 1 200 Score 3 Saves");
+    screen.show({ ...ended, localPlayer: 1 });
+    expect(screen.text()).toContain("Victory");
   });
 });

@@ -4,6 +4,7 @@ import { teamName } from "../lib/labels.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "../lib/look.ts";
 import { formatClock, sides, teamOf, type Side } from "../lib/match.ts";
+import { places, seriesOf, watchSeries } from "../lib/others.ts";
 import { t } from "../lib/text.ts";
 
 const names = { group: t("Teams", "Équipes") };
@@ -69,6 +70,7 @@ export default defineElement({
     const parts = { blue: createSide("blue"), orange: createSide("orange") };
     box.append(h("div", "panel", parts.blue.node, clock, parts.orange.node));
     let shown: string | undefined;
+    const lastSeries = watchSeries(ctx);
 
     return live(
       ctx,
@@ -80,13 +82,14 @@ export default defineElement({
         clock.hidden = !props.showClock;
         write(clock, formatClock(match.clock));
 
+        const series = seriesOf(match, lastSeries());
         for (const side of sides) {
           const { logo, name, score } = parts[side];
-          const source = props[`${side}Logo`];
+          const source = props[`${side}Logo`] || series?.teams[places(series)[side]]?.logo;
           logo.hidden = !source;
           if (source && logo.src !== source) logo.src = source;
           name.style.visibility = props.showNames ? "visible" : "hidden";
-          write(name, props[`${side}Name`] || teamName(match, side, ctx.language));
+          write(name, props[`${side}Name`] || teamName(match, side, ctx.language, series));
           fitTwoLines(name, 0.4);
           const goals = String(teamOf(match, side)?.score ?? 0);
           if (score.textContent !== goals) {

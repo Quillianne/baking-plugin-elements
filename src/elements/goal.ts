@@ -17,7 +17,15 @@ const CSS = `
   .scorer { font-size: calc(38 * var(--u) * var(--fit, 1)); font-weight: 800; }
   .assist { font-size: calc(20 * var(--u) * var(--fit, 1)); font-weight: 600; opacity: 0.8; }
   .speed { align-self: center; padding-right: calc(28 * var(--u)); font-size: calc(26 * var(--u)); white-space: nowrap; }
+  .spot { align-self: flex-end; height: 84%; aspect-ratio: 300 / 112; margin-right: calc(24 * var(--u)); }
+  .spot svg { display: block; width: 100%; height: 100%; fill: none; }
+  .net { stroke: color-mix(in srgb, var(--text) 25%, transparent); stroke-width: 3; }
+  .post { stroke: var(--text); stroke-width: 9; }
+  .spot circle { fill: var(--team); stroke: var(--text); stroke-width: 3; }
 `;
+
+/** Half of the width of the goal, and its height, in the units of the game. */
+const GOAL = { half: 893, height: 643 };
 
 const HIDDEN: Record<"slide" | "fade" | "zoom", Keyframe> = {
   slide: { opacity: 0, transform: "translateX(-12%)" },
@@ -32,7 +40,7 @@ const EXAMPLE: Goal = {
   lastTouch: null,
   speed: 112,
   roundSeconds: 38,
-  location: { x: 0, y: 0, z: 0 },
+  location: { x: -430, y: 5120, z: 420 },
 };
 
 export default defineElement({
@@ -69,6 +77,9 @@ export default defineElement({
       { kmh: "km/h", mph: "mph" },
       { label: t("Unit", "Unité"), when: { speed: true } },
     ),
+    spot: toggle(false, {
+      label: t("Show where the ball went in", "Montrer où le ballon est entré"),
+    }),
     ...look,
     ...teamColors,
   },
@@ -79,7 +90,15 @@ export default defineElement({
     const scorer = h("div", "scorer cut");
     const assist = h("div", "assist cut");
     const speed = h("div", "speed");
-    box.append(h("div", "panel", title, h("div", "who", scorer, assist), speed));
+    const spot = h("div", "spot");
+    spot.innerHTML = `
+      <svg viewBox="0 0 300 112">
+        <path class="net" d="M80 10V112M150 10V112M220 10V112M12 60H288" />
+        <path class="post" d="M12 112V10H288V112" />
+        <circle r="15" />
+      </svg>`;
+    const ball = spot.querySelector("circle") as SVGElement;
+    box.append(h("div", "panel", title, h("div", "who", scorer, assist), speed, spot));
 
     let { props } = ctx;
     let match: Match | null = null;
@@ -102,6 +121,12 @@ export default defineElement({
       write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe de ${by}`)) : "");
       speed.hidden = !props.speed || goal.speed <= 0;
       write(speed, formatSpeed(goal.speed, props.unit));
+      spot.hidden = !props.spot;
+      // Seen from the field, where left and right depend on which goal it is.
+      const { x, y, z } = goal.location;
+      const across = Math.max(-1, Math.min(1, (y < 0 ? -x : x) / GOAL.half));
+      ball.setAttribute("cx", String(Math.round(150 - across * 118)));
+      ball.setAttribute("cy", String(Math.round(97 - Math.max(0, Math.min(1, z / GOAL.height)) * 70)));
       fit(scorer, 0.5);
       fit(assist, 0.5);
     };

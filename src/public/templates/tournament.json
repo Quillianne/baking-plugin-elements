@@ -166,6 +166,36 @@
           "out": "none",
           "duration": 500
         }
+      },
+      {
+        "id": "waiting",
+        "name": {
+          "en": "Waiting screen",
+          "fr": "Écran d’attente"
+        },
+        "during": [
+          "waiting"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
+        "id": "paused",
+        "name": {
+          "en": "Break",
+          "fr": "Pause"
+        },
+        "during": [
+          "paused"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
       }
     ],
     "items": [
@@ -186,6 +216,26 @@
       {
         "id": "score2",
         "plugin": "baking.elements",
+        "element": "series",
+        "version": 1,
+        "x": 780,
+        "y": 114,
+        "width": 360,
+        "height": 34,
+        "layer": "score",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500,
+          "delay": 200
+        },
+        "props": {
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "score3",
+        "plugin": "baking.elements",
         "element": "title",
         "version": 1,
         "name": {
@@ -193,7 +243,7 @@
           "fr": "Tournoi"
         },
         "x": 660,
-        "y": 126,
+        "y": 156,
         "width": 600,
         "height": 46,
         "layer": "score",
@@ -212,7 +262,7 @@
         }
       },
       {
-        "id": "score3",
+        "id": "score4",
         "plugin": "baking.overlay-editor",
         "element": "image",
         "version": 1,
@@ -236,7 +286,7 @@
         }
       },
       {
-        "id": "score4",
+        "id": "score5",
         "plugin": "baking.overlay-editor",
         "element": "image",
         "version": 1,
@@ -368,6 +418,31 @@
           "delay": 150
         },
         "props": {
+          "speed": true,
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "match5",
+        "plugin": "baking.elements",
+        "element": "versus",
+        "version": 1,
+        "x": 640,
+        "y": 214,
+        "width": 640,
+        "height": 92,
+        "layer": "match",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500
+        },
+        "props": {
+          "measures": [
+            "possession",
+            "boost",
+            "shots"
+          ],
           "theme": "slant"
         }
       },
@@ -377,7 +452,7 @@
         "element": "title",
         "version": 1,
         "x": 780,
-        "y": 190,
+        "y": 214,
         "width": 360,
         "height": 70,
         "layer": "replay",
@@ -438,6 +513,26 @@
       },
       {
         "id": "me2",
+        "plugin": "baking.elements",
+        "element": "series",
+        "version": 1,
+        "x": 850,
+        "y": 72,
+        "width": 220,
+        "height": 22,
+        "layer": "me",
+        "motion": {
+          "in": "top",
+          "out": "top",
+          "duration": 500,
+          "delay": 200
+        },
+        "props": {
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "me3",
         "plugin": "baking.elements",
         "element": "team-boost",
         "version": 1,
@@ -528,7 +623,8 @@
             "goals",
             "assists",
             "saves",
-            "shots"
+            "shots",
+            "boost"
           ],
           "theme": "slant"
         }
@@ -549,8 +645,9 @@
             "score",
             "goals",
             "assists",
-            "saves",
-            "shots"
+            "shots",
+            "boost",
+            "speed"
           ],
           "theme": "slant"
         }
@@ -611,6 +708,36 @@
           ],
           "size": "band",
           "seconds": 1.8,
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "waiting1",
+        "plugin": "baking.elements",
+        "element": "waiting",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "layer": "waiting",
+        "props": {
+          "kind": "waiting",
+          "theme": "slant"
+        }
+      },
+      {
+        "id": "paused1",
+        "plugin": "baking.elements",
+        "element": "waiting",
+        "version": 1,
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "layer": "paused",
+        "props": {
+          "kind": "paused",
           "theme": "slant"
         }
       }

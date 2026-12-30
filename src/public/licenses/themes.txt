@@ -1,5 +1,9 @@
-The themes of this plugin are adapted from the overlays below. Their code was
+Most themes of this plugin are adapted from the overlays below. Their code was
 rewritten for these elements, and no logo or picture was taken.
+
+Made for this plugin, under the GPL 3.0 or later
+- Poster: by Quillianne
+- Pill: by Quillianne
 
 Under the GPL 3.0, like this plugin
 - Cut: CCRS, by Albert Pangilinan, https://github.com/AlbertPangilinan/CCRS

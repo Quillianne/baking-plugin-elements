@@ -34,6 +34,10 @@ export const look = {
   }),
 };
 
+/** What the user chose or, as long as nothing was, what the theme prefers. */
+const orTheme = (setting: { default: string }, value: string, own: string | undefined) =>
+  value === setting.default && own ? own : value;
+
 const teams = t("Team colours", "Couleurs des équipes");
 const chosen = { group: teams, when: { gameColors: false } };
 
@@ -94,8 +98,9 @@ function applyTheme(box: HTMLElement, name: ThemeName, font: string): void {
 
 export function applyLook(box: HTMLElement, props: Values<typeof look>): void {
   applyTheme(box, props.theme, props.font);
-  setVar(box, "--text", props.textColor);
-  setVar(box, "--background", props.background);
+  const { colors } = themeOf(props.theme);
+  setVar(box, "--text", orTheme(look.textColor, props.textColor, colors?.text));
+  setVar(box, "--background", orTheme(look.background, props.background, colors?.background));
   setVar(box, "--radius", `${props.radius}px`);
 }
 

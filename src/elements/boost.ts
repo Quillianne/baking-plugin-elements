@@ -1,8 +1,9 @@
 import { choice, color, defineElement, number, toggle } from "@bakingcore/overlay-elements";
+import type { Player } from "@bakingcore/sdk";
 import { h, setVar, write } from "../lib/dom.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "../lib/look.ts";
-import { boostOf, followed, sideOf } from "../lib/match.ts";
+import { boostOf, followed, formatSpeed, sideOf } from "../lib/match.ts";
 import { t } from "../lib/text.ts";
 
 const CSS = `
@@ -18,6 +19,8 @@ const CSS = `
   .track { stroke: color-mix(in srgb, var(--text) 18%, transparent); }
   .level { stroke: var(--accent); transition: stroke-dasharray 0.1s linear, stroke 0.3s; }
   .ring .value { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(36cqw, 36cqh); }
+
+  .speed { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font-size: min(9.5cqw, 9.5cqh); white-space: nowrap; }
 
   .bar .dial { width: 100%; height: 100%; display: flex; align-items: center; gap: min(20cqh, 4cqw); padding: 0 min(24cqh, 5cqw); }
   .bar .value { min-width: 1.9em; text-align: right; font-size: min(62cqh, 13cqw); }
@@ -35,6 +38,15 @@ export default defineElement({
       { label: t("Shape", "Forme") },
     ),
     showValue: toggle(true, { label: t("Show the number", "Afficher le nombre") }),
+    speed: toggle(false, {
+      label: t("Show the speed", "Afficher la vitesse"),
+      when: { shape: "ring" },
+    }),
+    unit: choice(
+      "kmh",
+      { kmh: "km/h", mph: "mph" },
+      { label: t("Unit", "Unité"), when: { shape: "ring", speed: true } },
+    ),
     teamColor: toggle(false, {
       label: t("Use the team's colour", "Utiliser la couleur de l’équipe"),
     }),
@@ -54,6 +66,7 @@ export default defineElement({
   mount(root, ctx) {
     const box = createRoot(root, "boost", CSS);
     const value = h("div", "value");
+    const speed = h("div", "speed");
     const fill = h("div", "fill");
     const rail = h("div", "rail", fill);
     const dial = h("div", "dial");
@@ -66,7 +79,7 @@ export default defineElement({
       </svg>`;
     const ring = dial.querySelector("svg") as SVGElement;
     const level = dial.querySelector(".level") as SVGElement;
-    dial.append(rail, value);
+    dial.append(rail, value, speed);
     box.append(dial);
 
     return live(
@@ -88,6 +101,9 @@ export default defineElement({
         rail.hidden = props.shape === "ring";
         value.hidden = !props.showValue;
         write(value, boost);
+        const { car } = player as Player;
+        speed.hidden = !props.speed || props.shape !== "ring" || !("value" in car);
+        if ("value" in car) write(speed, formatSpeed(car.value.speed, props.unit));
         setVar(fill, "transform", `translateX(${boost - 100}%)`);
         // A round end shows even when the length is zero.
         setVar(level, "visibility", boost === 0 ? "hidden" : "visible");

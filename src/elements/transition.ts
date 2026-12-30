@@ -32,7 +32,7 @@ const SHORT = 1100;
 
 const EXAMPLE: Goal = {
   scorer: { shortcut: 1, name: "Comet", team: 0 },
-  assister: null,
+  assister: { shortcut: 2, name: "Quasar", team: 0 },
   lastTouch: null,
   speed: 112,
   roundSeconds: 38,
@@ -67,6 +67,7 @@ export default defineElement({
     title: text("", { label: t("Word for a goal", "Mot pour un but"), placeholder: t("Goal!", "But !") }),
     replayTitle: text("Replay", { label: t("Word for the replay", "Mot pour le replay") }),
     scorer: toggle(true, { label: t("Show the scorer", "Afficher le buteur") }),
+    assist: toggle(false, { label: t("Show the assist", "Afficher la passe") }),
     speed: toggle(true, { label: t("Show the speed of the shot", "Afficher la vitesse du tir") }),
     unit: choice(
       "kmh",
@@ -88,9 +89,10 @@ export default defineElement({
     const box = createRoot(root, "transition", CSS);
     const sheets = ["first", "second", "third"].map((name) => h("div", `sheet ${name}`, h("div")));
     const word = h("div", "word");
-    const scorer = h("div", "cut");
+    const scorer = h("div", "scorer cut");
     const speed = h("div", "speed");
-    const line = h("div", "line", scorer, speed);
+    const assist = h("div", "assist cut");
+    const line = h("div", "line", scorer, assist, speed);
     const words = h("div", "words", word, line);
     box.append(...sheets, words);
 
@@ -112,8 +114,13 @@ export default defineElement({
       applySide(box, side);
       box.classList.toggle("band", props.size === "band");
       write(word, shown.word);
+      // For themes that repeat it behind.
+      word.dataset.word = shown.word;
       write(scorer, (props.scorer && goal?.scorer?.name) || "");
       write(speed, props.speed && goal && goal.speed > 0 ? formatSpeed(goal.speed, props.unit) : "");
+      const by = props.assist ? goal?.assister?.name : undefined;
+      write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe de ${by}`)) : "");
+      assist.hidden = !by;
       line.hidden = !scorer.textContent && !speed.textContent;
       fit(word, 0.2);
     };

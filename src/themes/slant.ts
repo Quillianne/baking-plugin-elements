@@ -109,8 +109,28 @@ export default {
       .row { padding-right: calc(4 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 2.4 * var(--u)) 100%, 0 100%); }
       .row.head { background: ${PLATE}; color: #fff; }
       .name, .who { text-transform: uppercase; }
-      .rail { transform: skewX(-18deg); }
+      .rail, .marks i { transform: skewX(-18deg); }
       .tile { clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+    `,
+    series: `
+      .panel { clip-path: polygon(0 0, 100% 0, calc(100% - 17 * var(--u)) 100%, calc(17 * var(--u)) 100%); }
+      .marks i { transform: skewX(-18deg); }
+    `,
+    versus: `
+      .panel { clip-path: polygon(0 0, 100% 0, calc(100% - 4 * var(--u)) 100%, calc(4 * var(--u)) 100%); }
+      .label { text-transform: uppercase; }
+      .share { transform: skewX(-18deg); }
+    `,
+    columns: `.who { text-transform: uppercase; } .fill { background: linear-gradient(180deg, color-mix(in srgb, var(--team) 55%, #fff), var(--team)); }`,
+    waiting: `
+      .teams .team { background: ${PLATE}; color: #fff; clip-path: polygon(0 0, 100% 0, calc(100% - 5 * var(--u)) 100%, calc(5 * var(--u)) 100%); padding: 0 calc(8 * var(--u)); }
+      .score { align-self: stretch; display: grid; place-items: center; }
+      .marks i, .share { transform: skewX(-18deg); }
+      .next { text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 2.2 * var(--u)) 100%, calc(2.2 * var(--u)) 100%); }
+    `,
+    pill: `
+      .pill, .replay { border-radius: 0 !important; }
+      .pill { clip-path: polygon(0 0, 100% 0, calc(100% - 26 * var(--u)) 100%, calc(26 * var(--u)) 100%); }
     `,
   },
 } satisfies Theme;

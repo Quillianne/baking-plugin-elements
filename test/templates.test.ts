@@ -31,8 +31,11 @@ interface Template {
   id: string;
   scene: string;
   picture: string;
-  looks: { title: unknown; picture: string; props: Record<string, unknown> }[];
+  looks?: { title: unknown; picture: string; props: Record<string, unknown> }[];
 }
+
+/** Themes with an overlay of their own, laid out for them. */
+const own = new Set(["poster", "pill"]);
 
 /** The pictures that users choose are shown by the editor itself. */
 const EDITOR = "baking.overlay-editor";
@@ -54,6 +57,8 @@ function accepts(setting: Setting | undefined, value: unknown): boolean {
       return (value as unknown[]).every((one) => setting.options.some((o) => o.value === one));
     case "number":
       return typeof value === "number" && value >= (setting.min ?? value) && value <= (setting.max ?? value);
+    case "color":
+      return /^#[0-9a-f]{6}$/i.test(String(value));
     case "text":
       // One per language, or the same for all.
       return typeof value === "string" || typeof (value as { fr?: unknown }).fr === "string";
@@ -63,8 +68,9 @@ function accepts(setting: Setting | undefined, value: unknown): boolean {
 }
 
 test("every file is offered", () => {
-  const files = templates.flatMap(({ scene, looks }) => [scene, ...looks.map(({ picture }) => picture)]);
-  for (const { picture } of templates) expect(files).toContain(picture);
+  const files = templates.flatMap(({ scene, picture, looks = [] }) => [
+    ...new Set([scene, picture, ...looks.map((look) => look.picture)]),
+  ]);
   expect(readdirSync("src/public/templates").map((name) => `templates/${name}`).sort()).toEqual(files.sort());
   for (const file of files) expect(existsSync(`src/public/${file}`)).toBe(true);
 });
@@ -106,9 +112,9 @@ describe.each(templates)("$id", ({ scene: file, looks }) => {
     }
   });
 
-  test("can wear every theme", () => {
-    expect(looks.map(({ title, props }) => ({ title, props }))).toEqual(
-      themeNames.map((theme) => ({ title: themeOf(theme).name, props: { theme } })),
+  test.skipIf(!looks)("can wear every theme", () => {
+    expect(looks?.map(({ title, props }) => ({ title, props }))).toEqual(
+      themeNames.filter((name) => !own.has(name)).map((theme) => ({ title: themeOf(theme).name, props: { theme } })),
     );
     // A look only replaces settings that are written in the file.
     for (const { plugin, props, variants = {} } of scene.items) {
@@ -120,7 +126,7 @@ describe.each(templates)("$id", ({ scene: file, looks }) => {
   });
 
   test.each(["spectator", "player"])("has something for a %s at every moment", (viewer) => {
-    for (const moment of ["countdown", "playing", "goal", "replay", "ended"]) {
+    for (const moment of ["countdown", "playing", "goal", "replay", "ended", "waiting", "paused"]) {
       const seen = scene.layers.filter(
         (layer) => layer.during.includes(moment) && (layer.viewer ?? viewer) === viewer,
       );

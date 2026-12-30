@@ -30,7 +30,7 @@ export default defineElement({
         box.hidden = !match;
         if (!match) return;
         applyLook(box, props);
-        setVar(box, "--front", match.clock.overtime ? props.overtimeColor : props.textColor);
+        setVar(box, "--front", match.clock.overtime ? props.overtimeColor : "var(--text)");
         write(time, formatClock(match.clock));
       },
       { maxRate: 10 },

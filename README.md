@@ -13,24 +13,45 @@ any other that accepts elements of the `baking.overlay-editor` contract.
 | Players | One or both teams, with the numbers you choose and the boost |
 | Boost of a team | A bar for each player |
 | Team boost with actions | The boost of each player in a ring, and what they just did: goal, assist, save, demolition, and who demolished whom |
-| Boost gauge | The boost of the player on camera, as a ring or a bar |
+| Team boost in columns | A column that fills up for each player |
+| Boost gauge | The boost of the player on camera, as a ring or a bar, with their speed if you want |
 | Player on camera | Their name, numbers and boost |
 | Goal | Appears at each goal: scorer, assist, speed of the shot |
 | Actions | Goals, assists, saves and demolitions as they happen |
 | Transition | Crosses the screen at a goal, and around its replay |
 | End of match | The result, with the numbers of all players or only yours |
+| Number in passing | One number of both teams at a time, on a shared bar: possession, boost used, shots… |
+| Series | The matches each team has won, with the Tournament plugin |
+| Waiting screen | The title, a countdown, what comes next, and the series if there is one |
+| All in one | Score, time and boost in one shape, which opens for goals and their replay |
 | Banner | Your own words, in the theme of the rest, with the colour of a team if you want |
 
-“Team boost with actions” is another appearance of “Boost of a team”: place that
-one, then choose it under **Appearance** in the editor.
+“Team boost with actions” and “Team boost in columns” are other appearances of “Boost of a
+team”: place that one, then choose them under **Appearance** in the editor.
 
 Everything follows the size of its box, and can have its own font and colours.
 Texts are in English and French.
 
+## With other plugins
+
+Everything works without them. When they are there:
+
+- **Replays** gives the boost used, the average speed and the possession. The end of the
+  match, “Number in passing” and “All in one” can show them. Possession is an estimate: it
+  follows who touched the ball last. A number that the game hides for one of the teams
+  is not compared.
+- **Tournament** gives the series: names and logos of the teams, matches won, and the
+  numbers of the last match for the waiting screen. A match that is not part of the
+  series does not show it.
+
+The waiting screen and its countdown are chosen in the **Overlay Editor**, or with a
+Stream Deck.
+
 ## Themes
 
 Every element has the same themes, under **Style** in the editor. Colours and fonts can
-still be changed. Besides Classic, they are adapted from open source overlays:
+still be changed. Classic, Poster and Pill
+were made for this plugin. The others are adapted from open source overlays:
 
 | Theme | Adapted from | Licence |
 | --- | --- | --- |
@@ -47,16 +68,18 @@ shared, a free one replaces it.
 
 ## Ready-made overlays
 
-**New scene**, in the editor, offers two overlays made of these elements, each in
-every theme. The one you choose becomes a scene of yours, where everything can be
+**New scene**, in the editor, offers overlays made of these elements. The
+first two come in every theme. The one you choose becomes a scene of yours, where everything can be
 moved, changed or removed.
 
 | Overlay | For |
 | --- | --- |
 | Complete match | One look from the first countdown to the final numbers |
 | Tournament | The same, with the name of the event, its logo and those of the teams |
+| Poster | Ink on paper and very large letters |
+| Pill | One shape at the bottom, which opens for goals and their replay |
 
-Both follow the match by themselves, and know whether you play or watch:
+All follow the match by themselves, and know whether you play or watch. In the first two:
 
 | | Spectator | Player |
 | --- | --- | --- |
@@ -64,6 +87,7 @@ Both follow the match by themselves, and know whether you play or watch:
 | Goal | A transition over the whole screen | A shorter one, on a band |
 | Goal replay | Score, “Replay”, scorer | “Replay”, scorer |
 | End | All the numbers, over the whole screen | The result and your numbers |
+| Around the matches | The waiting screen or the break | The same |
 
 Each case is a layer of the scene. In the preview, choose the moment and the viewer to
 see and change what belongs to them. To change the theme of a whole overlay, select

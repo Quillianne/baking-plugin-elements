@@ -1,10 +1,13 @@
-import { choice, choices, defineElement, text, toggle } from "@bakingcore/overlay-elements";
+import { choice, choices, defineElement, number, text, toggle } from "@bakingcore/overlay-elements";
 import type { Match, Player } from "@bakingcore/sdk";
+import { BAR, compare, createBar, measureNames } from "../lib/compare.ts";
 import { fit, h, setVar, write } from "../lib/dom.ts";
 import { statNames, teamName } from "../lib/labels.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "../lib/look.ts";
-import { playersOf, sideOf, sides, teamOf, type Side, type Stat } from "../lib/match.ts";
+import { playersOf, sideOf, sides, teamOf, type Side } from "../lib/match.ts";
+import { createMarks, MARKS } from "../lib/marks.ts";
+import { exampleSeries, seriesOf, watchFigures, watchSeries, type Figures, type Series } from "../lib/others.ts";
 import { say, t } from "../lib/text.ts";
 
 /** `--u` is a hundredth of the height of a 16:9 box. */
@@ -18,6 +21,7 @@ const CSS = `
       radial-gradient(ellipse 60% 90% at 100% 0%, color-mix(in srgb, var(--orange) 45%, transparent), transparent),
       color-mix(in srgb, var(--background) 96%, #000);
   }
+  .screen > .marks { position: absolute; top: calc(2 * var(--u)); left: 0; right: 0; }
   .result { font-size: calc(9 * var(--u) * var(--fit, 1)); font-weight: 900; text-transform: uppercase; max-width: 100%; white-space: nowrap; }
   .final { align-self: stretch; display: flex; justify-content: center; align-items: stretch; height: calc(13 * var(--u)); gap: calc(1.4 * var(--u)); }
   .team { flex: 1; min-width: 0; display: flex; align-items: center; gap: calc(3 * var(--u)); padding: 0 calc(3 * var(--u)); }
@@ -36,23 +40,36 @@ const CSS = `
   .head .who { font-size: calc(2.4 * var(--u)); text-transform: uppercase; }
   .head .stat { font-size: calc(1.9 * var(--u)); }
   .best .who::after { content: "MVP"; margin-left: calc(1.2 * var(--u)); padding: calc(0.3 * var(--u)) calc(0.9 * var(--u)); border-radius: calc(0.6 * var(--u)); background: #ffd23f; color: #0b0f17; font-size: 0.6em; vertical-align: middle; text-shadow: none; }
-  .bars { align-self: stretch; display: grid; gap: calc(0.6 * var(--u)); }
-  .bar { display: grid; grid-template-columns: calc(9 * var(--u)) 1fr calc(9 * var(--u)); align-items: center; row-gap: calc(0.3 * var(--u)); font-size: calc(3.2 * var(--u)); line-height: 1; text-align: center; }
-  .bar > .count { grid-row: 2; }
-  .bar .label { grid-column: 2; grid-row: 1; font-size: calc(2.1 * var(--u)); opacity: 0.85; }
-  /* Both teams share it, and its middle is marked. */
-  .share { grid-column: 2; grid-row: 2; position: relative; }
-  .share::after { content: ""; position: absolute; left: 50%; top: calc(-0.4 * var(--u)); bottom: calc(-0.4 * var(--u)); width: calc(0.4 * var(--u)); margin-left: calc(-0.2 * var(--u)); background: var(--text); }
-  .rail { height: calc(2 * var(--u)); display: flex; overflow: hidden; }
-  .fill { background: var(--team); }
+  .bars { align-self: stretch; display: grid; gap: calc(0.6 * var(--u)) calc(6 * var(--u)); }
+  .bars.two { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; row-gap: calc(1.4 * var(--u)); }
   /* Only what one player did. */
   .own { align-self: stretch; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(20 * var(--u)), 1fr)); gap: calc(2 * var(--u)); align-content: center; }
+  .own:has(> :nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+  .own:has(> :nth-child(6)) .tile { height: calc(22 * var(--u)); }
   .tile { height: calc(26 * var(--u)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(2 * var(--u)); }
   .tile .number { font-size: calc(11 * var(--u)); font-weight: 900; }
   .tile .label { font-size: calc(2.8 * var(--u)); opacity: 0.8; }
+  /* The winner alone, before the numbers. */
+  .intro { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(4 * var(--u)); padding: calc(6 * var(--u)); background: linear-gradient(110deg, var(--team), color-mix(in srgb, var(--team) 45%, #000)); color: var(--on-team); }
+  .intro .word { font-size: calc(9 * var(--u)); text-transform: uppercase; opacity: 0.75; }
+  .intro .winner { max-width: 100%; white-space: nowrap; font-size: calc(28 * var(--u) * var(--fit, 1)); font-weight: 900; text-transform: uppercase; }
+  .intro .last { font-size: calc(16 * var(--u)); font-weight: 900; }
+  .intro .hero { font-size: calc(5 * var(--u)); }
 `;
 
-const totals = ["shots", "saves", "assists", "demos"] as const satisfies Stat[];
+/** What the table can show. The game does not give the last two by itself. */
+const numberNames = { ...statNames, boost: t("Boost", "Boost"), speed: t("km/h", "km/h") };
+type NumberName = keyof typeof numberNames;
+/** With more room, for a single player. */
+const longNames = { ...numberNames, boost: measureNames.boost, speed: t("Speed, km/h", "Vitesse, km/h") };
+
+type Seen = Match & { figures: Figures | undefined };
+
+function numberOf({ figures }: Seen, player: Player, name: NumberName): number | null {
+  if (name !== "boost" && name !== "speed") return player.stats[name];
+  const own = figures?.players.find(({ shortcut }) => shortcut === player.shortcut);
+  return own?.[name] ?? null;
+}
 
 export default defineElement({
   props: {
@@ -68,12 +85,27 @@ export default defineElement({
       label: t("Title", "Titre"),
       placeholder: t("The result", "Le résultat"),
     }),
-    stats: choices(["score", "goals", "assists", "saves", "shots"], statNames, {
+    intro: number(0, {
+      label: t("Winner alone, before the numbers", "Vainqueur seul, avant les statistiques"),
+      min: 0,
+      max: 30,
+      unit: "s",
+      when: { who: "all" },
+    }),
+    stats: choices(["score", "goals", "assists", "saves", "shots", "boost"], numberNames, {
       label: t("Numbers", "Statistiques"),
+      help: t(
+        "Boost and speed need the Replays plugin.",
+        "Le boost et la vitesse demandent le plugin Replays.",
+      ),
     }),
     compare: toggle(true, {
       label: t("Compare the teams", "Comparer les équipes"),
       when: { who: "all" },
+    }),
+    compared: choices(["shots", "saves", "demos", "boost", "possession", "speed"], measureNames, {
+      label: t("Numbers of the teams", "Statistiques des équipes"),
+      when: { who: "all", compare: true },
     }),
     best: toggle(true, {
       label: t("Mark the best player", "Indiquer le meilleur joueur"),
@@ -84,7 +116,14 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, "summary", CSS);
+    const box = createRoot(root, "summary", BAR + MARKS + CSS);
+    const figures = watchFigures(ctx);
+    const lastSeries = watchSeries(ctx);
+    const example = ctx.preview
+      ? exampleSeries("playing", { event: "", stage: "", next: "", teams: ["", ""] })
+      : undefined;
+    const marks = createMarks();
+    const intro = createIntro();
     const result = h("div", "result");
     const teams = { blue: createTeam("blue"), orange: createTeam("orange") };
     const lists = { blue: h("div", "list"), orange: h("div", "list") };
@@ -92,9 +131,11 @@ export default defineElement({
     const body = h("div", "body", lists.blue, lists.orange);
     const bars = h("div", "bars");
     const own = h("div", "own");
-    box.append(
-      h("div", "screen", result, h("div", "final", teams.blue.node, teams.orange.node), body, bars, own),
-    );
+    const screen = h("div", "screen", result, h("div", "final", teams.blue.node, teams.orange.node), body, bars, own, marks.node);
+    box.append(screen, intro.node);
+    /** When the match ended, if it was seen. */
+    let ended: number | undefined;
+    let running = false;
     /** Players leave as soon as the match is over, and their numbers must stay. */
     let final = { key: "", players: new Map<string, Player>() };
     let drawn = "";
@@ -107,7 +148,12 @@ export default defineElement({
         const over = match.phase === "ended" || match.phase === "podium";
         if (!over || final.key !== match.key) final = { key: match.key, players: new Map() };
         for (const player of match.players) final.players.set(`${player.id} ${player.shortcut}`, player);
-        const seen = { ...match, players: [...final.players.values()] };
+        const seen: Seen = { ...match, players: [...final.players.values()], figures: figures(match) };
+        const series = seriesOf(match, lastSeries());
+        marks.paint(series ?? example);
+        if (over && running) ended = Date.now();
+        if (!over) ended = undefined;
+        running = !over;
 
         applyLook(box, props);
         applyTeamColors(box, props, match);
@@ -118,7 +164,7 @@ export default defineElement({
         const me = seen.players.find(({ shortcut }) => shortcut === match.localPlayer) ?? seen.players[0];
         const mine = props.who === "mine";
         const tell = (en: string, fr: string) => say(ctx.language, t(en, fr));
-        const name = winner && teamName(match, winner, ctx.language);
+        const name = winner && teamName(match, winner, ctx.language, series);
         write(
           result,
           props.title ||
@@ -131,39 +177,63 @@ export default defineElement({
         applySide(result, winner);
         for (const side of sides) {
           const team = teams[side];
-          write(team.name, teamName(match, side, ctx.language));
+          write(team.name, teamName(match, side, ctx.language, series));
           write(team.goals, goals(side));
           team.node.classList.toggle("lost", winner !== undefined && winner !== side);
         }
+        screen.classList.toggle("mine", mine);
+        // Without anyone who knows it, a column would be empty.
+        const stats = props.stats.filter((stat) =>
+          mine ? me && numberOf(seen, me, stat) !== null : seen.players.some((one) => numberOf(seen, one, stat) !== null),
+        );
+        const compared = mine || !props.compare ? [] : compare(seen, seen.figures, props.compared);
         body.hidden = mine;
-        bars.hidden = mine || !props.compare;
+        bars.hidden = compared.length === 0;
         own.hidden = !mine;
 
         // The rest is made again, but only when a number changes.
         const next = JSON.stringify([
-          seen.players.map(({ name, team, stats }) => [name, team, stats]),
-          props.stats, props.best, mine, winner, ctx.language,
-          sides.map((side) => teamName(match, side, ctx.language)),
+          seen.players.map((one) => [one.name, one.team, one.stats.score, stats.map((stat) => numberOf(seen, one, stat))]),
+          stats, compared, props.best, mine, winner, ctx.language,
+          sides.map((side) => teamName(match, side, ctx.language, series)),
         ]);
         if (next !== drawn) {
           drawn = next;
-          if (mine) own.replaceChildren(...(me ? props.stats.map((stat) => tile(me, stat)) : []));
+          if (mine) own.replaceChildren(...(me ? stats.map((stat) => tile(seen, me, stat)) : []));
           else {
             const best = props.best && winner && playersOf(seen, winner, "score")[0];
             for (const side of sides) {
               lists[side].replaceChildren(
-                row("panel row head", teamName(match, side, ctx.language), props.stats.map((stat) => say(ctx.language, statNames[stat]))),
+                row("panel row head", teamName(match, side, ctx.language, series), stats.map((stat) => say(ctx.language, numberNames[stat]))),
                 ...playersOf(seen, side, "score").map((player) =>
                   row(
                     `panel row${player === best ? " best" : ""}`,
                     player.name,
-                    props.stats.map((stat) => player.stats[stat]),
+                    stats.map((stat) => show(numberOf(seen, player, stat))),
+                    stats.map((stat) => say(ctx.language, longNames[stat])),
                   ),
                 ),
               );
             }
-            bars.replaceChildren(...totals.map((stat) => bar(seen, stat)));
+            // More of them would leave no room for the players.
+            bars.classList.toggle("two", compared.length > 4);
+            setVar(bars, "--rows", String(Math.ceil(compared.length / 2)));
+            bars.replaceChildren(...compared.map((one) => createBar(ctx.language, one)));
           }
+        }
+        const alone = ended !== undefined && Date.now() - ended < props.intro * 1000 && !mine && winner;
+        intro.node.hidden = !alone;
+        if (alone) {
+          applySide(intro.node, winner);
+          setVar(intro.node, "--rival", `var(--${winner === "blue" ? "orange" : "blue"})`);
+          const hero = playersOf(seen, winner, "score")[0];
+          intro.paint(series, {
+            word: tell("Victory", "Victoire"),
+            winner: name ?? "",
+            last: `${goals("blue")} - ${goals("orange")}`,
+            label: hero ? tell("Best player", "Meilleur joueur") : "",
+            hero: hero?.name ?? "",
+          });
         }
         fit(result, 0.4);
         for (const side of sides) fit(teams[side].name, 0.5);
@@ -171,39 +241,54 @@ export default defineElement({
       { maxRate: 2 },
     );
 
-    function tile(player: Player, stat: Stat): HTMLElement {
-      const label = say(ctx.language, statNames[stat]);
-      const node = h("div", "panel tile", h("div", "number", String(player.stats[stat])), h("div", "label", label));
-      applySide(node, sideOf(player.team));
-      return node;
+    function show(value: number | null): string {
+      return value === null ? "–" : Math.round(value).toLocaleString(ctx.language);
     }
 
-    function bar(match: Match, stat: Stat): HTMLElement {
-      const [blue = 0, orange = 0] = sides.map((side) =>
-        playersOf(match, side, "game").reduce((sum, { stats }) => sum + stats[stat], 0),
-      );
-      // Nothing on either side is a draw.
-      const share = blue + orange === 0 ? 50 : (100 * blue) / (blue + orange);
-      const fill = (side: Side, width: number) => {
-        const node = h("div", "fill");
-        setVar(node, "width", `${width}%`);
-        applySide(node, side);
-        return node;
-      };
-      return h(
-        "div",
-        "bar",
-        h("div", "count", String(blue)),
-        h("div", "label", say(ctx.language, statNames[stat])),
-        h("div", "share", h("div", "rail", fill("blue", share), fill("orange", 100 - share))),
-        h("div", "count", String(orange)),
-      );
+    function tile(seen: Seen, player: Player, stat: NumberName): HTMLElement {
+      const label = say(ctx.language, longNames[stat]);
+      const node = h("div", "panel tile", h("div", "number", show(numberOf(seen, player, stat))), h("div", "label", label));
+      applySide(node, sideOf(player.team));
+      return node;
     }
   },
 });
 
-function row(name: string, who: string, numbers: (string | number)[]): HTMLElement {
-  return h("div", name, h("div", "who cut", who), ...numbers.map((one) => h("div", "stat", String(one))));
+/** `titles` are for the themes that write them in each line. */
+function row(name: string, who: string, numbers: string[], titles?: string[]): HTMLElement {
+  return h(
+    "div",
+    name,
+    h("div", "who cut", who),
+    ...numbers.map((one, index) => {
+      const node = h("div", "stat", one);
+      const title = titles?.[index];
+      if (title) node.dataset.title = title;
+      return node;
+    }),
+  );
+}
+
+function createIntro() {
+  const parts = {
+    word: h("div", "word"),
+    winner: h("div", "winner"),
+    last: h("div", "last"),
+    label: h("div", "label"),
+    hero: h("div", "name"),
+  };
+  const marks = createMarks();
+  const { word, winner, last, label, hero } = parts;
+  const node = h("div", "intro", word, winner, h("div", "end", last, marks.node), h("div", "hero", label, hero));
+  node.hidden = true;
+  return {
+    node,
+    paint(series: Series | undefined, texts: Record<keyof typeof parts, string>): void {
+      for (const name of Object.keys(parts) as (keyof typeof parts)[]) write(parts[name], texts[name]);
+      marks.paint(series);
+      fit(winner, 0.3);
+    },
+  };
 }
 
 function createTeam(side: Side) {

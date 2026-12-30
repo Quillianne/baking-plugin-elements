@@ -35,6 +35,8 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
     signal: stop.signal,
     watch: (item: string, listener: (value: unknown) => void) => {
       watched.set(item, listener);
+      // Some hosts answer at once.
+      listener(null);
       return () => {};
     },
     game: {

@@ -18,6 +18,8 @@ const CSS = `
       radial-gradient(ellipse 60% 90% at 100% 0%, color-mix(in srgb, var(--orange) 45%, transparent), transparent),
       color-mix(in srgb, var(--background) 96%, #000);
   }
+  /* Without a series, everything is in the middle. */
+  .alone { justify-content: center; gap: calc(9 * var(--u)); }
   .event { max-width: 100%; }
   .event .name { white-space: nowrap; font-size: calc(5.4 * var(--u) * var(--fit, 1)); text-transform: uppercase; }
   .event .stage { margin-top: calc(1 * var(--u)); font-size: calc(3 * var(--u)); opacity: 0.75; }
@@ -34,6 +36,7 @@ const CSS = `
   .count .word { font-size: calc(3.4 * var(--u)); text-transform: uppercase; opacity: 0.75; }
   .count .time { max-width: 100%; white-space: nowrap; font-size: calc(27 * var(--u)); font-weight: 900; line-height: 1; }
   .count .soon { font-size: calc(11 * var(--u)); font-weight: 900; line-height: 1.1; }
+  .alone .count .time { font-size: calc(36 * var(--u)); }
   .past { align-self: stretch; display: grid; gap: calc(3.4 * var(--u)); }
   .past .which { font-size: calc(2.7 * var(--u)); opacity: 0.8; text-transform: uppercase; }
   .bars { display: grid; grid-template-columns: 1fr 1fr; gap: calc(3.4 * var(--u)) calc(8 * var(--u)); }
@@ -177,16 +180,21 @@ export default defineElement({
       for (const side of sides) fit(teams[side].name, 0.4);
     };
 
-    const lastSeries = watchSeries(ctx, () => paint());
-    const lastScreen = watchScreen(ctx, () => paint());
+    let ready = false;
+    const changed = () => {
+      if (ready) paint();
+    };
+    const lastSeries = watchSeries(ctx, changed);
+    const lastScreen = watchScreen(ctx, changed);
+    ready = true;
     paint();
     // Often enough for the seconds to be regular.
     const timer = setInterval(paint, 200);
     ctx.signal.addEventListener("abort", () => clearInterval(timer));
 
     return {
-      update(changed) {
-        props = changed;
+      update(next) {
+        props = next;
         paint();
       },
     };

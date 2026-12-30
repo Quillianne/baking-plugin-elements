@@ -31,11 +31,15 @@ export function resolveSide(match: Match, choice: TeamChoice): Side {
 export const teamOf = (match: Match, side: Side): Team | undefined =>
   match.teams.find(({ number }) => sideOf(number) === side);
 
-/** The player followed by the camera, or else the one on this computer. */
+/**
+ * The player followed by the camera, or else the one on this computer. In freeplay
+ * the game may name neither, but there is only one.
+ */
 export function followed(match: Match): Player | undefined {
   const find = (wanted: number | null | undefined) =>
     match.players.find(({ shortcut }) => shortcut === wanted);
-  return find(match.target?.shortcut) ?? find(match.localPlayer);
+  const alone = match.players.length === 1 ? match.players[0] : undefined;
+  return find(match.target?.shortcut) ?? find(match.localPlayer) ?? alone;
 }
 
 export type Order = "game" | "score";

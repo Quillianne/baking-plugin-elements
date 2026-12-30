@@ -24,14 +24,8 @@ interface Defaults {
   onlyKnown: boolean;
 }
 
-/** `--row` is the height of a line. It follows the box and the number of lines. */
-const CSS = `
-  .root {
-    --gap: min(2cqh, 8px);
-    --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / (var(--lines) + 0.6 * var(--heads)));
-    --u: min(var(--row) / 100, 0.19cqw);
-    display: flex; flex-direction: column; gap: var(--gap);
-  }
+/** The lines of players. Sizes are in `--u`, and `--row` is the height of a line. */
+export const LINES = `
   .panel { flex: none; }
   .line { display: flex; align-items: center; position: relative; height: var(--row); padding: 0 calc(22 * var(--u)); }
   .line.head { height: calc(0.6 * var(--row)); background: var(--team); color: var(--on-team); }
@@ -53,6 +47,17 @@ const CSS = `
   .mirror .boost { text-align: left; }
   .mirror .line.player { border-left: 0; border-right: calc(8 * var(--u)) solid var(--team); }
   .mirror .fill { transform-origin: right; }
+`;
+
+/** `--row` follows the box and the number of lines. */
+const CSS = `
+  .root {
+    --gap: min(2cqh, 8px);
+    --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / (var(--lines) + 0.6 * var(--heads)));
+    --u: min(var(--row) / 100, 0.19cqw);
+    display: flex; flex-direction: column; gap: var(--gap);
+  }
+  ${LINES}
 `;
 
 export const tableSettings = (defaults: Defaults) => ({
@@ -153,7 +158,7 @@ export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<ty
   });
 }
 
-interface Options {
+export interface Options {
   stats: readonly Stat[];
   boost: boolean;
   titles: { name: string; stats: string[] } | undefined;
@@ -161,7 +166,7 @@ interface Options {
 }
 
 /** The players of one team. */
-class Block {
+export class Block {
   readonly node = h("div", "panel");
   #lines: Line[] = [];
   #layout = "";

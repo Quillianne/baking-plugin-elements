@@ -50,6 +50,7 @@ export default {
       .bar { height: calc(9 * var(--u)); background: none; }
     `,
     actions: `
+      .beside { --drop: 8; }
       .plate { border-radius: 0 9999px 9999px 0; background: var(--background); font-size: calc(42 * var(--u)); }
       .mirror .plate { border-radius: 9999px 0 0 9999px; background: var(--background); }
     `,

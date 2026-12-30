@@ -1,11 +1,11 @@
-import { choices, defineElement, number, toggle } from "@bakingcore/overlay-elements";
+import { choice, choices, defineElement, number, toggle } from "@bakingcore/overlay-elements";
 import type { Match, Player, PlayerRef } from "@bakingcore/sdk";
 import { BADGES, Badges, badgeNames, type Badge } from "../lib/badges.ts";
 import { h, setVar, write } from "../lib/dom.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot } from "../lib/look.ts";
 import { actionOf, boostOf, playersOf, resolveSide, sides, type Side } from "../lib/match.ts";
-import { tableSettings } from "../lib/table.ts";
+import { Block, LINES, tableSettings } from "../lib/table.ts";
 import { say, t } from "../lib/text.ts";
 
 const CSS = `
@@ -15,6 +15,18 @@ const CSS = `
     --u: min(var(--row) / 100, 0.178cqw);
     display: flex; flex-direction: column; gap: var(--gap);
   }
+  .root.lines { --gap: min(2cqh, 8px); --row: calc((100cqh - (var(--blocks) - 1) * var(--gap)) / var(--lines)); }
+  .team { flex: none; display: flex; align-items: flex-start; }
+  /* The rest is for three badges, or one with its word. */
+  .team .panel { width: min(430 * var(--u), 100cqw - 217 * var(--u)); }
+  .beside { flex: 1; min-width: 0; margin-left: calc(12 * var(--u)); }
+  /* Themes that leave a gap above each line set --drop. */
+  .beside .badges { height: var(--row); padding-top: calc(var(--drop, 0) * var(--u)); }
+  .beside .badge { flex: 0 1 auto; min-width: calc(62 * var(--u)); }
+  .beside .badge:not(:only-child) .word { display: none; }
+  .mirror .team { flex-direction: row-reverse; }
+  .mirror .beside { margin: 0 calc(12 * var(--u)) 0 0; }
+  ${LINES}
   .row { flex: none; display: flex; align-items: center; height: var(--row); }
   .dial { position: relative; z-index: 1; flex: none; width: calc(100 * var(--u)); height: calc(100 * var(--u)); }
   .dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -71,12 +83,18 @@ export default defineElement({
         "Pour une démolition, le nom de l’autre joueur.",
       ),
     }),
+    gauge: choice(
+      "theme",
+      { theme: t("As in the theme", "Comme le thème"), ring: t("Ring", "Cercle") },
+      { label: t("Shape of the boost", "Forme du boost") },
+    ),
     ...shared,
     onlyKnown: known,
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, "actions", CSS);
+    const box = createRoot(root, ["table", "actions"], CSS);
+    const teams = { blue: new Team("blue"), orange: new Team("orange") };
     const rows = new Map<number, Row>();
     let { props } = ctx;
     /** Only in the editor, as long as nothing happens. */
@@ -130,33 +148,44 @@ export default defineElement({
     const paint = (match: Match | null) => {
       const wanted = !match ? [] : props.team === "both" ? sides : [resolveSide(match, props.team)];
       const shown: Player[] = [];
+      const blocks: HTMLElement[] = [];
       let lines = 0;
       for (const side of wanted) {
         const players = playersOf(match as Match, side, props.order).filter(
           ({ car }) => !props.onlyKnown || boostOf(car) !== undefined,
         );
         if (players.length > 0) lines += Math.max(players.length, props.rows);
-        for (const player of players) {
-          rowOf(player.shortcut).paint(player, side, {
-            followed: props.followed && player.shortcut === match?.target?.shortcut,
-            playing: match?.phase !== "podium",
+        if (props.gauge === "ring") {
+          for (const player of players) {
+            rowOf(player.shortcut).paint(player, side, {
+              followed: props.followed && player.shortcut === match?.target?.shortcut,
+              playing: match?.phase !== "podium",
+            });
+          }
+        } else if (players.length > 0) {
+          teams[side].block.paint(match as Match, players, {
+            stats: [],
+            boost: true,
+            titles: undefined,
+            followed: props.followed ? match?.target?.shortcut : undefined,
           });
+          place(teams[side].beside, players.map(({ shortcut }) => rowOf(shortcut).badges.node));
+          blocks.push(teams[side].node);
         }
         // Not in the middle of the match, where they would look like real ones.
         if (examples) showExamples(players, match?.phase === "goal");
         shown.push(...players);
       }
-      const nodes = shown.map(({ shortcut }) => rowOf(shortcut).node);
-      // Moving them for nothing would restart their animations.
-      if (nodes.length !== box.childElementCount || nodes.some((node, i) => node !== box.children[i])) {
-        box.replaceChildren(...nodes);
-      }
+      const ring = props.gauge === "ring";
+      place(box, ring ? shown.map(({ shortcut }) => rowOf(shortcut).ring()) : blocks);
       box.hidden = shown.length === 0;
       if (box.hidden) return;
       applyLook(box, props);
       applyTeamColors(box, props, match);
       box.classList.toggle("mirror", props.mirror);
+      box.classList.toggle("lines", !ring);
       setVar(box, "--lines", String(lines));
+      setVar(box, "--blocks", String(Math.max(blocks.length, 1)));
     };
 
     return live(
@@ -170,13 +199,33 @@ export default defineElement({
   },
 });
 
+/** Moving nodes for nothing would restart their animations. */
+function place(parent: HTMLElement, nodes: HTMLElement[]): void {
+  if (nodes.length !== parent.childElementCount || nodes.some((node, i) => node !== parent.children[i])) {
+    parent.replaceChildren(...nodes);
+  }
+}
+
+/** The same lines as without the actions, that come beside them. */
+class Team {
+  readonly block: Block;
+  readonly beside = h("div", "beside");
+  readonly node: HTMLElement;
+
+  constructor(side: Side) {
+    this.block = new Block(side);
+    this.node = h("div", "team", this.block.node, this.beside);
+  }
+}
+
+/** The badges of a player and, for the ring, their whole line. */
 class Row {
   readonly badges = new Badges();
   readonly #value = h("div", "value");
   readonly #name = h("div", "cut");
   readonly #dial = h("div", "dial");
   readonly #level: SVGElement;
-  readonly node = h("div", "row", this.#dial, h("div", "plate", this.#name), this.badges.node);
+  readonly #node = h("div", "row", this.#dial, h("div", "plate", this.#name));
   #examples = "";
 
   constructor() {
@@ -191,16 +240,22 @@ class Row {
     this.#dial.append(this.#value);
   }
 
+  ring(): HTMLElement {
+    // The badges may still be beside the lines.
+    if (this.badges.node.parentElement !== this.#node) this.#node.append(this.badges.node);
+    return this.#node;
+  }
+
   paint(player: Player, side: Side, { followed, playing }: { followed: boolean; playing: boolean }): void {
-    applySide(this.node, side);
+    applySide(this.#node, side);
     write(this.#name, player.name);
     const boost = boostOf(player.car);
     write(this.#value, boost ?? "");
     // A round end shows even when the length is zero.
     setVar(this.#level, "visibility", boost ? "visible" : "hidden");
     setVar(this.#level, "stroke-dasharray", `${boost ?? 0} 100`);
-    this.node.classList.toggle("followed", followed);
-    this.node.classList.toggle("out", playing && "value" in player.car && player.car.value.demolished);
+    this.#node.classList.toggle("followed", followed);
+    this.#node.classList.toggle("out", playing && "value" in player.car && player.car.value.demolished);
   }
 
   showExamples(badges: [Badge, string][]): void {

@@ -50,6 +50,7 @@ export default {
       .followed { box-shadow: inset 0 0 0 calc(5 * var(--u)) var(--text); }
     `,
     actions: `
+      .beside { --drop: 8; }
       .plate, .mirror .plate { background: var(--background); border-radius: 99px; font-size: calc(26 * var(--u)); font-weight: 500; }
       .value { ${NUMBER} }
       .badge { border-radius: 99px; }

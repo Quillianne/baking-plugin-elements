@@ -46,6 +46,7 @@ export default {
       .fill { border-radius: 99px; background: linear-gradient(90deg, color-mix(in srgb, var(--team) 80%, #000), var(--team)); }
     `,
     actions: `
+      .beside { --drop: 8; }
       .plate { border-radius: var(--radius); background: ${PANE}; box-shadow: ${LINE}; font-size: calc(32 * var(--u)); }
       .mirror .plate { border-radius: var(--radius); background: ${PANE}; }
       .value { font-size: calc(31 * var(--u)); }

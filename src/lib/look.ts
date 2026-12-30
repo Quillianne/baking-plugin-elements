@@ -19,7 +19,14 @@ export const look = {
       ThemeName,
       { en: string; fr: string }
     >,
-    { label: t("Theme", "Thème"), group },
+    {
+      label: t("Theme", "Thème"),
+      group,
+      help: t(
+        "The style: shapes, colours and font. What is shown stays the same.",
+        "Le style : formes, couleurs et police. Ce qui est affiché ne change pas.",
+      ),
+    },
   ),
   font: font(DEFAULT_FONT, { label: t("Font", "Police"), group }),
   textColor: color("#ffffff", { label: t("Text colour", "Couleur du texte"), group }),
@@ -62,17 +69,17 @@ const BASE = `
 `;
 
 /** The style of the theme of each element, and which theme it holds. */
-const worn = new WeakMap<HTMLElement, { part: Part; style: HTMLStyleElement; key: string }>();
+const worn = new WeakMap<HTMLElement, { parts: Part[]; style: HTMLStyleElement; key: string }>();
 
 /** Prepares the box of an element, hidden until there is something to show. */
-export function createRoot(root: ShadowRoot, part: Part, css: string): HTMLElement {
+export function createRoot(root: ShadowRoot, part: Part | Part[], css: string): HTMLElement {
   const style = document.createElement("style");
   style.textContent = BASE + css;
   const themed = document.createElement("style");
   const box = h("div", "root");
   box.hidden = true;
   root.append(style, themed, box);
-  worn.set(box, { part, style: themed, key: "" });
+  worn.set(box, { parts: [part].flat(), style: themed, key: "" });
   return box;
 }
 
@@ -82,7 +89,7 @@ function applyTheme(box: HTMLElement, name: ThemeName, font: string): void {
   if (!now || now.key === key) return;
   now.key = key;
   const { css, fonts } = themeOf(name);
-  now.style.textContent = (css.all ?? "") + (css[now.part] ?? "");
+  now.style.textContent = [css.all, ...now.parts.map((part) => css[part])].join("");
   setVar(box, "--font", font);
   setVar(box, "--numbers", font);
   if (!fonts || font !== DEFAULT_FONT) return;

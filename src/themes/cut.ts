@@ -43,6 +43,7 @@ export default {
       .boost { font-size: calc(56 * var(--u)); }
     `,
     actions: `
+      .beside { --drop: 8; }
       .dial .disc { fill: ${FLAT}; }
       /* Plates and badges lean the same way, by 0.3 of their height. */
       .plate { border-radius: 0; background: ${FLAT}; font-size: calc(48 * var(--u)); margin-right: calc(-9 * var(--u)); padding-right: calc(34 * var(--u)); clip-path: polygon(0 0, calc(100% - 20 * var(--u)) 0, 100% 100%, 0 100%); }

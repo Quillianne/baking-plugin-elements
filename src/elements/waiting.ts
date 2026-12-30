@@ -36,7 +36,7 @@ const CSS = `
   .count .word { font-size: calc(3.4 * var(--u)); text-transform: uppercase; opacity: 0.75; }
   .count .time { max-width: 100%; white-space: nowrap; font-size: calc(27 * var(--u)); font-weight: 900; line-height: 1; }
   .count .soon { font-size: calc(11 * var(--u)); font-weight: 900; line-height: 1.1; }
-  .alone .count .time { font-size: calc(36 * var(--u)); }
+  :where(.alone) .count .time { font-size: calc(36 * var(--u)); }
   .past { align-self: stretch; display: grid; gap: calc(3.4 * var(--u)); }
   .past .which { font-size: calc(2.7 * var(--u)); opacity: 0.8; text-transform: uppercase; }
   .bars { display: grid; grid-template-columns: 1fr 1fr; gap: calc(3.4 * var(--u)) calc(8 * var(--u)); }

@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import type { ElementContext, ElementDefinition, ElementEntry } from "@bakingcore/overlay-elements";
 import type { GameEvent, GameState, Match } from "@bakingcore/sdk";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { themeNames, themeOf } from "../src/lib/themes.ts";
 import { match } from "./example.ts";
 
 const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
@@ -47,6 +48,7 @@ async function place(id: string, changes: Record<string, unknown> = {}, preview 
       ),
     update: (next: Record<string, unknown>) =>
       handle?.update?.({ ...defaults, ...changes, ...next } as never),
+    theme: () => root.querySelectorAll("style")[1]?.textContent,
     /** What can be read, without the parts that are hidden. */
     text: () => {
       const copy = box.cloneNode(true) as HTMLElement;
@@ -91,7 +93,7 @@ test("both versions of the team boost share their settings", async () => {
 });
 
 describe.each(entries.map(({ id }) => id))("%s", (id) => {
-  test("shows nothing in the menus", async () => {
+  test.skipIf(id === "title")("shows nothing in the menus", async () => {
     const element = await place(id);
     element.show(null);
     expect(element.text()).toBe("");
@@ -107,6 +109,25 @@ describe.each(entries.map(({ id }) => id))("%s", (id) => {
     element.show(asPlayer());
     element.stop();
   });
+
+  test("has every theme, and goes back to the first one", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const element = await place(id, {}, true);
+    element.show(match());
+    const text = element.text();
+    for (const theme of themeNames.slice(1)) {
+      element.update({ theme });
+      expect(element.theme()).toContain(themeOf(theme).css.all);
+      expect(element.text()).toBe(text);
+    }
+    element.update({ theme: "classic" });
+    expect(element.theme()).toBe("");
+  });
+});
+
+test("every theme is credited", () => {
+  const credits = readFileSync("src/public/licenses/themes.txt", "utf8");
+  for (const name of themeNames.slice(1)) expect(credits).toContain(`- ${themeOf(name).name.en}: `);
 });
 
 test("the scoreboard shows both teams and the time", async () => {
@@ -137,6 +158,18 @@ test("the boost of others disappears when the game hides it", async () => {
   const players = await place("players", { stats: ["goals"], header: false });
   players.show(asPlayer());
   expect(players.text()).toBe("Croissant 1 10 Brioche 1 Pretzel 1 Strudel 1");
+});
+
+test("a banner says what the user wrote, in the colour of the team that leads", async () => {
+  const banner = await place("title", { text: "Finals", team: "leading" });
+  expect(banner.text()).toBe("Finals");
+  expect(banner.box.classList).not.toContain("team");
+  banner.show(match());
+  expect(banner.box.style.getPropertyValue("--team")).toBe("var(--blue)");
+  banner.show(match({ winner: 1 }));
+  expect(banner.box.style.getPropertyValue("--team")).toBe("var(--orange)");
+  banner.update({ text: " " });
+  expect(banner.text()).toBe("");
 });
 
 test("the gauge follows the camera", async () => {

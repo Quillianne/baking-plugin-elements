@@ -211,6 +211,26 @@
           "height": 260
         }
       }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "title",
+        "title": {
+          "en": "Banner",
+          "fr": "Bandeau"
+        },
+        "description": {
+          "en": "Your own words, with the theme of the other elements.",
+          "fr": "Tes propres mots, avec le thème des autres éléments."
+        },
+        "module": "title.js",
+        "icon": "icons/title.svg",
+        "size": {
+          "width": 360,
+          "height": 70
+        }
+      }
     }
   ]
 }

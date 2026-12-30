@@ -20,7 +20,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "clock", CSS);
     const time = h("span");
     box.append(h("div", "panel", time));
 

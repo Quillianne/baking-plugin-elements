@@ -64,7 +64,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "scoreboard", CSS);
     const clock = h("div", "clock");
     const parts = { blue: createSide("blue"), orange: createSide("orange") };
     box.append(h("div", "panel", parts.blue.node, clock, parts.orange.node));

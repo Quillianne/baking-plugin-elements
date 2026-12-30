@@ -65,7 +65,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "goal", CSS);
     const title = h("div", "title");
     const scorer = h("div", "scorer cut");
     const assist = h("div", "assist cut");

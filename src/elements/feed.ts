@@ -79,7 +79,7 @@ export default defineElement({
   },
 
   mount(root, ctx) {
-    const box = createRoot(root, CSS);
+    const box = createRoot(root, "feed", CSS);
     let { props } = ctx;
     let match: Match | null = null;
 

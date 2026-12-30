@@ -81,5 +81,19 @@ export default {
       .team .panel { background: linear-gradient(90deg, ${SOLID}, var(--team) 25% 75%, ${SOLID}); }
       .cut { font-size: calc(68 * var(--u) * var(--fit, 1)); }
     `,
+    transition: `
+      .root { --lean: -8deg; }
+      .second > div { background: ${SOLID}; }
+      .third > div { background: linear-gradient(100deg, ${FADE}); }
+    `,
+    summary: `
+      .team { border-bottom: calc(1.2 * var(--u)) solid ${SOLID}; }
+      .team.blue { background: linear-gradient(90deg, ${FADE}); }
+      .team.orange { background: linear-gradient(270deg, ${FADE}); }
+      .goals { color: #fff; }
+      .result { font-size: calc(9.6 * var(--u) * var(--fit, 1)); }
+      .row .who, .row .stat { font-size: calc(3.8 * var(--u)); }
+      .row.head .stat { font-size: calc(2.2 * var(--u)); }
+    `,
   },
 } satisfies Theme;

@@ -20,7 +20,9 @@ export type Part =
   | "player"
   | "goal"
   | "feed"
-  | "title";
+  | "title"
+  | "transition"
+  | "summary";
 
 /** The name given to a font, which other plugins must not use, and its file. */
 type FontFile = [name: string, url: string];

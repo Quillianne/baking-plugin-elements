@@ -118,10 +118,10 @@ export default defineElement({
       }
     });
 
-    const showExamples = (players: Player[]) => {
+    const showExamples = (players: Player[], some: boolean) => {
       for (const [index, player] of players.entries()) {
-        const wanted = (EXAMPLES[index % EXAMPLES.length] ?? []).filter((badge) =>
-          props.actions.includes(badge),
+        const wanted = (EXAMPLES[index % EXAMPLES.length] ?? []).filter(
+          (badge) => some && props.actions.includes(badge),
         );
         rowOf(player.shortcut).showExamples(wanted.map((badge) => [badge, wordFor(badge, "Ember")]));
       }
@@ -142,7 +142,8 @@ export default defineElement({
             playing: match?.phase !== "podium",
           });
         }
-        if (examples) showExamples(players);
+        // Not in the middle of the match, where they would look like real ones.
+        if (examples) showExamples(players, match?.phase === "goal");
         shown.push(...players);
       }
       const nodes = shown.map(({ shortcut }) => rowOf(shortcut).node);

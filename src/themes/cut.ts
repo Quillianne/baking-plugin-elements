@@ -88,5 +88,30 @@ export default {
       .team .panel { background: var(--team); }
       .cut { font-size: calc(80 * var(--u) * var(--fit, 1)); }
     `,
+    transition: `
+      .root { --lean: 17deg; }
+      .first > div { background: ${FLAT}; }
+      .second > div { background: #fff; }
+      .third > div { background: var(--team); }
+      .word { font-size: calc(44 * var(--u) * var(--fit, 1)); font-weight: 400; }
+      .line { font-size: calc(8 * var(--u)); }
+      .band .word { font-size: calc(26 * var(--u) * var(--fit, 1)); }
+    `,
+    summary: `
+      .result { font-size: calc(12 * var(--u) * var(--fit, 1)); font-weight: 400; }
+      .team { background: var(--team); color: var(--on-team); }
+      .team.blue { clip-path: polygon(0 0, 100% 0, 100% 100%, calc(4 * var(--u)) 100%); }
+      .team.orange { clip-path: polygon(0 0, 100% 0, calc(100% - 4 * var(--u)) 100%, 0 100%); }
+      .team .name { font-size: calc(7 * var(--u) * var(--fit, 1)); }
+      .goals { color: inherit; font-size: calc(13 * var(--u)); font-weight: 400; }
+      .row { clip-path: polygon(0 0, calc(100% - 2.6 * var(--u)) 0, 100% 100%, 0 100%); }
+      .row.head { background: var(--team); }
+      .row .who, .row .stat { font-size: calc(4.4 * var(--u)); }
+      .row.head .stat { font-size: calc(2.6 * var(--u)); font-weight: 400; }
+      .bar { font-size: calc(3.4 * var(--u)); }
+      .bar .label { font-size: calc(2.4 * var(--u)); }
+      .tile .number { font-size: calc(15 * var(--u)); font-weight: 400; }
+      .tile .label { font-size: calc(3.8 * var(--u)); }
+    `,
   },
 } satisfies Theme;

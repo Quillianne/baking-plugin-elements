@@ -78,5 +78,21 @@ export default {
       .team .panel { background: color-mix(in srgb, var(--team) 22%, var(--background)); ${bright} }
       .cut { font-size: calc(68 * var(--u) * var(--fit, 1)); }
     `,
+    transition: `
+      .root { --lean: -15deg; }
+      .first > div { background: #6e8cc0; }
+      .second > div { background: var(--background); }
+      .word { padding-right: 0.08em; }
+    `,
+    summary: `
+      .panel { box-shadow: inset 0 0 0 calc(0.25 * var(--u)) #6e8cc073; }
+      .team, .row { padding: 0 calc(5 * var(--u)); }
+      .row.head { background: none; box-shadow: none; ${bright} }
+      .tile { border-radius: calc(5 * var(--u)); }
+      .tile .number { ${bright} }
+      .row .who, .row .stat { font-size: calc(3.8 * var(--u)); }
+      .row.head .stat { font-size: calc(2.3 * var(--u)); }
+      .rail { border-radius: 99px; }
+    `,
   },
 } satisfies Theme;

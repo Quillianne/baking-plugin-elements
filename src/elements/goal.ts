@@ -41,12 +41,21 @@ export default defineElement({
       label: t("Title", "Titre"),
       placeholder: t("Goal!", "But !"),
     }),
+    at: choice(
+      "goal",
+      {
+        goal: t("At the goal", "Au moment du but"),
+        replay: t("During its replay", "Pendant son replay"),
+      },
+      { label: t("Appears", "Apparaît") },
+    ),
     seconds: number(5, {
       label: t("Duration", "Durée"),
       min: 1,
       max: 30,
       step: 0.5,
       unit: "s",
+      when: { at: "goal" },
     }),
     entrance: choice(
       "slide",
@@ -74,7 +83,11 @@ export default defineElement({
 
     let { props } = ctx;
     let match: Match | null = null;
-    let goal: Goal | undefined = ctx.preview ? EXAMPLE : undefined;
+    /** Kept until its replay. */
+    let last: Goal | undefined;
+    /** In the editor, there is always one: its own moment, if any, is up to its layer. */
+    const usual = () => (ctx.preview ? EXAMPLE : undefined);
+    let goal: Goal | undefined = usual();
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const paint = () => {
@@ -98,21 +111,30 @@ export default defineElement({
       await leave(box, HIDDEN[props.entrance]);
       // Another goal may have come during the animation.
       if (ctx.signal.aborted || goal !== shown) return;
-      goal = ctx.preview ? EXAMPLE : undefined;
+      goal = usual();
       paint();
     };
 
     paint();
-    // Only for the colours of the teams.
+    // For the colours of the teams, and for the replay.
     ctx.game.onState(
       (state) => {
         match = state.match;
+        if (props.at === "replay") {
+          const now = match?.phase === "goalReplay" ? last : undefined;
+          if ((now ?? usual()) !== goal) {
+            goal = now ?? usual();
+            paint();
+          }
+        }
         if (goal) paint();
       },
       { maxRate: 2 },
     );
     ctx.game.onEvent((event) => {
       if (event.type !== "goalScored" || event.inReplay) return;
+      last = event.data;
+      if (props.at === "replay") return;
       goal = event.data;
       paint();
       animate(box, [HIDDEN[props.entrance], {}], 450);

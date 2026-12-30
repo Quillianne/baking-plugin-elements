@@ -7,9 +7,11 @@ import { themeNames, themeOf } from "../src/lib/themes.ts";
 import { match } from "./example.ts";
 
 const manifest = JSON.parse(readFileSync("baking.json", "utf8")) as {
-  extends: { entry: ElementEntry }[];
+  extends: { point: string; entry: ElementEntry }[];
 };
-const entries = manifest.extends.map(({ entry }) => entry);
+const entries = manifest.extends
+  .filter(({ point }) => point === "baking.overlay-editor@1/elements")
+  .map(({ entry }) => entry);
 
 /** Stands in for the overlay editor. */
 async function place(id: string, changes: Record<string, unknown> = {}, preview = false) {
@@ -302,11 +304,96 @@ describe("over time", () => {
   test("the editor has actions to show until there are real ones", async () => {
     const boosts = await place("team-boost-actions", {}, true);
     boosts.show(match());
+    expect(boosts.text()).toBe("10 Croissant 20 Brioche");
+    boosts.show(match({ phase: "goal" }));
     expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
     boosts.happen(stat("Assist"));
     expect(boosts.text()).toBe("10 Croissant Assist 20 Brioche");
     await vi.advanceTimersByTimeAsync(6000);
-    boosts.show(match());
+    boosts.show(match({ phase: "goal" }));
     expect(boosts.text()).toBe("10 Croissant Goal 20 Brioche Ember Save");
+  });
+
+  test("a goal crosses the screen, then its replay", async () => {
+    // Browsers refuse steps that are not in order.
+    const animate = vi.spyOn(Element.prototype, "animate");
+    const screen = await place("transition", { seconds: 2 });
+    const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
+    screen.show(match());
+    expect(screen.text()).toBe("");
+    const goal = { scorer, assister: null, lastTouch: null, speed: 90, roundSeconds: 3, location: { x: 0, y: 0, z: 0 } };
+    screen.happen({ type: "goalScored", data: goal });
+    expect(screen.text()).toBe("Goal! Pretzel 90 km/h");
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(screen.text()).toBe("");
+    screen.happen({ type: "goalReplayStarted" });
+    expect(screen.text()).toBe("Replay");
+    await vi.advanceTimersByTimeAsync(2000);
+    screen.happen({ type: "goalScored", inReplay: true, data: goal });
+    expect(screen.text()).toBe("");
+    screen.happen({ type: "goalReplayEnded" });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(animate.mock.calls.length).toBeGreaterThanOrEqual(12);
+    for (const [frames] of animate.mock.calls) {
+      const offsets = (frames as Keyframe[]).map(({ offset }) => offset as number);
+      expect(offsets).toEqual([...offsets].sort((a, b) => a - b));
+    }
+    screen.update({ on: ["goal"] });
+    screen.happen({ type: "goalReplayStarted" });
+    expect(screen.text()).toBe("");
+  });
+
+  test("the scorer can come back during the replay", async () => {
+    const banner = await place("goal", { at: "replay" });
+    banner.show(match());
+    const scorer = { shortcut: 5, name: "Pretzel", team: 1 };
+    banner.happen({
+      type: "goalScored",
+      data: { scorer, assister: null, lastTouch: null, speed: 90, roundSeconds: 3, location: { x: 0, y: 0, z: 0 } },
+    });
+    expect(banner.text()).toBe("");
+    banner.show(match({ phase: "goalReplay" }));
+    expect(banner.text()).toContain("Pretzel");
+    banner.show(match({ phase: "countdown" }));
+    expect(banner.text()).toBe("");
+  });
+});
+
+describe("the end of the match", () => {
+  const ended = match({ phase: "ended", winner: 0 });
+
+  test("shows all players, even once they have left", async () => {
+    const screen = await place("summary");
+    screen.show(ended);
+    const text = screen.text();
+    for (const { name } of ended.players) expect(text).toContain(name);
+    expect(text).toMatch(/^Blue win/);
+    expect(screen.box.querySelector(".best")?.textContent).toContain("Brioche");
+    screen.show({ ...ended, phase: "podium", players: [] });
+    expect(screen.text()).toBe(text);
+  });
+
+  test("compares the teams on one bar", async () => {
+    const screen = await place("summary");
+    const saves = (blue: number, orange: number) => {
+      const players = ended.players.map((player, index) => ({
+        ...player,
+        stats: { ...player.stats, saves: index === 0 ? blue : index === 2 ? orange : 0 },
+      }));
+      screen.show({ ...ended, players });
+      const bar = screen.box.querySelectorAll(".bar")[1];
+      return [...(bar?.querySelectorAll<HTMLElement>(".fill") ?? [])].map(({ style }) => style.width);
+    };
+    expect(saves(3, 1)).toEqual(["75%", "25%"]);
+    expect(saves(0, 2)).toEqual(["0%", "100%"]);
+    expect(saves(0, 0)).toEqual(["50%", "50%"]);
+  });
+
+  test("tells a player their own result", async () => {
+    const screen = await place("summary", { who: "mine", stats: ["score", "saves"] });
+    screen.show({ ...ended, localPlayer: 5 });
+    expect(screen.text()).toBe("Defeat Blue 2 Orange 1 200 Score 3 Saves");
+    screen.show({ ...ended, localPlayer: 1 });
+    expect(screen.text()).toContain("Victory");
   });
 });

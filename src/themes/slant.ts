@@ -96,5 +96,21 @@ export default {
       .team .panel { background: ${RIMS}, ${PLATE}; color: #fff; }
       .cut { text-transform: uppercase; }
     `,
+    transition: `
+      .root { --lean: -18deg; }
+      .third > div { background: ${PLATE}; }
+      .words { color: #fff; }
+    `,
+    summary: `
+      .team { background: ${PLATE}; color: #fff; }
+      .goals { color: #fff; }
+      .team.blue { clip-path: polygon(0 0, 100% 0, calc(100% - 4 * var(--u)) 100%, calc(4 * var(--u)) 100%); padding: 0 calc(7 * var(--u)); }
+      .team.orange { clip-path: polygon(0 0, 100% 0, calc(100% - 4 * var(--u)) 100%, calc(4 * var(--u)) 100%); padding: 0 calc(7 * var(--u)); }
+      .row { padding-right: calc(4 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 2.4 * var(--u)) 100%, 0 100%); }
+      .row.head { background: ${PLATE}; color: #fff; }
+      .name, .who { text-transform: uppercase; }
+      .rail { transform: skewX(-18deg); }
+      .tile { clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+    `,
   },
 } satisfies Theme;

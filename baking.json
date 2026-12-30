@@ -8,7 +8,7 @@
   "license": "GPL-3.0-or-later",
   "web": "dist/web",
   "uses": {
-    "baking.overlay-editor": "1.0"
+    "baking.overlay-editor": "1.2"
   },
   "extends": [
     {
@@ -230,6 +230,242 @@
           "width": 360,
           "height": 70
         }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "transition",
+        "title": {
+          "en": "Transition",
+          "fr": "Transition"
+        },
+        "description": {
+          "en": "Crosses the screen at a goal and around its replay. Choose the moment “Goal” to see it.",
+          "fr": "Traverse l’écran lors d’un but et autour de son replay. Choisis le moment « But » pour la voir."
+        },
+        "module": "transition.js",
+        "icon": "icons/transition.svg",
+        "size": {
+          "width": 1920,
+          "height": 1080
+        }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/elements",
+      "entry": {
+        "id": "summary",
+        "title": {
+          "en": "End of match",
+          "fr": "Écran de fin"
+        },
+        "description": {
+          "en": "The result and the numbers of all players, or only yours.",
+          "fr": "Le résultat et les statistiques de tous les joueurs, ou seulement les tiennes."
+        },
+        "module": "summary.js",
+        "icon": "icons/summary.svg",
+        "size": {
+          "width": 1920,
+          "height": 1080
+        }
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "match",
+        "title": {
+          "en": "Complete match",
+          "fr": "Match complet"
+        },
+        "description": {
+          "en": "The match, goals, their replay and the final numbers, as a player or a spectator.",
+          "fr": "Le match, les buts, leur replay et les statistiques de fin, en joueur ou en spectateur."
+        },
+        "scene": "templates/match.json",
+        "picture": "templates/match-slant.webp",
+        "looks": [
+          {
+            "title": {
+              "en": "Classic",
+              "fr": "Classique"
+            },
+            "picture": "templates/match-classic.webp",
+            "props": {
+              "theme": "classic"
+            }
+          },
+          {
+            "title": {
+              "en": "Studio",
+              "fr": "Studio"
+            },
+            "picture": "templates/match-studio.webp",
+            "props": {
+              "theme": "studio"
+            }
+          },
+          {
+            "title": {
+              "en": "Slant",
+              "fr": "Biseau"
+            },
+            "picture": "templates/match-slant.webp",
+            "props": {
+              "theme": "slant"
+            }
+          },
+          {
+            "title": {
+              "en": "Arena",
+              "fr": "Arène"
+            },
+            "picture": "templates/match-arena.webp",
+            "props": {
+              "theme": "arena"
+            }
+          },
+          {
+            "title": {
+              "en": "Cut",
+              "fr": "Tranchant"
+            },
+            "picture": "templates/match-cut.webp",
+            "props": {
+              "theme": "cut"
+            }
+          },
+          {
+            "title": {
+              "en": "Glass",
+              "fr": "Verre"
+            },
+            "picture": "templates/match-glass.webp",
+            "props": {
+              "theme": "glass"
+            }
+          },
+          {
+            "title": {
+              "en": "Capsule",
+              "fr": "Capsule"
+            },
+            "picture": "templates/match-capsule.webp",
+            "props": {
+              "theme": "capsule"
+            }
+          },
+          {
+            "title": {
+              "en": "Impact",
+              "fr": "Impact"
+            },
+            "picture": "templates/match-impact.webp",
+            "props": {
+              "theme": "impact"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "point": "baking.overlay-editor@1/templates",
+      "entry": {
+        "id": "tournament",
+        "title": {
+          "en": "Tournament",
+          "fr": "Tournoi"
+        },
+        "description": {
+          "en": "The same, with the name of the event and logos to choose.",
+          "fr": "Le même, avec le nom de l’événement et des logos à choisir."
+        },
+        "scene": "templates/tournament.json",
+        "picture": "templates/tournament-slant.webp",
+        "looks": [
+          {
+            "title": {
+              "en": "Classic",
+              "fr": "Classique"
+            },
+            "picture": "templates/tournament-classic.webp",
+            "props": {
+              "theme": "classic"
+            }
+          },
+          {
+            "title": {
+              "en": "Studio",
+              "fr": "Studio"
+            },
+            "picture": "templates/tournament-studio.webp",
+            "props": {
+              "theme": "studio"
+            }
+          },
+          {
+            "title": {
+              "en": "Slant",
+              "fr": "Biseau"
+            },
+            "picture": "templates/tournament-slant.webp",
+            "props": {
+              "theme": "slant"
+            }
+          },
+          {
+            "title": {
+              "en": "Arena",
+              "fr": "Arène"
+            },
+            "picture": "templates/tournament-arena.webp",
+            "props": {
+              "theme": "arena"
+            }
+          },
+          {
+            "title": {
+              "en": "Cut",
+              "fr": "Tranchant"
+            },
+            "picture": "templates/tournament-cut.webp",
+            "props": {
+              "theme": "cut"
+            }
+          },
+          {
+            "title": {
+              "en": "Glass",
+              "fr": "Verre"
+            },
+            "picture": "templates/tournament-glass.webp",
+            "props": {
+              "theme": "glass"
+            }
+          },
+          {
+            "title": {
+              "en": "Capsule",
+              "fr": "Capsule"
+            },
+            "picture": "templates/tournament-capsule.webp",
+            "props": {
+              "theme": "capsule"
+            }
+          },
+          {
+            "title": {
+              "en": "Impact",
+              "fr": "Impact"
+            },
+            "picture": "templates/tournament-impact.webp",
+            "props": {
+              "theme": "impact"
+            }
+          }
+        ]
       }
     }
   ]

@@ -75,5 +75,22 @@ export default {
       .team .panel { border-radius: 0; box-shadow: none; background: ${FLASH}; text-shadow: 0 3px 6px #00000080; }
       .cut { font-size: calc(46 * var(--u) * var(--fit, 1)); }
     `,
+    transition: `
+      .root { --lean: -12deg; }
+      .first > div, .second > div { background: ${FLASH}, #0a0a0c; }
+      .third > div { background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--team) 55%, #000), #0a0a0c 75%); }
+      .words { color: #fff; }
+      .word { padding-right: 0.08em; color: color-mix(in srgb, var(--team) 70%, #fff); text-shadow: 0 0 0.25em var(--team); }
+    `,
+    summary: `
+      .result { font-weight: 400; }
+      .team { box-shadow: ${EDGE}, inset 0 calc(0.9 * var(--u)) var(--team); }
+      .goals { font-weight: 400; color: var(--team); text-shadow: 0 0 0.3em color-mix(in srgb, var(--team) 60%, transparent); }
+      .team .name { font-size: calc(4.4 * var(--u) * var(--fit, 1)); }
+      .row.head { background: ${FLASH}; color: #fff; }
+      .row .who, .row .stat { font-size: calc(2.7 * var(--u)); }
+      .row.head .stat { font-size: calc(1.5 * var(--u)); }
+      .tile .number { font-weight: 400; color: var(--team); }
+    `,
   },
 } satisfies Theme;

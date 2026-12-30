@@ -77,5 +77,16 @@ export default {
       .panel { clip-path: polygon(calc(14 * var(--u)) 0, calc(100% - 14 * var(--u)) 0, 100% 100%, 0 100%); }
       .cut { text-transform: uppercase; }
     `,
+    transition: `
+      .root { --lean: -14deg; }
+      .third > div { background: ${TILE}; }
+      .word { text-shadow: 0.05em 0.05em 0 #000000d1; }
+    `,
+    summary: `
+      .goals, .number { text-shadow: 0.05em 0.05em 0 #000000d1; }
+      .row.head { background: ${TILE}; color: #fff; }
+      .team { clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%); border-bottom: calc(0.7 * var(--u)) solid var(--team); }
+      .team.orange { clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%); }
+    `,
   },
 } satisfies Theme;

@@ -5,6 +5,8 @@ Elements that show the match in the overlays of
 [Overlay Editor](https://github.com/Quillianne/baking-plugin-overlay-editor) plugin, or
 any other that accepts elements of the `baking.overlay-editor` contract.
 
+![The Poster overlay during a simulated match: in play, at a goal, during its replay and at the end](docs/moments.webp)
+
 | Element | Shows |
 | --- | --- |
 | Scoreboard | Both teams, their goals and the time, with logos if you want |
@@ -58,7 +60,9 @@ Stream Deck.
 
 Every element has the same themes, under **Style** in the editor. Colours and fonts can
 still be changed. Classic, Poster and Pill
-were made for this plugin. The others are adapted from open source overlays:
+were made for this plugin. The others are adapted from open source overlays.
+
+![The same moment in Poster, Pill, Classic, Studio, Slant, Arena, Cut, Glass, Capsule and Impact](docs/themes.webp)
 
 | Theme | Adapted from | Licence |
 | --- | --- | --- |

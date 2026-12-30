@@ -158,6 +158,21 @@
         }
       },
       {
+        "id": "freeplay",
+        "name": {
+          "en": "Freeplay",
+          "fr": "Freeplay"
+        },
+        "during": [
+          "freeplay"
+        ],
+        "motion": {
+          "in": "fade",
+          "out": "fade",
+          "duration": 500
+        }
+      },
+      {
         "id": "waiting",
         "name": {
           "en": "Waiting screen",
@@ -702,6 +717,25 @@
           ],
           "size": "band",
           "seconds": 1.8,
+          "theme": "poster",
+          "gameColors": false,
+          "blue": "#2946f5",
+          "orange": "#ff6420"
+        }
+      },
+      {
+        "id": "freeplay1",
+        "plugin": "baking.elements",
+        "element": "boost",
+        "version": 1,
+        "x": 40,
+        "y": 820,
+        "width": 220,
+        "height": 220,
+        "layer": "freeplay",
+        "props": {
+          "shape": "ring",
+          "speed": true,
           "theme": "poster",
           "gameColors": false,
           "blue": "#2946f5",

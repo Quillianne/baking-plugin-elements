@@ -31,6 +31,8 @@ test("the followed player is the camera's, or else the local one", () => {
   expect(followed(seen)?.shortcut).toBe(1);
   expect(followed({ ...seen, target: null })).toBeUndefined();
   expect(followed({ ...seen, target: null, localPlayer: 5 })?.shortcut).toBe(5);
+  // As in freeplay.
+  expect(followed({ ...seen, target: null, players: seen.players.slice(0, 1) })?.shortcut).toBe(1);
 });
 
 test("my team depends on who plays here", () => {

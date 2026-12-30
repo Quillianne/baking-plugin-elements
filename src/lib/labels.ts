@@ -1,5 +1,6 @@
 import type { Match } from "@bakingcore/sdk";
 import { teamOf, type Side } from "./match.ts";
+import { places, type Series } from "./others.ts";
 import { say, t } from "./text.ts";
 
 const teamNames = {
@@ -24,8 +25,13 @@ export const statNames = {
   touches: t("Touches", "Touches"),
 };
 
-/** "Blue" and "Orange" are not names chosen by the teams: they are translated. */
-export function teamName(match: Match, side: Side, language: string): string {
+/**
+ * The name in the series, or else the one that the game gives. "Blue" and
+ * "Orange" are not names chosen by the teams: they are translated.
+ */
+export function teamName(match: Match, side: Side, language: string, series?: Series): string {
+  const known = series?.teams[places(series)[side]]?.name;
+  if (known) return known;
   const name = teamOf(match, side)?.name.trim();
   const usual = teamNames[side];
   return !name || name.toLowerCase() === usual.en.toLowerCase() ? say(language, usual) : name;

@@ -1,6 +1,6 @@
 {
   "name": "baking-plugin-elements",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "Overlay elements for BakingCore that show the match",
   "license": "GPL-3.0-or-later",

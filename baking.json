@@ -131,7 +131,7 @@
         },
         "description": {
           "en": "The boost of each player, and what they just did: goal, assist, save, demolition.",
-          "fr": "Le boost de chaque joueur, et ce qu’il vient de faire : but, passe, arrêt, démolition."
+          "fr": "Le boost de chaque joueur, et ce qu’il vient de faire : but, passe décisive, arrêt, démolition."
         },
         "module": "team-boost-actions.js",
         "icon": "icons/team-boost-actions.svg",

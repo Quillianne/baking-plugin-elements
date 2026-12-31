@@ -67,7 +67,7 @@ export default defineElement({
     title: text("", { label: t("Word for a goal", "Mot pour un but"), placeholder: t("Goal!", "But !") }),
     replayTitle: text("Replay", { label: t("Word for the replay", "Mot pour le replay") }),
     scorer: toggle(true, { label: t("Show the scorer", "Afficher le buteur") }),
-    assist: toggle(false, { label: t("Show the assist", "Afficher la passe") }),
+    assist: toggle(false, { label: t("Show the assist", "Afficher la passe décisive") }),
     speed: toggle(true, { label: t("Show the speed of the shot", "Afficher la vitesse du tir") }),
     unit: choice(
       "kmh",
@@ -119,7 +119,7 @@ export default defineElement({
       write(scorer, (props.scorer && goal?.scorer?.name) || "");
       write(speed, props.speed && goal && goal.speed > 0 ? formatSpeed(goal.speed, props.unit) : "");
       const by = props.assist ? goal?.assister?.name : undefined;
-      write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe de ${by}`)) : "");
+      write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe déc. de ${by}`)) : "");
       assist.hidden = !by;
       line.hidden = !scorer.textContent && !speed.textContent;
       fit(word, 0.2);

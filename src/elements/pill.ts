@@ -182,7 +182,7 @@ export default defineElement({
       applySide(pill, sideOf(goal.scorer?.team));
       write(parts.scorer, goal.scorer?.name ?? "");
       const by = goal.assister?.name;
-      write(parts.assist, !by ? "" : parts === again ? by : say(ctx.language, t(`Assist by ${by}`, `Passe de ${by}`)));
+      write(parts.assist, !by ? "" : parts === again ? by : say(ctx.language, t(`Assist by ${by}`, `Passe déc. de ${by}`)));
       const speed = goal.speed > 0 ? formatSpeed(goal.speed, unit) : "";
       const score = sides.map((side) => teamOf(match, side)?.score ?? 0).join("-");
       write(parts.detail, [speed, ...(parts === open ? [score] : [])].filter(Boolean).join(", "));

@@ -10,7 +10,7 @@ import {
 } from "@bakingcore/overlay-elements";
 import type { Match, Player } from "@bakingcore/sdk";
 import { h, setVar, write } from "./dom.ts";
-import { statNames, teamChoices, teamName } from "./labels.ts";
+import { columnNames, statNames, teamChoices, teamName } from "./labels.ts";
 import { live } from "./live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot, look, teamColors } from "./look.ts";
 import { boostOf, playersOf, resolveSide, sides, type Side, type Stat } from "./match.ts";
@@ -143,7 +143,7 @@ export function playerTable(defaults: Defaults): ElementDefinition<ReturnType<ty
               titles: props.header
                 ? {
                     name: teamName(match, side, ctx.language),
-                    stats: props.stats.map((stat) => say(ctx.language, statNames[stat])),
+                    stats: props.stats.map((stat) => say(ctx.language, columnNames[stat])),
                   }
                 : undefined,
               followed: props.followed ? match.target?.shortcut : undefined,

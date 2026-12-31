@@ -1,6 +1,6 @@
 import { choice, choices, defineElement, number, toggle } from "@bakingcore/overlay-elements";
 import type { Match, Player, PlayerRef } from "@bakingcore/sdk";
-import { BADGES, Badges, badgeNames, type Badge } from "../lib/badges.ts";
+import { BADGES, Badges, badgeNames, badgeWords, type Badge } from "../lib/badges.ts";
 import { h, setVar, write } from "../lib/dom.ts";
 import { live } from "../lib/live.ts";
 import { applyLook, applySide, applyTeamColors, createRoot } from "../lib/look.ts";
@@ -111,7 +111,7 @@ export default defineElement({
     const wordFor = (badge: Badge, other?: string) => {
       if (!props.words) return "";
       if (badge === "demolition" || badge === "demolished") return other ?? "";
-      return say(ctx.language, badgeNames[badge]);
+      return say(ctx.language, badgeWords[badge]);
     };
     const clear = () => rows.forEach(({ badges }) => badges.clear());
     ctx.signal.addEventListener("abort", clear);

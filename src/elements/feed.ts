@@ -25,9 +25,9 @@ const CSS = `
 
 const names: Record<Exclude<Action, "other">, { en: string; fr: string }> = {
   goal: t("Goal", "But"),
-  assist: t("Assist", "Passe"),
+  assist: t("Assist", "Passe décisive"),
   save: t("Save", "Arrêt"),
-  shot: t("Shot", "Tir"),
+  shot: t("Shot", "Tir cadré"),
   demolition: t("Demolition", "Démolition"),
 };
 

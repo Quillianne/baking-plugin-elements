@@ -7,11 +7,14 @@ export type Badge = "goal" | "assist" | "save" | "demolition" | "demolished";
 
 export const badgeNames: Record<Badge, { en: string; fr: string }> = {
   goal: t("Goal", "But"),
-  assist: t("Assist", "Passe"),
+  assist: t("Assist", "Passe décisive"),
   save: t("Save", "Arrêt"),
   demolition: t("Demolished someone", "A démoli quelqu’un"),
   demolished: t("Was demolished", "S’est fait démolir"),
 };
+
+/** Where there is little room. "Passe" alone would be any pass. */
+export const badgeWords = { ...badgeNames, assist: t("Assist", "P. déc.") };
 
 const icons: Record<Badge, string> = {
   goal: `<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.4 4.4H9.6l-1.4-4.4zM12 8V3M15.8 10.8l4.8-1.6M14.4 15.2l2.9 4M9.6 15.2l-2.9 4M8.2 10.8L3.4 9.2"/>`,

@@ -70,7 +70,7 @@ export default defineElement({
       { slide: t("Slide", "Glissement"), fade: t("Fade", "Fondu"), zoom: t("Zoom", "Zoom") },
       { label: t("Entrance", "Apparition") },
     ),
-    assist: toggle(true, { label: t("Show the assist", "Afficher la passe") }),
+    assist: toggle(true, { label: t("Show the assist", "Afficher la passe décisive") }),
     speed: toggle(true, { label: t("Show the speed of the shot", "Afficher la vitesse du tir") }),
     unit: choice(
       "kmh",
@@ -118,7 +118,7 @@ export default defineElement({
       write(title, props.title || say(ctx.language, t("Goal!", "But !")));
       write(scorer, goal.scorer?.name ?? "");
       const by = props.assist ? goal.assister?.name : undefined;
-      write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe de ${by}`)) : "");
+      write(assist, by ? say(ctx.language, t(`Assist by ${by}`, `Passe déc. de ${by}`)) : "");
       speed.hidden = !props.speed || goal.speed <= 0;
       write(speed, formatSpeed(goal.speed, props.unit));
       spot.hidden = !props.spot;

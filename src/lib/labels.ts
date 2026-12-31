@@ -18,12 +18,15 @@ export const teamChoices = {
 export const statNames = {
   score: t("Score", "Score"),
   goals: t("Goals", "Buts"),
-  assists: t("Assists", "Passes"),
+  assists: t("Assists", "Passes déc."),
   saves: t("Saves", "Arrêts"),
   shots: t("Shots", "Tirs"),
   demos: t("Demos", "Démos"),
   touches: t("Touches", "Touches"),
 };
+
+/** Above narrow columns. "Passes" alone would be any pass. */
+export const columnNames = { ...statNames, assists: t("Assists", "P. déc.") };
 
 /**
  * The name in the series, or else the one that the game gives. "Blue" and

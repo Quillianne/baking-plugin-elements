@@ -46,9 +46,9 @@ Texts are in English and French.
 Everything works without them. When they are there:
 
 - **Replays** gives the boost used, the average speed and the possession. The end of the
-  match, “Number in passing” and “All in one” can show them. Possession is an estimate: it
-  follows who touched the ball last. A number that the game hides for one of the teams
-  is not compared.
+  match, “Number in passing” and “All in one” can show them. Possession
+  follows the touches of the ball, and leaves out the time when neither team has it. A
+  number that the game hides for one of the teams is not compared.
 - **Tournament** gives the series: names and logos of the teams, matches won, and the
   numbers of the last match for the waiting screen. A match that is not part of the
   series does not show it.

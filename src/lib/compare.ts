@@ -11,7 +11,7 @@ export const measureNames = {
   shots: t("Shots", "Tirs"),
   saves: t("Saves", "Arrêts"),
   goals: t("Goals", "Buts"),
-  assists: t("Assists", "Passes"),
+  assists: t("Assists", "Passes décisives"),
   demos: t("Demos", "Démos"),
   boost: t("Boost used", "Boost utilisé"),
   // Nothing tells for sure who has the ball.

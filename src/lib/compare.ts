@@ -14,8 +14,7 @@ export const measureNames = {
   assists: t("Assists", "Passes décisives"),
   demos: t("Demos", "Démos"),
   boost: t("Boost used", "Boost utilisé"),
-  // Nothing tells for sure who has the ball.
-  possession: t("Estimated possession", "Possession estimée"),
+  possession: t("Possession", "Possession"),
   speed: t("Average speed", "Vitesse moyenne"),
 };
 export type Measure = keyof typeof measureNames;
